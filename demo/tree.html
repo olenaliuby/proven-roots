@@ -193,7 +193,7 @@ function tree() {
   const draw = ([a, b, kind]) => {
     const A = place.get(a), B = place.get(b), path = document.createElementNS("http://www.w3.org/2000/svg", "path"), r = 7;
     let d;
-    if (kind === "pair" || A.x === B.x) { const x = A.x, y1 = A.y + H / 2, y2 = B.y + H / 2, s = Math.sign(y2 - y1) || 1; d = `M${x} ${y1}H${x - 12 + r}Q${x - 12} ${y1} ${x - 12} ${y1 + r * s}V${y2 - r * s}Q${x - 12} ${y2} ${x - 12 + r} ${y2}H${x}`; }
+    if (kind === "pair" || A.x === B.x) { const x = A.x, y1 = A.y + H / 2, y2 = B.y + H / 2, s = Math.sign(y2 - y1) || 1, g = kind === "pair" ? 18 : 9; /* couples and parents get separate tracks */ d = `M${x} ${y1}H${x - g + r}Q${x - g} ${y1} ${x - g} ${y1 + r * s}V${y2 - r * s}Q${x - g} ${y2} ${x - g + r} ${y2}H${x}`; }
     else { const right = B.x > A.x, x1 = right ? A.x + W : A.x, x2 = right ? B.x : B.x + W, y1 = A.y + H / 2, y2 = B.y + H / 2, m = right ? x2 - GAPX / 2 : x1 - GAPX / 2, s = Math.sign(y2 - y1), h = right ? 1 : -1; d = Math.abs(y2 - y1) < 2 * r ? `M${x1} ${y1}L${x2} ${y2}` : `M${x1} ${y1}H${m - r * h}Q${m} ${y1} ${m} ${y1 + r * s}V${y2 - r * s}Q${m} ${y2} ${m + r * h} ${y2}H${x2}`; }
     path.setAttribute("d", d);
     path.setAttribute("class", (unsure(a) || unsure(b) ? "q " : "") + (on.has(a) && on.has(b) ? "on" : ""));
