@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@300;400&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f8f8f8;--card:#fff;--ink:#1a1a1a;--soft:#5c5c5c;--rule:#ddd;--line:#8a8a8a;--gold:#fabe2c;--ask:#7a5200;--askline:#b98a1e;--alive:#4f7d56;--shade:0 0 0/.08}
+:root[data-theme=dark]{color-scheme:dark;--paper:#141414;--card:#1f1f1f;--ink:#f0f0f0;--soft:#ababab;--rule:#3a3a3a;--line:#858585;--ask:#f0c04f;--askline:#b98a1e;--alive:#8fbf96;--shade:0 0 0/.5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Onest,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--gold);color:#1a1a1a}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-underline-offset:3px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:14px 32px;border-bottom:1px solid var(--rule)}
+h1{margin:0;font:400 30px/1.1 "Alumni Sans",Onest,sans-serif;letter-spacing:.06em}
+h2{margin:0 0 6px;font:300 44px/1 "Alumni Sans",Onest,sans-serif;text-wrap:balance}
+h3{margin:22px 0 6px;font-size:15px;font-weight:600}
+nav{display:flex;margin-left:auto}
+nav button{min-height:44px;padding:0 14px;color:var(--soft)}
+nav button:hover{color:var(--ink)}
+nav button[aria-current=page]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+#q{width:180px;min-height:44px;padding:0 12px;background:var(--card);border:1px solid var(--rule)}
+#q::placeholder{color:var(--soft);opacity:1}
+#theme,.x{width:44px;height:44px;display:grid;place-items:center}
+main{padding:0 32px 60px}
+.bar{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:14px 0;color:var(--soft);font-size:15px}
+.bar button,.act{min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.bar button:hover,.act:hover{border-color:var(--ink)}
+.key{display:inline-flex;align-items:center;gap:7px}
+#tree{overflow:auto;height:calc(100vh - 160px);min-height:420px;margin:0 -32px;border-top:1px solid var(--rule);overscroll-behavior:contain;cursor:grab}
+#tree.drag{cursor:grabbing;user-select:none}
+#plane{position:relative}
+#plane svg.w{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.w path{fill:none;stroke:var(--line);stroke-width:1.4}
+.w path.q{stroke:var(--askline);stroke-dasharray:5 5}
+.w path.on{stroke:var(--gold);stroke-width:4;stroke-dasharray:none}
+.p{position:absolute;width:212px;height:62px;padding:8px 30px 8px 12px;text-align:left;background:var(--card);border:1px solid var(--rule);line-height:1.25}
+.p:hover{border-color:var(--ink)}
+.p b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;font-weight:600}
+.p small{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p .i{position:absolute;right:8px;top:9px}
+.p.q{border-style:dashed;border-color:var(--askline)}
+.q .i,.ask{color:var(--ask)}
+.p.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.p.on small,.p.on .i{color:inherit}
+.p.side{background:transparent}
+.p.side.on{background:var(--ink)}
+.more{position:absolute;min-width:44px;height:30px;padding:0 9px;font-size:13px;background:var(--paper);border:1px solid var(--line)}
+.more:hover{background:var(--ink);color:var(--paper)}
+#panel{position:fixed;inset:0 0 0 auto;width:min(440px,100vw);padding:20px 28px 40px;overflow:auto;background:var(--card);border-left:1px solid var(--rule);box-shadow:-12px 0 32px rgb(var(--shade));z-index:3}
+#panel[hidden]{display:none}
+#panel .x{position:sticky;top:0;float:right;margin:-8px -14px 0 8px;background:var(--card)}
+#panel p,#panel ul{margin:0 0 8px}
+#panel ul{padding-left:20px}
+.sub{color:var(--soft)}
+.lvl{display:flex;gap:8px;align-items:center;margin:14px 0;font-weight:500}
+.lk{text-decoration:underline;text-align:left;min-height:32px;margin-right:14px}
+figure{margin:12px 0 18px}
+figure img{display:block;width:100%;border:1px solid var(--rule);background:#fff}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.page{max-width:1080px;padding-top:36px}
+.page>.sub{max-width:65ch;margin:0 0 26px}
+.row{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr);gap:4px 14px;width:100%;padding:12px 0;border-bottom:1px solid var(--rule);text-align:left;align-items:start}
+button.row:hover b{text-decoration:underline}
+.row .i{margin-top:3px}
+.row b{font-weight:600}
+.qs{padding:22px 0;border-bottom:1px solid var(--rule)}
+.qs h3{margin:0 0 10px;font-size:19px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.cols h3{font-size:15px}
+.cols ul{margin:0;padding-left:18px}
+.tl{position:relative;padding-top:30px;min-width:640px}
+.tlw{overflow-x:auto}
+.yr{white-space:nowrap;position:absolute;top:0;bottom:0;border-left:1px solid var(--rule);padding-left:5px;font-size:13px;color:var(--soft)}
+.life{position:relative;display:block;width:100%;height:44px;text-align:left}
+.life span{position:absolute;top:27px;height:8px;background:var(--ink);min-width:8px}
+.life span.alive{background:var(--alive)}
+.life span.fade{background:linear-gradient(90deg,var(--ink),transparent)}
+.life span.q{background:repeating-linear-gradient(90deg,var(--askline) 0 6px,transparent 6px 10px)}
+.life em{position:absolute;top:4px;font-style:normal;font-size:14px;white-space:nowrap;background:var(--paper);padding-right:5px}
+.life:hover em{text-decoration:underline}
+.none{color:var(--soft);padding:22px 0}
+@media(max-width:760px){
+header{padding:10px 16px;gap:4px 12px}
+h1{flex:1;font-size:26px}
+nav{order:3;width:100%;margin:0 -10px}
+nav button{padding:0 10px}
+#q{order:4;width:100%;font-size:16px}
+main{padding:0 16px 40px}
+#tree{margin:0 -16px;height:calc(100vh - 270px)}
+#panel{padding:16px 18px 40px}
+.page{padding-top:24px}
+.row{grid-template-columns:22px 1fr}.row>*:nth-child(n+3){grid-column:2}
+.cols{grid-template-columns:1fr;gap:4px}
+.hide{display:none}
+}
+@media print{header nav,#q,#theme,.bar button{display:none}#tree{overflow:visible;height:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1></h1>
+<nav></nav>
+<input id="q" type="search" autocomplete="off">
+<button id="theme" type="button"></button>
+</header>
+<main></main>
+<aside id="panel" hidden tabindex="-1"></aside>
+<script>
+"use strict";
+const DATA = /*DATA*/{"title":"Our family","me":"p1","people":{"p1":{"name":"You","level":"family"}},"docs":{},"questions":[]}/*END*/;
+const P = DATA.people, DOC = DATA.docs, ME = DATA.me;
+const WORDS = {
+ en:{tree:"Tree",time:"Timeline",people:"People",check:"Questions",find:"Find a person",dark:"Dark theme",light:"Light theme",close:"Close",
+  document:"Found in documents",family:"Confirmed by family",likely:"Likely",question:"In question",why:"Why likely, not certain",whyq:"Why in question",fits:"What fits",missing:"What is missing",settle:"What would settle it",
+  parents:"Parents",siblings:"Brothers and sisters",partners:"Partners",children:"Children",docs:"Documents",born:"Born",died:"Died",place:"Place",living:"living",
+  from:"Start the tree here",back:"Back to the start",open:"Show everyone in this line",fold:"Show direct line only",ancestors:"The ancestors of",nobody:"Nobody matches this search.",
+  listsub:"Everyone in the family file.",asksub:"Each question lists what fits, what is missing, and what single record would settle it.",timesub:"A solid bar is a known life. Green reaches today. A fading bar means the year of death is unknown, and a dashed bar is a person in question.",undated:"No birth year",link:"Open the source",noq:"There are no open questions.",also:"People in question",relatives:"relatives",accepted:"Accepted, open the card for proof"},
+ uk:{tree:"Дерево",time:"Часова шкала",people:"Люди",check:"Питання",find:"Знайти людину",dark:"Темна тема",light:"Світла тема",close:"Закрити",
+  document:"Є в документах",family:"Підтверджено родиною",likely:"Ймовірно",question:"Під питанням",why:"Чому ймовірно, а не точно",whyq:"Чому під питанням",fits:"Що збігається",missing:"Чого бракує",settle:"Що це вирішить",
+  parents:"Батьки",siblings:"Брати й сестри",partners:"Подружжя",children:"Діти",docs:"Документи",born:"Народження",died:"Смерть",place:"Місце",living:"живе",
+  from:"Почати дерево звідси",back:"Повернутися на початок",open:"Показати всіх у цій лінії",fold:"Лише пряма лінія",ancestors:"Предки. Початок:",nobody:"Нікого не знайдено.",
+  listsub:"Усі, хто є в родинному файлі.",asksub:"У кожному питанні: що збігається, чого бракує і який запис його вирішить.",timesub:"Суцільна смуга — відоме життя. Зелена триває донині. Смуга, що згасає, означає, що рік смерті невідомий, а пунктирна показує людину під питанням.",undated:"Без року народження",link:"Відкрити джерело",noq:"Відкритих питань немає.",also:"Люди під питанням",relatives:"родичів",accepted:"Прийнято, доказ у картці"}};
+const T = WORDS[DATA.language] || WORDS.en;
+document.documentElement.lang = DATA.language || "en";
+
+const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids.filter(k => k != null && k !== "")); return n; };
+const btn = (cls, fn, ...kids) => { const b = el("button", cls, ...kids); b.type = "button"; b.onclick = fn; return b; };
+const ICON = {document:"M4 9.5l3.5 3.5L14 5.5",family:"M4 9.5l3.5 3.5L14 5.5",likely:"M4 9.5l3.5 3.5L14 5.5",question:"M6 6.8a3 3 0 1 1 4.4 2.6c-.9.5-1.4 1-1.4 2M9 14.4v.1",x:"M4 4l10 10M14 4L4 14",moon:"M14.5 11A6.5 6.5 0 0 1 7 3.5 6.5 6.5 0 1 0 14.5 11z",sun:"M9 5.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4M9 1.5v1.6M9 14.9v1.6M1.5 9h1.6M14.9 9h1.6M3.7 3.7l1.1 1.1M13.2 13.2l1.1 1.1M3.7 14.3l1.1-1.1M13.2 4.8l1.1-1.1"};
+const icon = k => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); s.setAttribute("viewBox", "0 0 18 18"); s.setAttribute("class", "i"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", ICON[k]); s.append(p); return s; };
+
+const year = s => { const m = /\b(1[5-9]\d\d|20\d\d)\b/.exec(s || ""); return m ? +m[1] : null; };
+const unsure = i => P[i].level === "question";
+const parents = i => (P[i].parents || []).filter(j => P[j]);
+const uniq = a => [...new Set(a)];
+const byBirth = a => a.sort((x, y) => (year(P[x].born) || 9999) - (year(P[y].born) || 9999));
+const children = i => byBirth(Object.keys(P).filter(j => parents(j).includes(i)));
+const siblings = i => byBirth(uniq(parents(i).flatMap(children)).filter(j => j !== i));
+const partners = i => uniq([...(P[i].partners || []), ...Object.keys(P).filter(j => (P[j].partners || []).includes(i)), ...children(i).flatMap(parents)]).filter(j => j !== i && P[j]);
+const rough = s => { const m = /^(about|before|after|бл\.|близько|до|після)(?=\s)/i.exec(s || ""); return m ? m[0] + " " : ""; };
+const dates = i => { const p = P[i]; if (p.living) return p.born ? `${T.born.toLowerCase()} ${p.born}` : T.living; if (p.born && p.died) return `${rough(p.born)}${year(p.born) || p.born}–${year(p.died) ? rough(p.died) + year(p.died) : "?"}`; return p.born ? `${T.born.toLowerCase()} ${p.born}` : p.died && year(p.died) ? `${T.died.toLowerCase()} ${p.died}` : ""; };
+
+let view = "tree", root = ME, open = new Set(), current = null, opener = null;
+const main = document.querySelector("main"), panel = document.getElementById("panel"), find = document.getElementById("q");
+
+/* path from the current root to a person, through any relationship */
+const near = i => uniq([...parents(i), ...children(i), ...partners(i)]);
+const pathTo = to => { const from = new Map([[root, null]]), line = [root]; for (const i of line) { if (i === to) break; for (const j of near(i)) if (!from.has(j)) { from.set(j, i); line.push(j); } } const out = []; for (let i = to; i != null && from.has(i); i = from.get(i)) out.push(i); return new Set(out); };
+
+/* ---------- tree: the root on the left, ancestors to the right ---------- */
+const W = 212, H = 62, GAPX = 64, GAPY = 12;
+function tree() {
+  const place = new Map(), wires = [], buttons = [], seen = new Set();
+  /* people drawn under someone: siblings, their partners, and any other parent of a half-sibling */
+  const extra = i => {
+    const out = [], add = j => { if (!out.includes(j) && j !== i) out.push(j); };
+    siblings(i).forEach(s => { add(s); partners(s).forEach(add); });
+    const line = new Set(parents(i));
+    siblings(i).flatMap(parents).filter(p => !line.has(p)).forEach(add);
+    if (i === root) { partners(i).forEach(add); children(i).forEach(c => { add(c); partners(c).forEach(add); }); }
+    return out.filter(j => !line.has(j));
+  };
+  const walk = (i, depth, top) => {
+    seen.add(i);
+    const others = extra(i).filter(j => !seen.has(j)), shown = open.has(i) ? others : [];
+    shown.forEach(j => seen.add(j));
+    const mine = [i, ...shown], height = mine.length * (H + GAPY) + (others.length ? 24 : 0);
+    let y = top; const up = [];
+    for (const p of parents(i)) if (!seen.has(p)) { const r = walk(p, depth + 1, y); up.push(p); y += r; }
+    const total = Math.max(height, y - top);
+    let start = up.length ? (place.get(up[0]).y + place.get(up[up.length - 1]).y) / 2 : top;
+    start = Math.max(top, Math.min(start, top + total - height));
+    mine.forEach((j, n) => place.set(j, {x: 24 + depth * (W + GAPX), y: start + n * (H + GAPY), side: n > 0}));
+    if (others.length) buttons.push({i, n: others.length, x: 24 + depth * (W + GAPX), y: start + mine.length * (H + GAPY) - GAPY + 5});
+    return total + 14;
+  };
+  const height = walk(root, 0, 20);
+  for (const [child] of place) for (const p of parents(child)) if (place.has(p)) wires.push([child, p, "up"]);
+  for (const [i] of place) for (const j of partners(i)) if (i < j && place.has(j) && place.get(i).x === place.get(j).x && !children(i).some(k => parents(k).includes(j) && place.has(k) && place.get(k).x < place.get(i).x)) wires.push([i, j, "pair"]);
+
+  const box = el("div"); box.id = "tree"; box.tabIndex = 0; box.setAttribute("role", "region"); box.setAttribute("aria-label", T.tree);
+  const plane = el("div"); plane.id = "plane";
+  plane.style.width = Math.max(...[...place.values()].map(p => p.x)) + W + 60 + "px"; plane.style.height = height + 40 + "px";
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "w"); svg.setAttribute("width", "100%"); svg.setAttribute("height", "100%"); svg.setAttribute("aria-hidden", "true");
+  const on = current ? pathTo(current) : new Set();
+  const draw = ([a, b, kind]) => {
+    const A = place.get(a), B = place.get(b), path = document.createElementNS("http://www.w3.org/2000/svg", "path"), r = 7;
+    let d;
+    if (kind === "pair" || A.x === B.x) { const x = A.x, y1 = A.y + H / 2, y2 = B.y + H / 2, s = Math.sign(y2 - y1) || 1; d = `M${x} ${y1}H${x - 12 + r}Q${x - 12} ${y1} ${x - 12} ${y1 + r * s}V${y2 - r * s}Q${x - 12} ${y2} ${x - 12 + r} ${y2}H${x}`; }
+    else { const right = B.x > A.x, x1 = right ? A.x + W : A.x, x2 = right ? B.x : B.x + W, y1 = A.y + H / 2, y2 = B.y + H / 2, m = right ? x2 - GAPX / 2 : x1 - GAPX / 2, s = Math.sign(y2 - y1), h = right ? 1 : -1; d = Math.abs(y2 - y1) < 2 * r ? `M${x1} ${y1}L${x2} ${y2}` : `M${x1} ${y1}H${m - r * h}Q${m} ${y1} ${m} ${y1 + r * s}V${y2 - r * s}Q${m} ${y2} ${m + r * h} ${y2}H${x2}`; }
+    path.setAttribute("d", d);
+    path.setAttribute("class", (unsure(a) || unsure(b) ? "q " : "") + (on.has(a) && on.has(b) ? "on" : ""));
+    svg.append(path);
+  };
+  wires.sort((x, y) => (on.has(x[0]) && on.has(x[1])) - (on.has(y[0]) && on.has(y[1]))).forEach(draw);
+  plane.append(svg);
+  for (const [i, at] of place) {
+    const b = btn("p" + (unsure(i) ? " q" : "") + (at.side ? " side" : "") + (i === current ? " on" : ""), () => show(i, b), el("b", "", P[i].name), el("small", "", dates(i)), icon(P[i].level));
+    b.style.left = at.x + "px"; b.style.top = at.y + "px"; b.dataset.id = i; b.title = `${P[i].name}. ${T[P[i].level]}`; plane.append(b);
+  }
+  for (const k of buttons) {
+    const b = btn("more", () => { open.has(k.i) ? open.delete(k.i) : open.add(k.i); keep(); }, open.has(k.i) ? "–" : `+${k.n}`);
+    b.setAttribute("aria-label", `${P[k.i].name}: ${k.n} ${T.relatives}`); b.setAttribute("aria-expanded", open.has(k.i)); b.style.left = k.x + "px"; b.style.top = k.y + "px"; plane.append(b);
+  }
+  box.append(plane);
+  let from = null;
+  box.onpointerdown = e => { if (e.pointerType === "mouse" && e.button === 0 && !e.target.closest("button")) { from = [e.clientX, e.clientY, box.scrollLeft, box.scrollTop]; box.setPointerCapture(e.pointerId); box.classList.add("drag"); } };
+  box.onpointermove = e => { if (from) { box.scrollLeft = from[2] - e.clientX + from[0]; box.scrollTop = from[3] - e.clientY + from[1]; } };
+  box.onpointerup = box.onpointercancel = () => { from = null; box.classList.remove("drag"); };
+  const all = buttons.length && buttons.every(k => open.has(k.i));
+  const bar = el("div", "bar", el("span", "", `${T.ancestors} ${P[root].name}`));
+  if (buttons.length) bar.append(btn("", () => { if (all) open.clear(); else buttons.forEach(k => open.add(k.i)); draw_(); }, all ? T.fold : T.open));
+  if (root !== ME) bar.append(btn("", () => { root = ME; open.clear(); draw_(); }, T.back));
+  for (const k of ["document", "question"]) bar.append(el("span", "key hide" + (k === "question" ? " ask" : ""), icon(k), k === "question" ? T.question : T.accepted));
+  main.append(bar, box);
+  const me = place.get(root); box.scrollTop = me.y - box.clientHeight / 2 + H / 2;
+}
+const keep = () => { const b = document.getElementById("tree"), at = b && [b.scrollLeft, b.scrollTop]; draw_(); const n = document.getElementById("tree"); if (at && n) [n.scrollLeft, n.scrollTop] = at; };
+
+/* ---------- the other three pages ---------- */
+const sheet = (title, sub) => { const s = el("section", "page", el("h2", "", title), el("p", "sub", sub)); main.append(s); return s; };
+const row = i => { const p = P[i], b = btn("row" + (unsure(i) ? " q" : ""), () => show(i, b), icon(p.level), el("b", "", p.name), el("span", "sub", dates(i)), el("span", "sub", [T[p.level], p.place].filter(Boolean).join(", "))); return b; };
+function people() {
+  const s = sheet(T.people, T.listsub), w = find.value.trim().toLowerCase();
+  const hit = Object.keys(P).filter(i => [P[i].name, P[i].also, P[i].place, P[i].born, P[i].died].join(" ").toLowerCase().includes(w)).sort((a, b) => P[a].name.localeCompare(P[b].name, DATA.language));
+  if (hit.length) s.append(...hit.map(row)); else s.append(el("p", "none", T.nobody));
+}
+function time() {
+  const s = sheet(T.time, T.timesub), now = new Date().getFullYear();
+  const dated = byBirth(Object.keys(P).filter(i => year(P[i].born))), rest = Object.keys(P).filter(i => !year(P[i].born));
+  if (dated.length) {
+    const lo = Math.floor(year(P[dated[0]].born) / 25) * 25, hi = now + 5, x = y => (y - lo) / (hi - lo) * 100, chart = el("div", "tl"), step = innerWidth < 760 || hi - lo > 200 ? 50 : 25;
+    for (let y = lo; y <= hi; y += step) { const g = el("div", "yr", String(y)); g.style.left = x(y) + "%"; chart.append(g); }
+    for (const i of dated) {
+      const b = year(P[i].born), d = year(P[i].died), end = d || (P[i].living ? now : Math.min(b + 55, now));
+      const bar = el("span", unsure(i) ? "q" : P[i].living ? "alive" : d ? "" : "fade"), name = el("em", "", `${P[i].name}, ${dates(i)}`), r = btn("life", () => show(i, r), name, bar);
+      bar.style.left = x(b) + "%"; bar.style.width = x(end) - x(b) + "%"; if (x(b) > 62) { name.style.right = 100 - x(end) + "%"; } else name.style.left = x(b) + "%"; chart.append(r);
+    }
+    s.append(el("div", "tlw", chart));
+  }
+  if (rest.length) s.append(el("h3", "", T.undated), ...rest.map(row));
+}
+const list = a => el("ul", "", ...[a].flat().map(x => el("li", "", x)));
+const links = a => el("p", "", ...a.map(i => btn("lk", () => show(i), P[i].name)));
+function check() {
+  const s = sheet(T.check, T.asksub), q = DATA.questions || [];
+  for (const z of q) {
+    const c = el("div", "cols");
+    for (const k of ["fits", "missing", "settle"]) if (z[k]) c.append(el("div", "", el("h3", "", T[k]), list(z[k])));
+    s.append(el("article", "qs", el("h3", "", z.title), c, z.people ? links(z.people.filter(i => P[i])) : null));
+  }
+  if (!q.length) s.append(el("p", "none", T.noq));
+  const a = Object.keys(P).filter(i => unsure(i)); if (a.length) s.append(el("h3", "", T.also), ...a.map(row));
+}
+const VIEW = {tree, time, people, check};
+function draw_() {
+  main.textContent = ""; VIEW[view]();
+  document.querySelectorAll("nav button").forEach(b => b.dataset.v === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+}
+
+/* ---------- a person ---------- */
+function show(i, from, quiet) {
+  if (from) opener = i;
+  current = i; const p = P[i]; panel.textContent = "";
+  const x = btn("x", hide, icon("x")); x.setAttribute("aria-label", T.close);
+  panel.append(x, el("h2", "", p.name));
+  if (p.also) panel.append(el("p", "sub", p.also));
+  panel.append(el("div", "lvl" + (unsure(i) ? " ask" : ""), icon(p.level), T[p.level]));
+  for (const k of ["born", "died", "place"]) if (p[k]) panel.append(el("p", "", el("span", "sub", T[k] + ": "), p[k]));
+  if (p.note) panel.append(el("p", "", p.note));
+  const d = (p.docs || []).filter(k => DOC[k]);
+  if (d.length) panel.append(el("h3", "", T.docs));
+  for (const k of d) {
+    const z = DOC[k], f = el("figure");
+    if (z.image) { const m = el("img"); m.src = z.image; m.alt = z.title; f.append(m); }
+    const c = el("figcaption", "", el("b", "", z.title), el("br"), z.code);
+    if (z.text) c.append(el("br"), z.text);
+    if (/^https?:\/\//.test(z.url || "")) { const a = el("a", "", T.link); a.href = z.url; a.target = "_blank"; a.rel = "noopener"; c.append(el("br"), a); }
+    f.append(c); panel.append(f);
+  }
+  if (p.why) panel.append(el("h3", "", unsure(i) ? T.whyq : T.why), list(p.why));
+  for (const k of ["fits", "missing", "settle"]) if (p[k]) panel.append(el("h3", "", T[k]), list(p[k]));
+  for (const [k, a] of [["parents", parents(i)], ["partners", partners(i)], ["children", children(i)], ["siblings", siblings(i)]]) if (a.length) panel.append(el("h3", "", T[k]), links(a));
+  if (i !== root) panel.append(btn("act", () => { root = i; open.clear(); view = "tree"; hide(); }, T.from));
+  panel.hidden = false; panel.scrollTop = 0; panel.setAttribute("aria-label", p.name);
+  if (view === "tree") {
+    keep(); const b = document.querySelector(`.p[data-id="${CSS.escape(i)}"]`), t = document.getElementById("tree");
+    if (b && innerWidth > 900) { const over = b.offsetLeft + W + 40 - t.scrollLeft - (t.clientWidth - panel.offsetWidth); if (over > 0) t.scrollLeft += over; if (b.offsetTop < t.scrollTop + 20 || b.offsetTop + H > t.scrollTop + t.clientHeight - 20) t.scrollTop = b.offsetTop - t.clientHeight / 2; }
+  }
+  if (!quiet) x.focus({preventScroll: true});
+}
+function hide() {
+  if (panel.hidden) return;
+  panel.hidden = true; current = null; view === "tree" ? keep() : 0;
+  const b = opener && document.querySelector(`[data-id="${CSS.escape(opener)}"]`); if (b) b.focus({preventScroll: true}); opener = null;
+}
+addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+
+/* ---------- header ---------- */
+document.querySelector("h1").textContent = DATA.title;
+document.querySelector("nav").append(...["tree", "time", "people", "check"].map(v => { const b = btn("", () => { view = v; find.value = ""; hide(); draw_(); }, T[v]); b.dataset.v = v; return b; }));
+find.placeholder = T.find; find.setAttribute("aria-label", T.find);
+find.oninput = () => { view = "people"; draw_(); };
+const theme = document.getElementById("theme"), dress = d => { document.documentElement.dataset.theme = d ? "dark" : "light"; theme.replaceChildren(icon(d ? "sun" : "moon")); theme.setAttribute("aria-label", d ? T.light : T.dark); };
+let dark = false; try { dark = localStorage.getItem("theme") === "dark"; } catch (e) {}
+theme.onclick = () => { dark = !dark; dress(dark); try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {} };
+dress(dark);
+/* a link can end in #time, #people, #check or #person-id */
+const at = decodeURIComponent(location.hash.slice(1));
+if (Object.hasOwn(VIEW, at)) view = at;
+draw_();
+if (Object.hasOwn(P, at)) show(at, null, true);
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+# Heritage with Claude
+
+A plan, from zero, for people who want to research their family history with Claude.
+
+![A page of an old register turning into a family tree](assets/hero.png)
+
+You bring names, stories and old papers. Claude searches catalogues, reads handwritten books, keeps the record straight and draws the tree. You decide what is true.
+
+This repository is the method we arrived at while researching a real family in 18th–20th century church and civil records. The family itself is not here. Every person, village and archive code in the examples is invented.
+
+[Українською](README.uk.md)
+
+## Start here
+
+**Give Claude this link and it sets itself up.** In [Claude Code](https://code.claude.com/docs/en/overview), in the terminal or the desktop app, paste:
+
+> Help me research my family history using https://github.com/olenaliuby/heritage-with-claude. Copy it into a new folder on my computer, read its CLAUDE.md, and start with me from the beginning.
+
+Claude copies the folder, makes a private place for your material, asks a few questions about who you know, and starts stage 1. You do not need to know how to program.
+
+Then:
+
+1. Put what you have in the `my-family/` folder: a GEDCOM export, photos of documents, notes from relatives. Git ignores that folder, so it stays on your computer.
+2. Follow [the plan](docs/01-plan.md) one stage at a time. To move on, say "next stage".
+
+**Already have a project folder?** Install only the skills:
+
+```
+/plugin marketplace add olenaliuby/heritage-with-claude
+/plugin install heritage@heritage-with-claude
+```
+
+## The plan in one picture
+
+![Eight stages, from talking to relatives to asking the archives](assets/plan.png)
+
+| Stage | What you do | What Claude does |
+|---|---|---|
+| 1. Collect | Call relatives, photograph papers | Turns it all into one table with a source for every fact |
+| 2. Map | Confirm villages, faith, spelling | Finds which parish and which archive held the books |
+| 3. Search | Sign in where a site needs it | Searches catalogues and indexes, logs every empty result |
+| 4. Read | Look at the doubtful words | Opens scans, reads the handwriting, crops the proof |
+| 5. Weigh | Decide what the family accepts | Lists what fits, what does not, and what would settle it |
+| 6. Show | Say what is unclear | Builds the tree page with a proof behind every card |
+| 7. Ask | Approve and send the letters | Drafts requests with exact file numbers |
+| 8. Keep | Choose who may see it | Saves notes, images and the search log in plain files |
+
+## What makes this work
+
+**Every fact carries its proof.** Archive code, page, link, an image of the record and a level of confidence. Without a document it is called an assumption.
+
+![Four levels of confidence: document, family, likely, question](assets/evidence.png)
+
+**"Likely" always says why.** A label alone starts arguments. A label with the missing link named tells you what to look for next.
+
+**An empty search is a result.** Write down which book was read, for which years, and how completely. Otherwise you will read it again in a month.
+
+**The same name is not the same person.** Match date, place and parents before merging anyone.
+
+## Reading a whole book in a few minutes
+
+In many registers the clerk wrote each surname sideways in the margin. Cut out only the margins, turn them, stack them, and a year of baptisms fits on one sheet. You then open only the pages that matter.
+
+![Margins of a register cut out, rotated and stacked](assets/margin-trick.png)
+
+`tools/margin_strips.py` does this. The full method is in [Reading old books](docs/05-reading-old-books.md).
+
+## The tree page
+
+`demo/tree.html` is a complete family tree in one file. Open it in a browser, or ask Claude to turn it into an artifact.
+
+![The tree page with a person's proof open beside it](assets/demo-light.png)
+
+It has an ancestor tree, a timeline, a list of everyone and a page of open questions. Selecting a person opens the proof. Light and dark themes are included. The look and the reasons behind it are in [Tree page style](docs/08-tree-page-style.md).
+
+To make yours, fill in `templates/family.json` and run:
+
+```bash
+python3 tools/build_tree.py my-family/family.json my-family/tree.html
+```
+
+## What is inside
+
+| Path | What it is |
+|---|---|
+| [docs/01-plan.md](docs/01-plan.md) | The plan, stage by stage, with a prompt for each |
+| [docs/02-what-you-need.md](docs/02-what-you-need.md) | Accounts, tools, papers, and what is optional |
+| [docs/03-sources.md](docs/03-sources.md) | Where records are, by region |
+| [docs/04-evidence.md](docs/04-evidence.md) | How to judge a match |
+| [docs/05-reading-old-books.md](docs/05-reading-old-books.md) | Finding the page and reading the hand |
+| [docs/06-asking-people-and-archives.md](docs/06-asking-people-and-archives.md) | Questions for relatives, letters to archives |
+| [docs/07-lessons.md](docs/07-lessons.md) | Mistakes we made, so you can skip them |
+| [docs/08-tree-page-style.md](docs/08-tree-page-style.md) | Colours, type, layout and interaction rules |
+| [docs/09-privacy.md](docs/09-privacy.md) | Living people, sharing, and what never to upload |
+| [CLAUDE.md](CLAUDE.md) | The rules Claude follows in this folder |
+| `.claude/skills/` | Three skills: run the research, read old records, design the tree page |
+| `templates/` | Family file, person note, search log, archive letters |
+| `tools/` | Small Python scripts |
+
+## Licence
+
+Text, code and images are under the [MIT licence](LICENSE). The illustrations were drawn with code; their sources are in `assets/src/`. The tools and archives we mention have their own licences and terms.
