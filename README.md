@@ -1,4 +1,4 @@
-# Heritage with Claude
+# Proven roots
 
 A plan, from zero, for people who want to research their family history with Claude.
 
@@ -14,7 +14,7 @@ This repository is the method we arrived at while researching a real family in 1
 
 **Give Claude this link and it sets itself up.** In [Claude Code](https://code.claude.com/docs/en/overview), in the terminal or the desktop app, paste:
 
-> Help me research my family history using https://github.com/olenaliuby/heritage-with-claude. Copy it into a new folder on my computer, read its CLAUDE.md, and start with me from the beginning.
+> Help me research my family history using https://github.com/olenaliuby/proven-roots. Copy it into a new folder on my computer, read its CLAUDE.md, and start with me from the beginning.
 
 Claude copies the folder, makes a private place for your material, asks a few questions about who you know, and starts stage 1. You do not need to know how to program.
 
@@ -26,14 +26,14 @@ Then:
 **Already have a project folder?** Install only the skill. In Claude Code:
 
 ```
-/plugin marketplace add olenaliuby/heritage-with-claude
-/plugin install heritage@heritage-with-claude
+/plugin marketplace add olenaliuby/proven-roots
+/plugin install proven-roots@proven-roots
 ```
 
 Or, for Codex and other agents that read skills:
 
 ```bash
-npx skills add olenaliuby/heritage-with-claude
+npx skills add olenaliuby/proven-roots
 ```
 
 ## The plan in one picture
