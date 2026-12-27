@@ -19,4 +19,6 @@ python3 evals/run.py namesake --model opus
 
 This starts Claude Code once for each case and uses your plan. The script checks what the family file says afterwards. Then read each `answer.md` beside its rubric: only a person can judge whether the explanation is honest and clear.
 
+Last run: 27 December 2026, model `sonnet`. No answer fell for its trap. Two script checks failed at first. In `same-name-after-death` the check was too strict and was corrected. In `unread-pages` Claude wrote an unproven conclusion into the family file, marked as not proven, so the skill now forbids that. Both cases were run again and passed. One run is a sample, not a guarantee.
+
 To add a case, edit `make_cases.py` and add a check to `run.py`. Invent everything: no real families here.

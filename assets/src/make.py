@@ -78,7 +78,7 @@ def records():
         shot(spread(n), DEMO / "scans" / f"{n + 1:04d}.jpg", 2000, 1400)
     shot(record([("№", "9", 60), ("Рожденія", "2 февр.", 130), ("Имя", "Анна", 180), ("Родители", "дер. Вымысловка, крестьянинъ Иванъ Григорьевъ Барвинокъ и законная жена его Марія", 640), ("Воспріемники", "Лука Кленъ и Ирина Сокирко", 330)], 11), DEMO / "proofs/birth1899.jpg", 1500, 430)
     shot(record([("№", "17", 60), ("Рожденія", "25 марта", 130), ("Имя", "Матрона", 180), ("Родители", "дер. Вымысловка, крестьянинъ Феодоръ Ластовка и законная жена его Іустина", 640), ("Воспріемники", "Маркъ Калина и Анна Дубъ", 330)], 12), DEMO / "proofs/birth1908.jpg", 1500, 430)
-    shot(record([("№", "5", 60), ("Число", "27 января", 130), ("Женихъ", "дер. Вымысловка, крестьянинъ Иванъ Григорьевъ Барвинокъ, первымъ бракомъ", 480), ("Лѣта", "22", 70), ("Невѣста", "тойже деревни крестьянская дочь Марія Павлова Дубъ, первымъ бракомъ", 480), ("Лѣта", "18", 70)], 13), DEMO / "proofs/marriage1896.jpg", 1500, 430)
+    shot(record([("№", "5", 60), ("Число", "28 января", 120), ("Женихъ", "дер. Вымысловка, крестьянинъ Иванъ Григорьевъ Барвинокъ, первымъ бракомъ", 400), ("Лѣта", "22", 66), ("Невѣста", "тойже деревни крестьянская дочь Марія Павлова Дубъ, первымъ бракомъ", 400), ("Лѣта", "18", 66), ("Поручители", "Лука Кленъ и Карпъ Сокирко", 250)], 13), DEMO / "proofs/marriage1896.jpg", 1500, 430)
     shot(record([("№", "31", 60), ("Народження", "14 березня 1930", 170), ("Ім’я", "Барвінок Василь", 220), ("Батько", "Барвінок Петро, 25 років, с. Вимислівка", 460), ("Мати", "Барвінок Мотря, 22 роки", 400)], 14), DEMO / "proofs/civil1930.jpg", 1500, 430)
 
 
@@ -146,10 +146,13 @@ def demo():
     dark = html.replace('localStorage.getItem("theme") === "dark"', "true")
     shot(html, IMAGES / "demo-light.png", 1440, 900, raw="#ivan")
     shot(dark, IMAGES / "demo-dark.png", 1440, 900, raw="#ivan")
-    shot(html, IMAGES / "demo-circle.png", 1440, 1060, raw="#circle")
-    shot(dark, IMAGES / "demo-circle-dark.png", 1440, 1060, raw="#circle")
+    shot(html, IMAGES / "demo-circle.png", 1440, 1060, raw="#circle-all")
+    shot(dark, IMAGES / "demo-circle-dark.png", 1440, 1060, raw="#circle-all")
     shot(html, IMAGES / "demo-down.png", 1440, 900, raw="#down")
-    shot(html, IMAGES / "demo-timeline.png", 1440, 1000, raw="#time")
+    shot(html, IMAGES / "demo-timeline.png", 1440, 1000, raw="#time-all")
+    shot(html, IMAGES / "demo-whole.png", 1440, 1000, raw="#side-all")
+    shot(html, IMAGES / "demo-families.png", 1440, 1000, raw="#families")
+    shot(html, IMAGES / "demo-numbers.png", 1440, 1000, raw="#numbers")
     shot(html, IMAGES / "demo-questions.png", 1440, 1000, raw="#check")
 
 

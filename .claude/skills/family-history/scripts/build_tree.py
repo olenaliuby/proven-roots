@@ -12,7 +12,7 @@ import json
 import re
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 from check_family import check
 from family import hide_living, independent, kinship, load
@@ -32,13 +32,23 @@ if a.hide_living:
 data["kin"] = kinship(data)
 for link in data["links"]:
     link["records"] = independent(link.get("docs", []), data["docs"])
-for key, doc in data["docs"].items():
+
+
+def inside(path, size):
+    picture = ImageOps.exif_transpose(Image.open(source.parent / path)).convert("RGB")
+    picture.thumbnail((size, size))
+    buffer = io.BytesIO()
+    picture.save(buffer, "JPEG", quality=80)
+    return "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode()
+
+
+for doc in data["docs"].values():
+    doc.pop("page", None)  # the whole page stays on this computer
     if doc.get("image"):
-        picture = Image.open(source.parent / doc["image"]).convert("RGB")
-        picture.thumbnail((1400, 1400))
-        buffer = io.BytesIO()
-        picture.save(buffer, "JPEG", quality=80)
-        doc["image"] = "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode()
+        doc["image"] = inside(doc["image"], 1400)
+for person in data["people"].values():
+    if person.get("photo"):
+        person["photo"] = inside(person["photo"], 480)
 page = (Path(__file__).resolve().parent.parent / "assets/tree.html").read_text(encoding="utf-8")
 payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 page = page.replace("__TITLE__", html.escape(data.get("title", "Our family")))

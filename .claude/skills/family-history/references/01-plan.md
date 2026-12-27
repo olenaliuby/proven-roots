@@ -51,7 +51,7 @@ Start from the most recent person with a known date and village, and go back one
 - Then deaths. They sometimes name the surviving family.
 - Household lists connect generations when births are missing.
 
-> Open file [code], [parish], [years]. Find the section and read it completely for [surnames]. For every hit give the frame, the original text, a translation and a cropped image. Tell me which pages you could not read.
+> Open file [code], [parish], [years]. Find the section and read it completely for [surnames]. For every hit save the frame, a cropped image, the full original text and a Ukrainian translation. Tell me which pages you could not read.
 
 **You have finished when** the section has been read from the first page to the last, not only until the first match.
 

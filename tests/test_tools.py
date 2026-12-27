@@ -42,6 +42,24 @@ class Tools(unittest.TestCase):
         self.run_("build_tree", "my-family/family.json", "my-family/tree.html")
         self.assertIn("0 searches", self.run_("coverage", "my-family/search-log.csv"))
 
+    def test_weather_never_guesses(self):
+        self.assertIn("starts in 1940", self.run_("weather", "1896-02-09", "48.9", "28.1", ok=False))
+        sys.path.insert(0, str(SCRIPTS))
+        from weather import describe
+        self.assertEqual(describe({"temperature_2m_min": [-17.2], "temperature_2m_max": [-8.0], "snowfall_sum": [0.0], "precipitation_sum": [0.0], "cloud_cover_mean": [5]}), "\u221217 to \u22128 \u00b0C, clear, dry")
+        self.assertEqual(describe({"temperature_2m_min": [None], "temperature_2m_max": [None]}), "")
+
+    def test_exports_carry_events_and_transcripts(self):
+        demo = ROOT / "demo/family.json"
+        self.run_("export", "gedcom", demo, "t.ged")
+        self.run_("export", "report", demo, "t.html")
+        self.run_("export", "obsidian", demo, "vault")
+        ged = (self.dir / "t.ged").read_text(encoding="utf-8")
+        self.assertIn("1 MARR\n2 DATE @#DJULIAN@ 28 JAN 1896", ged)
+        for text in (ged, (self.dir / "t.html").read_text(encoding="utf-8"), (self.dir / "vault/Ivan Barvinok.md").read_text(encoding="utf-8")):
+            for words in ("Luka Klen (witness)", "\u041f\u043e\u0440\u0443\u0447\u0438\u0442\u0435\u043b\u0438", "\u0421\u0432\u0456\u0434\u043a\u0438"):
+                self.assertIn(words, text)
+
     def test_scans(self):
         self.run_("contact_sheet", SCANS, "sheet.jpg", "1-5")
         self.run_("margin_strips", SCANS, "strips.jpg", "1-3")

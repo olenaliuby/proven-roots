@@ -14,7 +14,7 @@ OPEN = {"question", "likely"}
 
 def load(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    for key, empty in (("people", {}), ("links", []), ("docs", {}), ("questions", [])):
+    for key, empty in (("people", {}), ("links", []), ("docs", {}), ("questions", []), ("events", [])):
         data.setdefault(key, empty)
     return data
 
@@ -106,7 +106,16 @@ def hide_living(data):
             for k in set(link) - {"child", "parents", "couple"}:
                 del link[k]
             link["level"] = "family"
-    used = {d for x in [*data["people"].values(), *data["links"]] for d in x.get("docs", [])}
+    # an event stays only if no living person is in it, and names nobody who may be alive
+    data["events"] = [e for e in data["events"] if not hidden & set(e["people"])]
+    for e in data["events"]:
+        recent = date.today().year - (year(e.get("when")) or date.today().year) < 100
+        e["present"] = [g for g in e.get("present", []) if (g["id"] not in hidden if "id" in g else not recent)]
+        if not e.get("docs"):  # what relatives told may describe them
+            for k in ("text", "weather"):
+                e.pop(k, None)
+        e.pop("told_by", None)
+    used = {d for x in [*data["people"].values(), *data["links"], *data["events"]] for d in x.get("docs", [])}
     data["docs"] = {k: v for k, v in data["docs"].items() if k in used}
     data["questions"] = [q for q in data["questions"] if not hidden & set(q.get("people", []))]
     # the keys can be names too, so replace them everywhere
@@ -146,3 +155,11 @@ def relatives(data, levels=LEVELS):
                 if not any(x["level"] == "question" and x.get("child") == i and {a, b} & set(x["parents"]) for x in data["links"]):
                     add(a, "partners", b)
     return out
+
+
+EVENTS = {"marriage", "christening", "burial", "other"}
+
+
+def event_people(event, people):
+    """Those present, as text: 'Luka Klen (witness)'."""
+    return [(people[g["id"]]["name"] if "id" in g else g["name"]) + (f" ({g['role']})" if g.get("role") else "") for g in event.get("present", [])]
