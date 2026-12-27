@@ -59,6 +59,9 @@ main{padding:0 32px 60px}
 #panel .x{position:sticky;top:0;float:right;margin:-8px -14px 0 8px;background:var(--card)}
 #panel p,#panel ul{margin:0 0 8px}
 #panel ul{padding-left:20px}
+.tie{margin:18px 0;padding-top:2px;border-top:1px solid var(--rule)}
+.tie h3{margin-top:14px}
+h4{margin:12px 0 4px;font-size:14px;font-weight:500;color:var(--soft)}
 .sub{color:var(--soft)}
 .lvl{display:flex;gap:8px;align-items:center;margin:14px 0;font-weight:500}
 .lk{text-decoration:underline;text-align:left;min-height:32px;margin-right:14px}
@@ -115,19 +118,19 @@ main{padding:0 16px 40px}
 <aside id="panel" hidden tabindex="-1"></aside>
 <script>
 "use strict";
-const DATA = /*DATA*/{"title":"Our family","me":"p1","people":{"p1":{"name":"You","level":"family"}},"docs":{},"questions":[]}/*END*/;
-const P = DATA.people, DOC = DATA.docs, ME = DATA.me;
+const DATA = /*DATA*/{"title":"Our family","me":"p1","people":{"p1":{"name":"You"}},"links":[],"docs":{},"questions":[],"kin":{}}/*END*/;
+const P = DATA.people, DOC = DATA.docs, ME = DATA.me, LINKS = DATA.links, KIN = DATA.kin;
 const WORDS = {
  en:{tree:"Tree",time:"Timeline",people:"People",check:"Questions",find:"Find a person",dark:"Dark theme",light:"Light theme",close:"Close",
-  document:"Found in documents",family:"Confirmed by family",likely:"Likely",question:"In question",why:"Why likely, not certain",whyq:"Why in question",fits:"What fits",missing:"What is missing",settle:"What would settle it",
+  document:"Proven by documents",family:"Confirmed by family",likely:"Likely",question:"In question",kin:"Kinship",found:"Found in documents",nodoc:"No document yet",parentsof:"parents",father:"father",mother:"mother",parent:"parent",couple:"a couple",and:"and",records:"independent records",depend:"People who depend on it",why:"Why likely, not certain",whyq:"Why in question",fits:"What fits",missing:"What is missing",settle:"What would settle it",
   parents:"Parents",siblings:"Brothers and sisters",partners:"Partners",children:"Children",docs:"Documents",born:"Born",died:"Died",place:"Place",living:"living",
   from:"Start the tree here",back:"Back to the start",open:"Show everyone in this line",fold:"Show direct line only",ancestors:"The ancestors of",nobody:"Nobody matches this search.",
-  listsub:"Everyone in the family file.",asksub:"Each question lists what fits, what is missing, and what single record would settle it.",timesub:"A solid bar is a known life. Green reaches today. A fading bar means the year of death is unknown, and a dashed bar is a person in question.",undated:"No birth year",link:"Open the source",noq:"There are no open questions.",also:"People in question",relatives:"relatives",accepted:"Accepted, open the card for proof"},
+  listsub:"Everyone in the family file.",asksub:"Every unproven link: what fits, what is missing, and what single record would settle it. The link that most people depend on comes first.",timesub:"A solid bar is a known life. Green reaches today. A fading bar means the year of death is unknown, and a dashed bar is a person in question.",undated:"No birth year",link:"Open the source",noq:"There are no open questions.",relatives:"relatives",accepted:"Accepted, open the card for proof"},
  uk:{tree:"Дерево",time:"Часова шкала",people:"Люди",check:"Питання",find:"Знайти людину",dark:"Темна тема",light:"Світла тема",close:"Закрити",
-  document:"Є в документах",family:"Підтверджено родиною",likely:"Ймовірно",question:"Під питанням",why:"Чому ймовірно, а не точно",whyq:"Чому під питанням",fits:"Що збігається",missing:"Чого бракує",settle:"Що це вирішить",
+  document:"Доведено документами",family:"Підтверджено родиною",likely:"Ймовірно",question:"Під питанням",kin:"Спорідненість",found:"Є в документах",nodoc:"Документа поки немає",parentsof:"батьки",father:"батько",mother:"мати",parent:"один із батьків",couple:"подружжя",and:"і",records:"незалежних записів",depend:"Від цього залежать",why:"Чому ймовірно, а не точно",whyq:"Чому під питанням",fits:"Що збігається",missing:"Чого бракує",settle:"Що це вирішить",
   parents:"Батьки",siblings:"Брати й сестри",partners:"Подружжя",children:"Діти",docs:"Документи",born:"Народження",died:"Смерть",place:"Місце",living:"живе",
   from:"Почати дерево звідси",back:"Повернутися на початок",open:"Показати всіх у цій лінії",fold:"Лише пряма лінія",ancestors:"Предки. Початок:",nobody:"Нікого не знайдено.",
-  listsub:"Усі, хто є в родинному файлі.",asksub:"У кожному питанні: що збігається, чого бракує і який запис його вирішить.",timesub:"Суцільна смуга — відоме життя. Зелена триває донині. Смуга, що згасає, означає, що рік смерті невідомий, а пунктирна показує людину під питанням.",undated:"Без року народження",link:"Відкрити джерело",noq:"Відкритих питань немає.",also:"Люди під питанням",relatives:"родичів",accepted:"Прийнято, доказ у картці"}};
+  listsub:"Усі, хто є в родинному файлі.",asksub:"Усі недоведені зв’язки: що збігається, чого бракує і який запис це вирішить. Першим стоїть той, від якого залежить найбільше людей.",timesub:"Суцільна смуга — відоме життя. Зелена триває донині. Смуга, що згасає, означає, що рік смерті невідомий, а пунктирна показує людину під питанням.",undated:"Без року народження",link:"Відкрити джерело",noq:"Відкритих питань немає.",relatives:"родичів",accepted:"Прийнято, доказ у картці"}};
 const T = WORDS[DATA.language] || WORDS.en;
 document.documentElement.lang = DATA.language || "en";
 
@@ -137,13 +140,19 @@ const ICON = {document:"M4 9.5l3.5 3.5L14 5.5",family:"M4 9.5l3.5 3.5L14 5.5",li
 const icon = k => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); s.setAttribute("viewBox", "0 0 18 18"); s.setAttribute("class", "i"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", ICON[k]); s.append(p); return s; };
 
 const year = s => { const m = /\b(1[5-9]\d\d|20\d\d)\b/.exec(s || ""); return m ? +m[1] : null; };
-const unsure = i => P[i].level === "question";
-const parents = i => (P[i].parents || []).filter(j => P[j]);
+/* how sure the kinship is comes from the links, worked out by build_tree.py */
+const sure = i => KIN[i] ? KIN[i].level : "family";
+const unsure = i => sure(i) === "question";
 const uniq = a => [...new Set(a)];
+const up = {}, pair = {};
+[...LINKS].sort((a, b) => (a.level === "question") - (b.level === "question")).forEach(l => { if (l.child) (up[l.child] ||= []).push(l); else l.couple.forEach((i, n) => (pair[i] ||= []).push(l.couple[1 - n])); });
+const parents = i => (up[i] || []).flatMap(l => l.parents);
+const between = (a, b) => { const l = LINKS.find(l => l.child ? l.child === a && l.parents.includes(b) || l.child === b && l.parents.includes(a) : l.couple.includes(a) && l.couple.includes(b)) || LINKS.find(l => l.child && l.parents.includes(a) && l.parents.includes(b)); return l && l.level; };
+const linkName = l => l.child ? `${P[l.child].name}: ${l.parents.length > 1 ? T.parentsof : {M: T.father, F: T.mother}[P[l.parents[0]].sex] || T.parent} ${l.parents.map(i => P[i].name).join(` ${T.and} `)}` : `${l.couple.map(i => P[i].name).join(` ${T.and} `)}: ${T.couple}`;
 const byBirth = a => a.sort((x, y) => (year(P[x].born) || 9999) - (year(P[y].born) || 9999));
 const children = i => byBirth(Object.keys(P).filter(j => parents(j).includes(i)));
 const siblings = i => byBirth(uniq(parents(i).flatMap(children)).filter(j => j !== i));
-const partners = i => uniq([...(P[i].partners || []), ...Object.keys(P).filter(j => (P[j].partners || []).includes(i)), ...children(i).flatMap(parents)]).filter(j => j !== i && P[j]);
+const partners = i => uniq([...(pair[i] || []), ...children(i).flatMap(c => up[c].filter(l => l.parents.includes(i)).flatMap(l => l.parents))]).filter(j => j !== i && P[j]);
 const rough = s => { const m = /^(about|before|after|бл\.|близько|до|після)(?=\s)/i.exec(s || ""); return m ? m[0] + " " : ""; };
 const dates = i => { const p = P[i]; if (p.living) return p.born ? `${T.born.toLowerCase()} ${p.born}` : T.living; if (p.born && p.died) return `${rough(p.born)}${year(p.born) || p.born}–${year(p.died) ? rough(p.died) + year(p.died) : "?"}`; return p.born ? `${T.born.toLowerCase()} ${p.born}` : p.died && year(p.died) ? `${T.died.toLowerCase()} ${p.died}` : ""; };
 
@@ -187,7 +196,7 @@ function tree() {
 
   const box = el("div"); box.id = "tree"; box.tabIndex = 0; box.setAttribute("role", "region"); box.setAttribute("aria-label", T.tree);
   const plane = el("div"); plane.id = "plane";
-  plane.style.width = Math.max(...[...place.values()].map(p => p.x)) + W + 60 + "px"; plane.style.height = height + 40 + "px";
+  plane.style.width = Math.max(...[...place.values()].map(p => p.x)) + W + 60 + (current && innerWidth > 900 ? panel.offsetWidth || 440 : 0) + "px"; plane.style.height = height + 40 + "px";
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "w"); svg.setAttribute("width", "100%"); svg.setAttribute("height", "100%"); svg.setAttribute("aria-hidden", "true");
   const on = current ? pathTo(current) : new Set();
   const draw = ([a, b, kind]) => {
@@ -196,14 +205,14 @@ function tree() {
     if (kind === "pair" || A.x === B.x) { const x = A.x, y1 = A.y + H / 2, y2 = B.y + H / 2, s = Math.sign(y2 - y1) || 1, g = kind === "pair" ? 18 : 9; /* couples and parents get separate tracks */ d = `M${x} ${y1}H${x - g + r}Q${x - g} ${y1} ${x - g} ${y1 + r * s}V${y2 - r * s}Q${x - g} ${y2} ${x - g + r} ${y2}H${x}`; }
     else { const right = B.x > A.x, x1 = right ? A.x + W : A.x, x2 = right ? B.x : B.x + W, y1 = A.y + H / 2, y2 = B.y + H / 2, m = right ? x2 - GAPX / 2 : x1 - GAPX / 2, s = Math.sign(y2 - y1), h = right ? 1 : -1; d = Math.abs(y2 - y1) < 2 * r ? `M${x1} ${y1}L${x2} ${y2}` : `M${x1} ${y1}H${m - r * h}Q${m} ${y1} ${m} ${y1 + r * s}V${y2 - r * s}Q${m} ${y2} ${m + r * h} ${y2}H${x2}`; }
     path.setAttribute("d", d);
-    path.setAttribute("class", (unsure(a) || unsure(b) ? "q " : "") + (on.has(a) && on.has(b) ? "on" : ""));
+    path.setAttribute("class", (between(a, b) === "question" ? "q " : "") + (on.has(a) && on.has(b) ? "on" : ""));
     svg.append(path);
   };
   wires.sort((x, y) => (on.has(x[0]) && on.has(x[1])) - (on.has(y[0]) && on.has(y[1]))).forEach(draw);
   plane.append(svg);
   for (const [i, at] of place) {
-    const b = btn("p" + (unsure(i) ? " q" : "") + (at.side ? " side" : "") + (i === current ? " on" : ""), () => show(i, b), el("b", "", P[i].name), el("small", "", dates(i)), icon(P[i].level));
-    b.style.left = at.x + "px"; b.style.top = at.y + "px"; b.dataset.id = i; b.title = `${P[i].name}. ${T[P[i].level]}`; plane.append(b);
+    const b = btn("p" + (unsure(i) ? " q" : "") + (at.side ? " side" : "") + (i === current ? " on" : ""), () => show(i, b), el("b", "", P[i].name), el("small", "", dates(i)), icon(sure(i)));
+    b.style.left = at.x + "px"; b.style.top = at.y + "px"; b.dataset.id = i; b.title = `${P[i].name}. ${T[sure(i)]}`; plane.append(b);
   }
   for (const k of buttons) {
     const b = btn("more", () => { open.has(k.i) ? open.delete(k.i) : open.add(k.i); keep(); }, open.has(k.i) ? "–" : `+${k.n}`);
@@ -226,7 +235,7 @@ const keep = () => { const b = document.getElementById("tree"), at = b && [b.scr
 
 /* ---------- the other three pages ---------- */
 const sheet = (title, sub) => { const s = el("section", "page", el("h2", "", title), el("p", "sub", sub)); main.append(s); return s; };
-const row = i => { const p = P[i], b = btn("row" + (unsure(i) ? " q" : ""), () => show(i, b), icon(p.level), el("b", "", p.name), el("span", "sub", dates(i)), el("span", "sub", [T[p.level], p.place].filter(Boolean).join(", "))); return b; };
+const row = i => { const p = P[i], b = btn("row" + (unsure(i) ? " q" : ""), () => show(i, b), icon(sure(i)), el("b", "", p.name), el("span", "sub", dates(i)), el("span", "sub", [i === ME ? "" : T[sure(i)], p.place].filter(Boolean).join(", "))); return b; };
 function people() {
   const s = sheet(T.people, T.listsub), w = find.value.trim().toLowerCase();
   const hit = Object.keys(P).filter(i => [P[i].name, P[i].also, P[i].place, P[i].born, P[i].died].join(" ").toLowerCase().includes(w)).sort((a, b) => P[a].name.localeCompare(P[b].name, DATA.language));
@@ -251,13 +260,13 @@ const list = a => el("ul", "", ...[a].flat().map(x => el("li", "", x)));
 const links = a => el("p", "", ...a.map(i => btn("lk", () => show(i), P[i].name)));
 function check() {
   const s = sheet(T.check, T.asksub), q = DATA.questions || [];
-  for (const z of q) {
-    const c = el("div", "cols");
+  const cards = LINKS.map((l, n) => ({title: linkName(l), ...l, people: Object.keys(KIN).filter(i => KIN[i].via.includes(n))})).filter(l => ["question", "likely"].includes(l.level)).sort((x, y) => y.people.length - x.people.length);
+  for (const z of [...cards, ...q]) {
+    const c = el("div", "cols"), who = (z.people || []).filter(i => P[i]);
     for (const k of ["fits", "missing", "settle"]) if (z[k]) c.append(el("div", "", el("h3", "", T[k]), list(z[k])));
-    s.append(el("article", "qs", el("h3", "", z.title), c, z.people ? links(z.people.filter(i => P[i])) : null));
+    s.append(el("article", "qs", el("h3", "", z.title), z.level ? el("div", "lvl" + (z.level === "question" ? " ask" : ""), icon(z.level), T[z.level]) : null, z.why ? el("p", "", z.why) : null, c, z.level && who.length ? el("p", "sub", `${T.depend}: ${who.length}`) : null, who.length ? links(who) : null));
   }
-  if (!q.length) s.append(el("p", "none", T.noq));
-  const a = Object.keys(P).filter(i => unsure(i)); if (a.length) s.append(el("h3", "", T.also), ...a.map(row));
+  if (!cards.length && !q.length) s.append(el("p", "none", T.noq));
 }
 const VIEW = {tree, time, people, check};
 function draw_() {
@@ -272,10 +281,11 @@ function show(i, from, quiet) {
   const x = btn("x", hide, icon("x")); x.setAttribute("aria-label", T.close);
   panel.append(x, el("h2", "", p.name));
   if (p.also) panel.append(el("p", "sub", p.also));
-  panel.append(el("div", "lvl" + (unsure(i) ? " ask" : ""), icon(p.level), T[p.level]));
+  const d = (p.docs || []).filter(k => DOC[k]);
+  if (i !== ME && KIN[i]) panel.append(el("div", "lvl" + (unsure(i) ? " ask" : ""), icon(sure(i)), `${T.kin}: ${T[sure(i)].toLowerCase()}`));
+  if (!p.living) panel.append(el("p", "sub", d.length ? T.found : T.nodoc));
   for (const k of ["born", "died", "place"]) if (p[k]) panel.append(el("p", "", el("span", "sub", T[k] + ": "), p[k]));
   if (p.note) panel.append(el("p", "", p.note));
-  const d = (p.docs || []).filter(k => DOC[k]);
   if (d.length) panel.append(el("h3", "", T.docs));
   for (const k of d) {
     const z = DOC[k], f = el("figure");
@@ -285,14 +295,19 @@ function show(i, from, quiet) {
     if (/^https?:\/\//.test(z.url || "")) { const a = el("a", "", T.link); a.href = z.url; a.target = "_blank"; a.rel = "noopener"; c.append(el("br"), a); }
     f.append(c); panel.append(f);
   }
-  if (p.why) panel.append(el("h3", "", unsure(i) ? T.whyq : T.why), list(p.why));
-  for (const k of ["fits", "missing", "settle"]) if (p[k]) panel.append(el("h3", "", T[k]), list(p[k]));
-  for (const [k, a] of [["parents", parents(i)], ["partners", partners(i)], ["children", children(i)], ["siblings", siblings(i)]]) if (a.length) panel.append(el("h3", "", T[k]), links(a));
+  for (const n of KIN[i] ? KIN[i].via : []) {
+    const l = LINKS[n], ask = l.level === "question", box = el("section", "tie", el("h3", "", ask ? T.whyq : T.why), el("p", "sub", linkName(l)));
+    if (l.why) box.append(...[l.why].flat().map(t => el("p", "", t)));
+    for (const k of ["fits", "missing", "settle"]) if (l[k]) box.append(el("h4", "", T[k]), list(l[k]));
+    panel.append(box);
+  }
+  if (up[i]) panel.append(el("h3", "", T.parents), ...up[i].map(l => { const row = links(l.parents); row.append(el("span", "sub", T[l.level] + (l.records > 1 ? `, ${T.records}: ${l.records}` : ""))); return row; }));
+  for (const [k, a] of [["partners", partners(i)], ["children", children(i)], ["siblings", siblings(i)]]) if (a.length) panel.append(el("h3", "", T[k]), links(a));
   if (i !== root) panel.append(btn("act", () => { root = i; open.clear(); view = "tree"; hide(); }, T.from));
   panel.hidden = false; panel.scrollTop = 0; panel.setAttribute("aria-label", p.name);
   if (view === "tree") {
     keep(); const b = document.querySelector(`.p[data-id="${CSS.escape(i)}"]`), t = document.getElementById("tree");
-    if (b && innerWidth > 900) { const over = b.offsetLeft + W + 40 - t.scrollLeft - (t.clientWidth - panel.offsetWidth); if (over > 0) t.scrollLeft += over; if (b.offsetTop < t.scrollTop + 20 || b.offsetTop + H > t.scrollTop + t.clientHeight - 20) t.scrollTop = b.offsetTop - t.clientHeight / 2; }
+    if (b && innerWidth > 900) { const over = b.offsetLeft + W + 40 - t.scrollLeft - (t.clientWidth - panel.offsetWidth); if (over > 0) t.scrollLeft += over; else if (b.offsetLeft < t.scrollLeft + 20) t.scrollLeft = b.offsetLeft - 24; if (b.offsetTop < t.scrollTop + 20 || b.offsetTop + H > t.scrollTop + t.clientHeight - 20) t.scrollTop = b.offsetTop - t.clientHeight / 2; }
   }
   if (!quiet) x.focus({preventScroll: true});
 }

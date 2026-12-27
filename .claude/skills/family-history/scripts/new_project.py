@@ -20,7 +20,7 @@ def write(path, text):
 
 write(home / "family.json", json.dumps({
     "title": "Our family", "me": "p1", "language": "en",
-    "people": {"p1": {"name": "Your name", "level": "family", "living": True}},
+    "people": {"p1": {"name": "Your name", "living": True}}, "links": [],
     "docs": {}, "questions": []}, ensure_ascii=False, indent=2) + "\n")
 write(home / "search-log.csv", (root / "assets/search-log.csv").read_text(encoding="utf-8"))
 write(home / "decisions.md", "# Decisions\n\nWhat the family settled, with the date.\n")

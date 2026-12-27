@@ -1,0 +1,98 @@
+"""python3 -m unittest discover tests"""
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / ".claude/skills/family-history/scripts"
+sys.path.insert(0, str(SCRIPTS))
+from check_family import check  # noqa: E402
+from family import independent, kinship, load  # noqa: E402
+
+OPEN = {"missing": "a record", "settle": "a birth"}
+
+
+def family(*links, docs=None, **people):
+    names = {i for l in links for i in [l.get("child"), *l.get("parents", []), *l.get("couple", [])] if i}
+    return {"me": "me", "people": {i: {"name": i, "died": "unknown", **people.get(i, {})} for i in names},
+            "links": list(links), "docs": docs or {}, "questions": []}
+
+
+def child(c, *parents, level="document", **k):
+    return {"child": c, "parents": list(parents), "level": level, "docs": ["d"] if level == "document" else [], **k}
+
+
+class Kinship(unittest.TestCase):
+    def test_the_whole_branch_follows_its_weakest_link(self):
+        f = family(child("me", "dad"), child("dad", "grandpa", level="likely", **OPEN), child("grandpa", "old"), child("uncle", "grandpa"))
+        k = kinship(f)
+        self.assertEqual([k[i]["level"] for i in ("dad", "grandpa", "old", "uncle")], ["document", "likely", "likely", "likely"])
+        self.assertEqual(k["old"]["via"], [1])
+        f["links"][1]["level"] = "document"  # one record found
+        self.assertEqual({v["level"] for v in kinship(f).values()}, {"document"})
+
+    def test_a_proven_wife_is_not_a_proven_mother(self):
+        f = family(child("me", "grandpa", level="likely", **OPEN), child("me", "wife", level="question", **OPEN),
+                   {"couple": ["grandpa", "wife"], "level": "document", "docs": ["d"]}, child("son", "grandpa", "wife"))
+        k = kinship(f)
+        self.assertEqual((k["grandpa"]["level"], k["wife"]["level"], k["son"]["level"]), ("likely", "question", "likely"))
+
+    def test_in_laws_are_reached_through_marriage(self):
+        k = kinship(family(child("me", "dad"), {"couple": ["me", "spouse"], "level": "family"}, child("spouse", "inlaw")))
+        self.assertEqual(k["inlaw"]["level"], "family")
+
+    def test_weakest_link_is_named_first(self):
+        k = kinship(family(child("me", "a", level="likely", **OPEN), child("a", "b", level="question", **OPEN)))
+        self.assertEqual(k["b"], {"level": "question", "via": [1, 0]})
+
+
+class Check(unittest.TestCase):
+    docs = {"d": {"title": "t", "code": "c"}}
+
+    def errors(self, *links, **k):
+        return check(family(*links, docs=k.pop("docs", self.docs), **k), ROOT)[0]
+
+    def test_good_family_and_rival_candidates_pass(self):
+        self.assertEqual(self.errors(child("me", "a", "b", level="question", **OPEN), child("me", "c", level="question", **OPEN)), [])
+
+    def test_mistakes_are_found(self):
+        for text, links, more in [
+            ("more than two parents", [child("me", "a", "b"), child("me", "c", level="likely", **OPEN)], {}),
+            ("what would settle it", [child("me", "a", level="likely", missing="x")], {}),
+            ("no document is attached", [child("me", "a", docs=[])], {}),
+            ("own ancestor", [child("me", "a"), child("a", "me")], {}),
+            ("written 2 times", [child("me", "a"), child("me", "a", level="family")], {}),
+            ("belongs in a link", [child("me", "a")], {"a": {"parents": ["b"]}}),
+            ("goes in a circle", [child("me", "a")], {"docs": {"d": {"code": "1", "copy_of": "e"}, "e": {"code": "2", "copy_of": "d"}}}),
+            ("not connected", [child("me", "a"), child("x", "y")], {}),
+            ("level must be", [child("me", "a", level="sure")], {}),
+        ]:
+            with self.subTest(text):
+                self.assertTrue(any(text in e for e in self.errors(*links, **more)))
+
+    def test_copies_are_one_record(self):
+        docs = {"a": {}, "b": {"copy_of": "a"}, "c": {"copy_of": "b"}, "z": {}}
+        self.assertEqual(independent(["a", "b", "c"], docs), 1)
+        self.assertEqual(independent(["b", "z"], docs), 2)
+
+
+class Page(unittest.TestCase):
+    def test_demo_is_valid(self):
+        self.assertEqual(check(load(ROOT / "demo/family.json"), ROOT / "demo"), ([], []))
+
+    def test_hidden_living_people_leave_no_trace(self):
+        f = family(child("me", "olenka", level="question", why="SECRET", **OPEN), child("olenka", "old", level="family"),
+                   me={"name": "Private One", "died": None, "born": "1990"}, olenka={"name": "Private Two", "died": None, "born": "1960", "note": "SECRET"})
+        with tempfile.TemporaryDirectory() as t:
+            Path(t, "f.json").write_text(json.dumps(f), encoding="utf-8")
+            subprocess.run([sys.executable, SCRIPTS / "build_tree.py", f"{t}/f.json", f"{t}/t.html", "--hide-living"], check=True, capture_output=True)
+            page = Path(t, "t.html").read_text(encoding="utf-8")
+        for word in ("Private", "SECRET", "olenka", "1990", "1960"):
+            self.assertNotIn(word, page)
+
+
+if __name__ == "__main__":
+    unittest.main()

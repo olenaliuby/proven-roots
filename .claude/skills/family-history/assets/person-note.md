@@ -7,7 +7,7 @@ Parents:
 Partner: 
 Children: 
 
-Confidence: document / family / likely / question
+Link to the parents: document / family / likely / question
 
 ## How we know
 

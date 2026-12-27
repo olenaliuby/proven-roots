@@ -44,11 +44,11 @@ For another alphabet, check that both fonts contain it, or replace them.
 Always in this order:
 
 1. Name, and the spelling used in old records
-2. Level of confidence
-3. Dates and place
+2. How sure the kinship is
+3. Whether the person is in the records, dates and place
 4. The record itself, with its archive code
-5. Why it is likely, what fits, what is missing, what would settle it
-6. Relatives, as links
+5. Each unproven link on the way to this person: why, what fits, what is missing, what would settle it
+6. Relatives, as links, with the level of proof for the parents
 
 ## Timeline
 
@@ -60,7 +60,7 @@ Black is a finished life. Green runs to today. A bar fades out when the year of 
 
 ![Open questions](images/demo-questions.png)
 
-Open questions get their own page. Relatives often answer one within a day of seeing it. When a question is settled, remove it from here and record the decision.
+Open questions get their own page, built from the unproven links. The one that most people depend on comes first. Relatives often answer one within a day of seeing it. When a question is settled, remove it from here and record the decision.
 
 ## What we removed
 

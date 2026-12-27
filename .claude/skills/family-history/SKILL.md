@@ -14,6 +14,7 @@ Everything this skill needs is in its own folder. Below, `SKILL` means that fold
 | Decide what comes next | `references/01-plan.md` |
 | Find where a record is | `references/03-sources.md` |
 | Judge a match | `references/04-evidence.md` |
+| Write people, links and records into `family.json` | `references/family-file.md` |
 | Read a scanned book | `references/05-reading-old-books.md` |
 | Question relatives, write to an archive | `references/06-asking-people-and-archives.md` |
 | Avoid known mistakes | `references/07-lessons.md` |
@@ -29,14 +30,17 @@ Open only what the task needs. A narrow request, such as reading one page, needs
 - Record only what a source says. Never fill a gap with a plausible guess. Never invent a record, a code, a page number or a quotation.
 - Every fact needs an archive code, a page or frame, a link if there is one, and a level of confidence. Without a document it is an assumption, and you call it that.
 - Quote the original spelling first, then your reading, then the translation. Mark a word you cannot read as `[?]`.
-- Keep four levels apart: `document`, `family` (a relative confirmed it), `likely`, `question`. For the last two always write what fits, what is missing and what would settle it.
+- Finding a person in a record and proving that they are a relative are two different claims. Attach a record that names someone to the person. Put the level of proof on the link between two people.
+- Four levels for a link: `document` (a record states this relation), `family` (a relative confirmed it), `likely`, `question`. For the last two always write what fits, what is missing and what would settle it.
+- How sure a kinship is follows from the weakest link on the way to that person. The scripts work it out. Never write it by hand.
+- Two copies of one record are one proof. Mark the second with `copy_of`.
 - Never raise a level because a story is appealing.
 
 **People**
 
 - Do not merge two people because their names match. Compare date, place and parents, and look for a rival with the same name.
 - Do not mix faiths: Orthodox, Roman Catholic, Greek Catholic, Jewish and Protestant records are separate books.
-- Add everyone a record names, wives and witnesses too. If the link is unproven, add them as `question`.
+- Add everyone a record names, wives and witnesses too. If the link is unproven, make it a `question`. Two candidates for one parent are two `question` links.
 - When the user settles something, write it in `my-family/decisions.md` with the date and do not ask again. If no document exists, keep saying so.
 
 **Searching**
@@ -64,7 +68,7 @@ Open only what the task needs. A narrow request, such as reading one page, needs
    - Do you have a GEDCOM file, documents or notes? They go in `my-family/inbox/`.
    - Is there an older relative you can call this week?
 3. If there is a GEDCOM file, import it: `python3 SKILL/scripts/gedcom_to_family.py my-family/inbox/FILE.ged my-family/family.json --me "Name"`.
-4. Put the first people in `my-family/family.json`. Mark memory as memory.
+4. Put the first people and links in `my-family/family.json`, in the form shown in `references/family-file.md`. What relatives remember gets the level `family`.
 5. Build the tree at once: `python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html`. An early tree, even with five people, shows what is missing.
 6. End with who we know, what is contradictory, and up to ten questions for relatives, ordered by who might be able to answer.
 
@@ -75,7 +79,7 @@ Do not search any archive in the first session unless the user asks.
 1. Read `my-family/family.json`, `my-family/search-log.csv` and `my-family/decisions.md`.
 2. Say in two sentences where things stand and what the next step is.
 3. Work, one stage of the plan at a time. Log each search as you go, not at the end.
-4. Update the family file, add the proof image, run `check_family.py`, rebuild the page.
+4. Update the family file, add the proof image, run `check_family.py`, rebuild the page. The check also lists the open links by how many people depend on them: that is where the next search helps most.
 5. Finish with what was found, what was searched without result, and what the user should decide.
 
 ## Reading a scanned book

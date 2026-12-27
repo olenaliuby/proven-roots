@@ -61,6 +61,8 @@ npx skills add olenaliuby/heritage-with-claude
 
 **An empty search is a result.** Write down which book was read, for which years, and how completely. Otherwise you will read it again in a month.
 
+**The proof belongs to the link.** A man can be in ten records and still not be your ancestor. Each link between parent and child has its own level, and everyone behind a weak link is only as sure as that link. Find one record, and the whole branch is updated.
+
 **The same name is not the same person.** Match date, place and parents before merging anyone.
 
 ## Reading a whole book in a few minutes
@@ -88,6 +90,7 @@ To make yours, tell Claude: "Build the tree page." It keeps your family in `my-f
 | [01-plan.md](.claude/skills/family-history/references/01-plan.md) | The plan, stage by stage, with a prompt for each |
 | [02-what-you-need.md](.claude/skills/family-history/references/02-what-you-need.md) | Accounts, tools, papers, and what is optional |
 | [03-sources.md](.claude/skills/family-history/references/03-sources.md) | Where records are, by region |
+| [family-file.md](.claude/skills/family-history/references/family-file.md) | How people, links and records are written down |
 | [04-evidence.md](.claude/skills/family-history/references/04-evidence.md) | How to judge a match |
 | [05-reading-old-books.md](.claude/skills/family-history/references/05-reading-old-books.md) | Finding the page and reading the hand |
 | [06-asking-people-and-archives.md](.claude/skills/family-history/references/06-asking-people-and-archives.md) | Questions for relatives, letters to archives |

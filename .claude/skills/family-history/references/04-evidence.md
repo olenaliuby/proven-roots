@@ -4,14 +4,29 @@
 
 ## Four levels
 
+The level belongs to a **link** between two people, not to a person.
+
 | Level | Use it when | On the tree |
 |---|---|---|
-| `document` | A record names this person, and the record is clearly about them | Check mark |
+| `document` | A record states this relation, and it is clearly about these two people | Check mark |
 | `family` | Relatives confirm it and nothing contradicts it, but no document exists | Check mark, with "confirmed by family" |
-| `likely` | Documents exist, but one link in the chain is unproven | Check mark, with the reason |
+| `likely` | Documents point to it, but the record that states it is missing | Check mark, with the reason |
 | `question` | A candidate, or a name with two possible owners | Dashed outline and "?" |
 
-Two different things can be uncertain: whether the record is genuine about *a* person, and whether that person is *yours*. A baptism can be perfectly clear and still belong to a stranger. Always say which one you doubt.
+## The person and the link
+
+A baptism can be perfectly clear and still belong to a stranger. So keep two claims apart:
+
+- **This person is in the records.** The record goes on the person.
+- **This person is your relative.** The record goes on the link, if it states the link.
+
+Your kinship to someone is only as sure as the weakest link on the way to them. If one link is `likely`, everyone behind it is at most `likely`, however good their own records are. When that one link is proven, the whole branch is.
+
+So search for the link that most people depend on. `check_family.py` lists them in that order.
+
+## Copies are not a second proof
+
+A parish copy, a consistory copy, an index entry and a printed list made from the book are one record. Mark them with `copy_of`. A second proof comes from another event: a marriage, a death, a household list.
 
 ## Write the reason, not only the label
 

@@ -2,7 +2,7 @@
 
     python3 SKILL/scripts/gedcom_to_family.py tree.ged my-family/family.json --me "Anna Barvinok"
 
-Imported facts get the level "family": a GEDCOM file says what someone typed, not what a document says.
+Imported links get the level "family": a GEDCOM file says what someone typed, not what a document says.
 """
 import argparse
 import json
@@ -78,7 +78,7 @@ for rec in records(text):
         dead, died, _ = event(rec, "DEAT")
         year = re.search(r"\b(1[5-9]\d\d|20\d\d)\b", born)
         p = {"name": name, "sex": (values(rec, "SEX") or [""])[0], "born": tidy(born), "died": tidy(died),
-             "place": place, "level": "family"}
+             "place": place}
         p = {k: v for k, v in p.items() if v}
         if not dead and (not year or date.today().year - int(year[1]) < 100):
             p["living"] = True
@@ -87,20 +87,25 @@ for rec in records(text):
         people[rec["ref"].strip("@")] = p
     elif rec["tag"] == "FAM":
         families.append({t: [v.strip("@") for v in values(rec, t)] for t in ("HUSB", "WIFE", "CHIL")})
+links, couples, placed = [], set(), set()
 for f in families:
-    parents = [i for i in f["HUSB"] + f["WIFE"] if i in people]
-    for i in parents:
-        others = [j for j in parents if j != i]
-        if others:
-            people[i].setdefault("partners", []).extend(j for j in others if j not in people[i].get("partners", []))
+    parents = list(dict.fromkeys(i for i in f["HUSB"] + f["WIFE"] if i in people))
+    if len(parents) == 2 and frozenset(parents) not in couples:
+        couples.add(frozenset(parents))
+        links.append({"couple": parents, "level": "family"})
     for child in f["CHIL"]:
-        if child in people and parents:
-            people[child].setdefault("parents", parents)
+        if child not in people or not parents:
+            continue
+        if child in placed:
+            print(f"{people[child]['name']} has a second set of parents in the file. Only the first was imported.")
+            continue
+        placed.add(child)
+        links.append({"child": child, "parents": parents, "level": "family"})
 found = [i for i, p in people.items() if a.me.lower() in p["name"].lower()]
 if len(found) != 1:
     raise SystemExit("Give --me more exactly. Found: " + (", ".join(people[i]["name"] for i in found[:10]) or "nobody"))
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps({"title": "Our family", "me": found[0], "language": "en", "people": people, "docs": {},
-                           "questions": []}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+out.write_text(json.dumps({"title": "Our family", "me": found[0], "language": "en", "people": people, "links": links,
+                           "docs": {}, "questions": []}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"{len(people)} people, {len(families)} families. Starting person: {people[found[0]]['name']}")
 print("People without a death record and born under 100 years ago, or undated, are marked as living.")
