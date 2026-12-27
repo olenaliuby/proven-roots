@@ -66,9 +66,11 @@ Crop the whole entry, not only the name. Keep the code on the image, because fil
 ## 6. Log it
 
 ```csv
-date,source,code,place,years,looked_for,result,pages_read,unreadable,link
-2026-01-15,Commons,000-1-23,Vymyslivka,1905,Barvinok,none,"147-158 all",,https://example.org
+date,source,code,place,years,looked_for,section,pages_read,unreadable,result,link,note
+2026-01-15,Commons,000-1-23,Vymyslivka,1905,Barvinok,147-158,"147-155,157-158",156,none,https://example.org,
 ```
+
+`coverage.py` then says what is still unread. See [the reading log](03-sources.md#the-reading-log).
 
 ## What to ask Claude
 

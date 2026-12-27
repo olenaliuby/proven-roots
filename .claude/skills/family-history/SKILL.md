@@ -12,7 +12,7 @@ Everything this skill needs is in its own folder. Below, `SKILL` means that fold
 | To do this | Read |
 |---|---|
 | Decide what comes next | `references/01-plan.md` |
-| Find where a record is | `references/03-sources.md` |
+| Find where a record is, keep the reading log | `references/03-sources.md`, then one guide in `references/regions/` |
 | Judge a match | `references/04-evidence.md` |
 | Write people, links and records into `family.json` | `references/family-file.md` |
 | Read a scanned book | `references/05-reading-old-books.md` |
@@ -45,7 +45,8 @@ Open only what the task needs. A narrow request, such as reading one page, needs
 
 **Searching**
 
-- Read `my-family/search-log.csv` before opening a book, and log every search, including empty ones: what, which years, how complete.
+- Read `my-family/search-log.csv` before opening a book, and log every search, including empty ones: what, which years, which pages.
+- Before you write "not found", run `python3 SKILL/scripts/coverage.py my-family/search-log.csv`. It adds up all attempts and lists the pages nobody has read.
 - "Not found" and "not available online" are different. Say which one it is.
 - If someone is missing where they should be, widen in this order: spelling, neighbouring years, neighbouring parish, other faith, other archive.
 - Do not bypass a sign-in, a CAPTCHA or a disabled download. If downloads are off, read on the site.
