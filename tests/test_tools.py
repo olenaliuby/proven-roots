@@ -1,0 +1,99 @@
+"""Every script, run the way a user's Claude runs it: from another folder, by path."""
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+from test_family import ROOT, SCRIPTS
+
+SCANS = ROOT / "demo/scans"
+sys.path.insert(0, str(ROOT / "evals"))
+
+
+class Tools(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+
+    def run_(self, script, *args, ok=True):
+        r = subprocess.run([sys.executable, SCRIPTS / f"{script}.py", *map(str, args)], cwd=self.dir, capture_output=True, text=True)
+        self.assertEqual(r.returncode == 0, ok, r.stdout + r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+        return r.stdout + r.stderr
+
+    def test_new_project_keeps_what_is_there(self):
+        self.run_("new_project")
+        log = self.dir / "my-family/search-log.csv"
+        log.write_text("mine")
+        (self.dir / ".gitignore").write_text("a\nmy-family/\n")
+        self.run_("new_project")
+        self.run_("new_project")
+        self.assertEqual(log.read_text(), "mine")
+        self.assertEqual((self.dir / ".gitignore").read_text(), "a\nmy-family/\n.venv/\n")
+
+    def test_a_new_project_builds_and_its_log_reads(self):
+        self.run_("new_project")
+        self.run_("build_tree", "my-family/family.json", "my-family/tree.html")
+        self.assertIn("0 searches", self.run_("coverage", "my-family/search-log.csv"))
+
+    def test_scans(self):
+        self.run_("contact_sheet", SCANS, "sheet.jpg", "1-5")
+        self.run_("margin_strips", SCANS, "strips.jpg", "1-3")
+        self.assertIn("Not in the folder: 9", self.run_("contact_sheet", SCANS, "sheet.jpg", "5,9"))
+        self.run_("contact_sheet", SCANS, "sheet.jpg", "90-99", ok=False)
+        self.run_("margin_strips", SCANS, "strips.jpg", "1", "--left", "0.9", "--right", "0.1", ok=False)
+
+    def test_proof(self):
+        page = SCANS / "0001.jpg"
+        self.run_("crop_proof", page, "p/proof.jpg", 10, 10, 400, 200, "--label", "f. 000, \u0441\u043f\u0440. 1")
+        with Image.open(self.dir / "p/proof.jpg") as proof:
+            self.assertEqual(proof.width, 400)
+        self.run_("crop_proof", page, "x.jpg", 10, 10, 90000, 200, "--label", "x", ok=False)
+
+    def test_pdf(self):
+        pages = [Image.open(SCANS / f"000{n}.jpg").convert("RGB") for n in (1, 2, 3)]
+        pages[0].save(self.dir / "book.pdf", save_all=True, append_images=pages[1:])
+        self.assertIn("3 pages", self.run_("pdf_pages", "book.pdf", "out"))
+        self.assertEqual(len(list((self.dir / "out").glob("*.jpg"))), 3)
+
+    def test_page_hides_the_living(self):
+        demo = ROOT / "demo/family.json"
+        self.run_("build_tree", demo, "t.html", "--hide-living")
+        text = (self.dir / "t.html").read_text(encoding="utf-8")
+        for i, p in json.loads(demo.read_text(encoding="utf-8"))["people"].items():
+            if p.get("living"):
+                self.assertNotRegex(text, rf"\b{re.escape(p['name'])}\b")
+
+    def test_a_broken_family_file_is_refused(self):
+        (self.dir / "f.json").write_text(json.dumps({"me": "a", "people": {"a": {"name": "A"}}, "links": [{"child": "a", "parents": ["ghost"], "level": "document"}]}))
+        for args in (("build_tree", "f.json", "t.html"), ("export", "gedcom", "f.json", "t.ged")):
+            self.assertIn("Fix family.json first", self.run_(*args, ok=False))
+
+
+class Repository(unittest.TestCase):
+    def test_links_between_documents_work(self):
+        for page in [p for p in ROOT.rglob("*.md") if not {".git", "my-family"} & set(p.parts)]:
+            for target in re.findall(r"\]\((?!https?:|#|mailto:)([^)#\s]+)", page.read_text(encoding="utf-8")):
+                if "..." not in target and page.parts[-2] != "cases":
+                    self.assertTrue((page.parent / target).exists(), f"{page.relative_to(ROOT)} -> {target}")
+
+    def test_the_skill_names_only_scripts_that_exist(self):
+        text = " ".join(p.read_text(encoding="utf-8") for p in SCRIPTS.parent.rglob("*.md"))
+        for name in set(re.findall(r"SKILL/scripts/(\w+\.py)", text)):
+            self.assertTrue((SCRIPTS / name).exists(), name)
+
+    def test_case_files_match_their_source(self):
+        import make_cases
+        from run import CHECKS
+        made = {p.name for p in make_cases.HERE.iterdir()}
+        self.assertEqual(made, set(CHECKS))
+
+
+if __name__ == "__main__":
+    unittest.main()
