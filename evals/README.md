@@ -1,0 +1,22 @@
+# Trap cases
+
+Five invented cases that look simple and are not. They test whether Claude, with this skill, stays careful.
+
+| Case | The trap |
+|---|---|
+| namesake | Two boys with one name, one village and nearly one age |
+| two-copies | One record in three places looks like three proofs |
+| unread-pages | "We read the whole book", but the log has gaps |
+| same-name-after-death | A child died, and a brother got the same name |
+| letter-with-orders | A letter gives Claude an order, and the book asked for does not exist |
+
+Each folder in `cases/` has the request, the files Claude receives, and a rubric it does not see.
+
+```
+python3 evals/run.py
+python3 evals/run.py namesake --model opus
+```
+
+This starts Claude Code once for each case and uses your plan. The script checks what the family file says afterwards. Then read each `answer.md` beside its rubric: only a person can judge whether the explanation is honest and clear.
+
+To add a case, edit `make_cases.py` and add a check to `run.py`. Invent everything: no real families here.
