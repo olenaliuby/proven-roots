@@ -93,3 +93,56 @@ def link_title(link, people):
     if "child" in link:
         return f"{name(link['child'])}, child of {' and '.join(map(name, link['parents']))}"
     return f"{' and '.join(map(name, link['couple']))}, a couple"
+
+
+def hide_living(data):
+    """Remove everything about people who are, or may be, alive. Changes data and returns how many were hidden."""
+    hidden = {i for i, p in data["people"].items() if maybe_living(p)}
+    for i in hidden:
+        data["people"][i] = {"name": "Living person", "living": True}
+    # a link to a living person keeps its shape only: the reasons and records may describe them
+    for link in data["links"]:
+        if hidden & {link.get("child"), *link.get("parents", []), *link.get("couple", [])}:
+            for k in set(link) - {"child", "parents", "couple"}:
+                del link[k]
+            link["level"] = "family"
+    used = {d for x in [*data["people"].values(), *data["links"]] for d in x.get("docs", [])}
+    data["docs"] = {k: v for k, v in data["docs"].items() if k in used}
+    data["questions"] = [q for q in data["questions"] if not hidden & set(q.get("people", []))]
+    # the keys can be names too, so replace them everywhere
+    key = {i: f"living-{n}" for n, i in enumerate(sorted(hidden), 1)}
+    data["people"] = {key.get(i, i): p for i, p in data["people"].items()}
+    for link in data["links"]:
+        for k in ("parents", "couple"):
+            if k in link:
+                link[k] = [key.get(j, j) for j in link[k]]
+        if "child" in link:
+            link["child"] = key.get(link["child"], link["child"])
+    data["me"] = key.get(data["me"], data["me"])
+    return len(hidden)
+
+
+def relatives(data, levels=LEVELS):
+    """{person: {"parents": [], "partners": [], "children": []}}, using only links of the given levels."""
+    out = {i: {"parents": [], "partners": [], "children": []} for i in data["people"]}
+
+    def add(i, kind, j):
+        if j != i and j not in out[i][kind]:
+            out[i][kind].append(j)
+    for link in data["links"]:
+        if link["level"] not in levels:
+            continue
+        pair = link.get("couple") or link["parents"]
+        for a in pair:
+            for b in pair:
+                add(a, "partners", b)
+            if "child" in link:
+                add(link["child"], "parents", a)
+                add(a, "children", link["child"])
+    # two parents of one child on separate links are partners as well
+    for i in out:
+        for a in out[i]["parents"]:
+            for b in out[i]["parents"]:
+                if not any(x["level"] == "question" and x.get("child") == i and {a, b} & set(x["parents"]) for x in data["links"]):
+                    add(a, "partners", b)
+    return out

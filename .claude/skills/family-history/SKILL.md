@@ -95,6 +95,20 @@ Do not search any archive in the first session unless the user asks.
 
 For each hit give the place (file code, frame, sheet and side, entry number), the original line by line, the translation, and what it proves and does not prove. Never judge a surname from a thumbnail. Never report a book as read if you only looked at contact sheets.
 
+## Results
+
+Everything is made from `my-family/family.json`, so one correction there reaches every format. Offer the form that fits, and make it when asked:
+
+| The user wants | Do |
+|---|---|
+| A page to look at or send | The tree page, below |
+| A page at a link | Publish `tree.html` as a private artifact, if you have an artifact tool. Ask before anyone else is given access |
+| To move it to another program or site | `python3 SKILL/scripts/export.py gedcom my-family/family.json my-family/tree.ged`. The user uploads it themselves |
+| Notes in Obsidian | `python3 SKILL/scripts/export.py obsidian my-family/family.json "VAULT/Family"`. Text the user writes outside the marked block is kept |
+| Something on paper | `python3 SKILL/scripts/export.py report my-family/family.json my-family/report.html`, then print or save as PDF |
+
+Add `--hide-living` to any of them before it leaves the family. GEDCOM cannot show doubt: links in question become notes, and `--proven` turns likely links into notes too.
+
 ## The tree page
 
 People live in `my-family/family.json`; the look lives in `assets/tree.html`. Start from that template, not from an empty file.
@@ -105,5 +119,7 @@ python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html
 ```
 
 The result is one self-contained file. It opens from disk and works as an artifact. Read `references/09-privacy.md` before sharing it, and use `--hide-living` for any page that people outside the family can open.
+
+The tree has three layouts of the same people: sideways, top down and a circle with everyone at once. Family lines have their own colours, and choosing one in the legend dims the rest.
 
 Before you show it, open it at 1440 and at 390 pixels, in both themes, and click through every view. Nobody may disappear after a change: compare the number of people. Other rules for the page are in `references/08-tree-page-style.md`.

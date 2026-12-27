@@ -50,6 +50,22 @@ Always in this order:
 5. Each unproven link on the way to this person: why, what fits, what is missing, what would settle it
 6. Relatives, as links, with the level of proof for the parents
 
+## Three layouts
+
+| Layout | Good for |
+|---|---|
+| Sideways | Working. Long names fit, and it reads like a list |
+| Top down | Showing the family to someone new. Everybody knows this form |
+| Circle | Seeing everyone at once, and which side of the family is thin |
+
+In the circle the starting person, brothers, sisters, partner and children are in the middle. Each grandparent has a sector, each generation has a ring, and each person has an angle of their own, so names do not collide. When there are many people the circle grows: text is never made smaller to fit.
+
+## Family lines
+
+Everyone belongs to the line of one grandparent, or to the partner's side. A line has one colour in every view, and its name comes from the surnames in it. Colour never stands alone: there is a legend with names and numbers. The colours were checked for common kinds of colour blindness on both backgrounds. If you change them, check them again.
+
+The colours are only for lines. Doubt is shown by a dashed line and a question mark, the selected path by gold.
+
 ## Timeline
 
 ![Timeline](images/demo-timeline.png)
@@ -64,7 +80,7 @@ Open questions get their own page, built from the unproven links. The one that m
 
 ## What we removed
 
-Fan charts, circular layouts, maps of everyone at once, coloured branches, silhouettes instead of missing portraits, and cards named "unknown". Each looked good in a screenshot and made it harder to find a person.
+Fan charts with names squeezed into wedges, silhouettes instead of missing portraits, and cards named "unknown". Each looked good in a screenshot and made it harder to find a person.
 
 ## Changing the look
 

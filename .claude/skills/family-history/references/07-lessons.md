@@ -25,7 +25,7 @@ Things that went wrong, or nearly did.
 
 - **Hidden people look like missing people.** If a view shows only some relatives, say how many are hidden and let one click open them.
 - **Show both parents of half-siblings.** Ours showed one, and a living person seemed to have been left out.
-- **One good layout beats six.** We built several and kept one tree, one timeline and one list.
+- **Different views, one set of people.** People like to look at a family in different ways: sideways, top down, in a circle. It works when every view is drawn from the same data and nobody is missing from any of them. It fails when each view is a page of its own.
 - **Test on a phone.** A control that is fine on a laptop covered half the phone screen.
 - **Check dark mode by looking at it.** White text on white passed every automatic check we had.
 - **The same data must feed every view.** An old copy of one list stayed on our page after the facts had changed.

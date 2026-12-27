@@ -32,6 +32,8 @@
 
 ## People
 
+- `surname` is optional. Add it when the surname is not the last word of `name`, so that family lines and GEDCOM use the right word.
+- `place` is where the records find someone. It is not a claim about the birthplace.
 - `died` is a date or `"unknown"`. A person with neither a death nor a birth over 100 years ago may be alive, so `--hide-living` hides anyone born within 100 years who has no death. Mark living people with `"living": true`, above all when the birth year is unknown.
 - `docs` lists the records that name this person. It says nothing about whose relative they are.
 

@@ -76,6 +76,7 @@ for rec in records(text):
         name = re.sub(r"\s+", " ", (values(rec, "NAME") or ["?"])[0].replace("/", " ")).strip() or "?"
         _, born, place = event(rec, "BIRT")
         dead, died, _ = event(rec, "DEAT")
+        place = place or event(rec, "RESI")[2]
         year = re.search(r"\b(1[5-9]\d\d|20\d\d)\b", born)
         p = {"name": name, "sex": (values(rec, "SEX") or [""])[0], "born": tidy(born), "died": tidy(died),
              "place": place}
@@ -101,7 +102,7 @@ for f in families:
             continue
         placed.add(child)
         links.append({"child": child, "parents": parents, "level": "family"})
-found = [i for i, p in people.items() if a.me.lower() in p["name"].lower()]
+found = [i for i, p in people.items() if p["name"].lower() == a.me.lower()] or [i for i, p in people.items() if a.me.lower() in p["name"].lower()]
 if len(found) != 1:
     raise SystemExit("Give --me more exactly. Found: " + (", ".join(people[i]["name"] for i in found[:10]) or "nobody"))
 out.parent.mkdir(parents=True, exist_ok=True)
