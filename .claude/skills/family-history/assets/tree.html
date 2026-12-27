@@ -147,24 +147,24 @@ const WORDS = {
  en:{tree:"Tree",time:"Timeline",people:"People",check:"Questions",find:"Find a person",dark:"Dark theme",light:"Light theme",close:"Close",
   document:"Proven by documents",family:"Confirmed by family",likely:"Likely",question:"In question",kin:"Kinship",found:"Found in documents",nodoc:"No document yet",parentsof:"parents",father:"father",mother:"mother",parent:"parent",couple:"a couple",and:"and",records:"independent records",depend:"People who depend on it",why:"Why likely, not certain",whyq:"Why in question",fits:"What fits",missing:"What is missing",settle:"What would settle it",
   parents:"Parents",siblings:"Brothers and sisters",partners:"Partners",children:"Children",docs:"Documents",born:"Born",died:"Died",place:"Place",living:"living",
-  side:"Sideways",down:"Top down",circle:"Circle",closest:"Closest family",zin:"Zoom in",zout:"Zoom out",fit:"Fit the page",from:"Start the tree here",back:"Back to the start",open:"Show everyone in this line",fold:"Show direct line only",ancestors:"The ancestors of",nobody:"Nobody matches this search.",
+  side:"Sideways",down:"Top down",circle:"Circle",closest:"Closest family",apart:"Not linked yet",zin:"Zoom in",zout:"Zoom out",fit:"Fit the page",from:"Start the tree here",back:"Back to the start",open:"Show everyone in this line",fold:"Show direct line only",ancestors:"The ancestors of",nobody:"Nobody matches this search.",
   listsub:"Everyone in the family file.",asksub:"Every unproven link: what fits, what is missing, and what single record would settle it. The link that most people depend on comes first.",timesub:"A solid bar is a known life. Green reaches today. A fading bar means the year of death is unknown, and a dashed bar is a person in question.",undated:"No birth year",link:"Open the source",noq:"There are no open questions.",relatives:"relatives",accepted:"Accepted, open the card for proof"},
  uk:{tree:"Дерево",time:"Часова шкала",people:"Люди",check:"Питання",find:"Знайти людину",dark:"Темна тема",light:"Світла тема",close:"Закрити",
   document:"Доведено документами",family:"Підтверджено родиною",likely:"Ймовірно",question:"Під питанням",kin:"Спорідненість",found:"Є в документах",nodoc:"Документа поки немає",parentsof:"батьки",father:"батько",mother:"мати",parent:"один із батьків",couple:"подружжя",and:"і",records:"незалежних записів",depend:"Від цього залежать",why:"Чому ймовірно, а не точно",whyq:"Чому під питанням",fits:"Що збігається",missing:"Чого бракує",settle:"Що це вирішить",
   parents:"Батьки",siblings:"Брати й сестри",partners:"Подружжя",children:"Діти",docs:"Документи",born:"Народження",died:"Смерть",place:"Місце",living:"живе",
-  side:"Вбік",down:"Згори вниз",circle:"Коло",closest:"Найближчі",zin:"Збільшити",zout:"Зменшити",fit:"Показати все",from:"Почати дерево звідси",back:"Повернутися на початок",open:"Показати всіх у цій лінії",fold:"Лише пряма лінія",ancestors:"Предки. Початок:",nobody:"Нікого не знайдено.",
+  side:"Вбік",down:"Згори вниз",circle:"Коло",closest:"Найближчі",apart:"Ще не пов'язані",zin:"Збільшити",zout:"Зменшити",fit:"Показати все",from:"Почати дерево звідси",back:"Повернутися на початок",open:"Показати всіх у цій лінії",fold:"Лише пряма лінія",ancestors:"Предки. Початок:",nobody:"Нікого не знайдено.",
   listsub:"Усі, хто є в родинному файлі.",asksub:"Усі недоведені зв’язки: що збігається, чого бракує і який запис це вирішить. Першим стоїть той, від якого залежить найбільше людей.",timesub:"Суцільна смуга — відоме життя. Зелена триває донині. Смуга, що згасає, означає, що рік смерті невідомий, а пунктирна показує людину під питанням.",undated:"Без року народження",link:"Відкрити джерело",noq:"Відкритих питань немає.",relatives:"родичів",accepted:"Прийнято, доказ у картці"}};
 const T = WORDS[DATA.language] || WORDS.en;
 document.documentElement.lang = DATA.language || "en";
 
 const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids.filter(k => k != null && k !== "")); return n; };
 const btn = (cls, fn, ...kids) => { const b = el("button", cls, ...kids); b.type = "button"; b.onclick = fn; return b; };
-const ICON = {document:"M4 9.5l3.5 3.5L14 5.5",family:"M4 9.5l3.5 3.5L14 5.5",likely:"M4 9.5l3.5 3.5L14 5.5",question:"M6 6.8a3 3 0 1 1 4.4 2.6c-.9.5-1.4 1-1.4 2M9 14.4v.1",x:"M4 4l10 10M14 4L4 14",moon:"M14.5 11A6.5 6.5 0 0 1 7 3.5 6.5 6.5 0 1 0 14.5 11z",plus:"M9 3.5v11M3.5 9h11",minus:"M3.5 9h11",whole:"M7 3H3v4M11 3h4v4M7 15H3v-4M11 15h4v-4",sun:"M9 5.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4M9 1.5v1.6M9 14.9v1.6M1.5 9h1.6M14.9 9h1.6M3.7 3.7l1.1 1.1M13.2 13.2l1.1 1.1M3.7 14.3l1.1-1.1M13.2 4.8l1.1-1.1"};
+const ICON = {apart:"M4 9h10",document:"M4 9.5l3.5 3.5L14 5.5",family:"M4 9.5l3.5 3.5L14 5.5",likely:"M4 9.5l3.5 3.5L14 5.5",question:"M6 6.8a3 3 0 1 1 4.4 2.6c-.9.5-1.4 1-1.4 2M9 14.4v.1",x:"M4 4l10 10M14 4L4 14",moon:"M14.5 11A6.5 6.5 0 0 1 7 3.5 6.5 6.5 0 1 0 14.5 11z",plus:"M9 3.5v11M3.5 9h11",minus:"M3.5 9h11",whole:"M7 3H3v4M11 3h4v4M7 15H3v-4M11 15h4v-4",sun:"M9 5.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4M9 1.5v1.6M9 14.9v1.6M1.5 9h1.6M14.9 9h1.6M3.7 3.7l1.1 1.1M13.2 13.2l1.1 1.1M3.7 14.3l1.1-1.1M13.2 4.8l1.1-1.1"};
 const icon = k => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); s.setAttribute("viewBox", "0 0 18 18"); s.setAttribute("class", "i"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", ICON[k]); s.append(p); return s; };
 
 const year = s => { const m = /\b(1[5-9]\d\d|20\d\d)\b/.exec(s || ""); return m ? +m[1] : null; };
 /* how sure the kinship is comes from the links, worked out by build_tree.py */
-const sure = i => KIN[i] ? KIN[i].level : "family";
+const sure = i => KIN[i] ? KIN[i].level : i === ME ? "family" : "apart";
 const unsure = i => sure(i) === "question";
 const uniq = a => [...new Set(a)];
 const up = {}, pair = {};
@@ -353,8 +353,9 @@ function people() {
   s.append(el("div", "bar", legend()));
   const hit = Object.keys(P).filter(i => [P[i].name, P[i].also, P[i].place, P[i].born, P[i].died].join(" ").toLowerCase().includes(w)).sort((a, b) => P[a].name.localeCompare(P[b].name, DATA.language));
   const part = (title, a, n) => { if (a.length) s.append(el("h3", "line" + (n == null ? "" : " l" + n % 5), el("span", "dot"), title), ...a.map(row)); };
-  if (only == null) part(T.closest, hit.filter(i => !LINE.has(i)));
+  if (only == null) part(T.closest, hit.filter(i => !LINE.has(i) && sure(i) !== "apart"));
   LINES.forEach((l, n) => { if (only == null || only === n) part(l.name, hit.filter(i => LINE.get(i) === n), n); });
+  if (only == null) part(T.apart, hit.filter(i => !LINE.has(i) && sure(i) === "apart"));
   if (!hit.some(i => only == null || LINE.get(i) === only)) s.append(el("p", "none", T.nobody));
 }
 function time() {
@@ -399,7 +400,7 @@ function show(i, from, quiet) {
   panel.append(x, el("h2", "", p.name));
   if (p.also) panel.append(el("p", "sub", p.also));
   const d = (p.docs || []).filter(k => DOC[k]);
-  if (i !== ME && KIN[i]) panel.append(el("div", "lvl" + (unsure(i) ? " ask" : ""), icon(sure(i)), `${T.kin}: ${T[sure(i)].toLowerCase()}`));
+  if (i !== ME) panel.append(el("div", "lvl" + (unsure(i) ? " ask" : ""), icon(sure(i)), `${T.kin}: ${T[sure(i)].toLowerCase()}`));
   if (!p.living) panel.append(el("p", "sub", d.length ? T.found : T.nodoc));
   for (const k of ["born", "died", "place"]) if (p[k]) panel.append(el("p", "", el("span", "sub", T[k] + ": "), p[k]));
   if (p.note) panel.append(el("p", "", p.note));

@@ -7,7 +7,9 @@ description: Research family history and build a family tree in which every fact
 
 Answer in the user's language. Assume they do not program: run the scripts yourself and explain results in plain words.
 
-Everything this skill needs is in its own folder. Below, `SKILL` means that folder: replace it with the real path. Stay in the user's folder when you run a script, because their material goes in `my-family/` there. The scripts need Python 3.9 or later and Pillow (`pip install pillow`).
+Everything this skill needs is in its own folder. Below, `SKILL` means that folder: replace it with the real path. Stay in the user's folder when you run a script, because their material goes in `my-family/` there. The scripts need Python 3.9 or later and Pillow.
+
+If Pillow is missing, install it once without touching the computer's own Python: `python3 -m venv .venv`, then `.venv/bin/pip install pillow`, and run every script with `.venv/bin/python` in place of `python3`. On Windows it is `py -m venv .venv` and `.venv\Scripts\python`. If there is no Python at all, tell the user in one sentence what it is for, and ask before installing it.
 
 | To do this | Read |
 |---|---|
@@ -62,7 +64,7 @@ Open only what the task needs. A narrow request, such as reading one page, needs
 
 ## First session
 
-1. Run `python3 SKILL/scripts/new_project.py`. It creates `my-family/` with an empty family file, a search log and folders.
+1. Run `python3 SKILL/scripts/new_project.py --language uk`, or `en`. These are the two languages of the tree page: for any other, use `en` and offer to translate the words at the top of the template. It creates `my-family/` with an empty family file, a search log and folders.
 2. Ask four things, no more, in one message:
    - Who are you starting from? Yourself is fine.
    - Which grandparents or great-grandparents can you name, and where did they live?

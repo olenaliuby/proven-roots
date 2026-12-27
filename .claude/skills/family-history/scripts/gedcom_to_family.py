@@ -59,9 +59,10 @@ ap.add_argument("output")
 ap.add_argument("--me", required=True, help="name, or part of it, of the starting person")
 ap.add_argument("--force", action="store_true", help="replace an existing file")
 a = ap.parse_args()
-out = Path(a.output)
+out, kept = Path(a.output), {}
 if out.exists() and not a.force:
     old = json.loads(out.read_text(encoding="utf-8"))
+    kept = {k: old[k] for k in ("title", "language") if k in old}
     if len(old.get("people", {})) > 1:
         raise SystemExit(f"{out} already has people in it. Use --force to replace it.")
 
@@ -106,7 +107,7 @@ found = [i for i, p in people.items() if p["name"].lower() == a.me.lower()] or [
 if len(found) != 1:
     raise SystemExit("Give --me more exactly. Found: " + (", ".join(people[i]["name"] for i in found[:10]) or "nobody"))
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps({"title": "Our family", "me": found[0], "language": "en", "people": people, "links": links,
+out.write_text(json.dumps({"title": "Our family", "language": "en", **kept, "me": found[0], "people": people, "links": links,
                            "docs": {}, "questions": []}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"{len(people)} people, {len(families)} families. Starting person: {people[found[0]]['name']}")
 print("People without a death record and born under 100 years ago, or undated, are marked as living.")

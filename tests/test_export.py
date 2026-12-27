@@ -59,6 +59,20 @@ class Export(unittest.TestCase):
             text = " ".join(f.read_text(encoding="utf-8") + f.name for f in files).replace("/", "")
             self.assertFalse([n for n in names if re.search(rf"\b{n}\b", text)], kind)
 
+    def test_someone_not_linked_yet_does_not_stop_anything(self):
+        data = json.loads(DEMO.read_text(encoding="utf-8"))
+        data["people"]["stranger"] = {"name": "Unlinked Person", "died": "unknown"}
+        for doc in data["docs"].values():
+            doc.pop("image", None)
+        f = self.dir / "f.json"
+        f.write_text(json.dumps(data), encoding="utf-8")
+        run("build_tree.py", f, self.dir / "t.html")
+        run("export.py", "report", f, self.dir / "r.html")
+        self.assertIn("not linked yet", (self.dir / "r.html").read_text(encoding="utf-8"))
+        run("export.py", "gedcom", f, self.dir / "t.ged")
+        run("gedcom_to_family.py", self.dir / "t.ged", self.dir / "b.json", "--me", "Anna Barvinok")
+        run("build_tree.py", self.dir / "b.json", self.dir / "b.html")
+
     def test_obsidian_keeps_what_the_user_wrote(self):
         vault = self.dir / "vault"
         run("export.py", "obsidian", DEMO, vault)

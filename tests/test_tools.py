@@ -33,8 +33,9 @@ class Tools(unittest.TestCase):
         log.write_text("mine")
         (self.dir / ".gitignore").write_text("a\nmy-family/\n")
         self.run_("new_project")
+        self.run_("new_project")
         self.assertEqual(log.read_text(), "mine")
-        self.assertEqual((self.dir / ".gitignore").read_text(), "a\nmy-family/\n")
+        self.assertEqual((self.dir / ".gitignore").read_text(), "a\nmy-family/\n.venv/\n")
 
     def test_a_new_project_builds_and_its_log_reads(self):
         self.run_("new_project")

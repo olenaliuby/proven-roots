@@ -37,6 +37,8 @@
 - `died` is a date or `"unknown"`. A person with neither a death nor a birth over 100 years ago may be alive, so `--hide-living` hides anyone born within 100 years who has no death. Mark living people with `"living": true`, above all when the birth year is unknown.
 - `docs` lists the records that name this person. It says nothing about whose relative they are.
 
+- Someone from a record who is not linked to you yet can stay in the file. They are listed under "Not linked yet" and are not drawn in the tree.
+
 ## Links
 
 - One link for a child and both parents, when the same proof covers both. Two links with different levels, when it does not. A wife named beside her husband is not yet the mother of every child of his.

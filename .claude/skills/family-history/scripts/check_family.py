@@ -103,7 +103,7 @@ def check(data, folder):
         kin = kinship(data)
         for i in people:
             if i != data["me"] and i not in kin:
-                bad.append(f"{people[i].get('name', '?')} ({i}): not connected to the starting person")
+                warn.append(f"{people[i].get('name', '?')} ({i}): not linked to the starting person, so shown only in the list of people")
     return bad, warn
 
 

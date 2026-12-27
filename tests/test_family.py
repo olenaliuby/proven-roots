@@ -67,7 +67,6 @@ class Check(unittest.TestCase):
             ("written 2 times", [child("me", "a"), child("me", "a", level="family")], {}),
             ("belongs in a link", [child("me", "a")], {"a": {"parents": ["b"]}}),
             ("goes in a circle", [child("me", "a")], {"docs": {"d": {"code": "1", "copy_of": "e"}, "e": {"code": "2", "copy_of": "d"}}}),
-            ("not connected", [child("me", "a"), child("x", "y")], {}),
             ("level must be", [child("me", "a", level="sure")], {}),
         ]:
             with self.subTest(text):
