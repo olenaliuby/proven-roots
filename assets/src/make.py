@@ -31,7 +31,8 @@ def shot(html, out, w, h, scale=1, raw=False):
                         f"--screenshot={png}", page.as_uri() + frag], check=True, capture_output=True, timeout=90)
         im = Image.open(png).convert("RGB")
         if str(out).endswith(".png"):
-            im.quantize(200, dither=Image.Dither.NONE).save(out, optimize=True)
+            # a page screenshot keeps every colour: a reduced palette merges the family lines
+            (im if raw else im.quantize(200, dither=Image.Dither.NONE)).save(out, optimize=True)
         else:
             im.save(out, quality=80)
         print(out.relative_to(ROOT), im.size, out.stat().st_size // 1024, "KB")
@@ -103,8 +104,7 @@ def diagrams():
     <div style="position:absolute;left:20px;top:73px;width:620px;height:226px;border:5px solid #fabe2c;border-right:0"></div>
     <svg style="position:absolute;inset:0" width="1680" height="760" fill="none"><path d="M640 186H705V397H770" stroke="#fabe2c" stroke-width="6"/>{lines}</svg>
     {card(770, 360, "Anna Barvinok", "born 1988", "on")}{card(1100, 210, "Petro Barvinok", "about 1905–1943")}{card(1100, 510, "Motria Lastivka", "1908–1986")}
-    {card(1400, 110, "Ivan Barvinok", "about 1874–1931")}{card(1400, 310, "Maria Dub", "about 1878")}{card(1400, 450, "Fedir Lastivka", "about 1880–1919")}{card(1400, 570, "Yustyna Koval", "about 1884–1947")}
-    <div class="h" style="position:absolute;left:770px;top:46px;font-size:78px;letter-spacing:.02em">Heritage<br>with Claude</div></div>''', ASSETS / "hero.png", 1680, 760)
+    {card(1400, 110, "Ivan Barvinok", "about 1874–1931")}{card(1400, 310, "Maria Dub", "about 1878")}{card(1400, 450, "Fedir Lastivka", "about 1880–1919")}{card(1400, 570, "Yustyna Koval", "about 1884–1947")}</div>''', ASSETS / "hero.png", 1680, 760)
     # plan
     steps = [("Collect", "Relatives, papers, photos"), ("Map", "Village, faith, parish"), ("Search", "Indexes and catalogues"), ("Read", "The books, page by page"), ("Weigh", "What fits, what does not"), ("Show", "The tree with its proofs"), ("Ask", "One exact file per letter"), ("Keep", "Plain files that last")]
     cells = ""
@@ -146,6 +146,9 @@ def demo():
     dark = html.replace('localStorage.getItem("theme") === "dark"', "true")
     shot(html, IMAGES / "demo-light.png", 1440, 900, raw="#ivan")
     shot(dark, IMAGES / "demo-dark.png", 1440, 900, raw="#ivan")
+    shot(html, IMAGES / "demo-circle.png", 1440, 1060, raw="#circle")
+    shot(dark, IMAGES / "demo-circle-dark.png", 1440, 1060, raw="#circle")
+    shot(html, IMAGES / "demo-down.png", 1440, 900, raw="#down")
     shot(html, IMAGES / "demo-timeline.png", 1440, 1000, raw="#time")
     shot(html, IMAGES / "demo-questions.png", 1440, 1000, raw="#check")
 

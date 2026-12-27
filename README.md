@@ -59,7 +59,7 @@ npx skills add olenaliuby/heritage-with-claude
 
 **"Likely" always says why.** A label alone starts arguments. A label with the missing link named tells you what to look for next.
 
-**An empty search is a result.** Write down which book was read, for which years, and how completely. Otherwise you will read it again in a month.
+**An empty search is a result.** Write down which book was read, for which years, and how completely. Otherwise you will read it again in a month. The log shows which pages of each book nobody has read yet.
 
 **The proof belongs to the link.** A man can be in ten records and still not be your ancestor. Each link between parent and child has its own level, and everyone behind a weak link is only as sure as that link. Find one record, and the whole branch is updated.
 
@@ -79,9 +79,25 @@ In many registers the clerk wrote each surname sideways in the margin. Cut out o
 
 ![The tree page with a person's proof open beside it](.claude/skills/family-history/references/images/demo-light.png)
 
-It has an ancestor tree, a timeline, a list of everyone and a page of open questions. Selecting a person opens the proof. Light and dark themes are included. The look and the reasons behind it are in [Tree page style](.claude/skills/family-history/references/08-tree-page-style.md).
+The same family can be seen three ways: sideways, top down, or as a circle with everyone at once. Each family line has its own colour, and choosing one dims the rest.
+
+![Everyone in a circle, one coloured sector for each grandparent](.claude/skills/family-history/references/images/demo-circle.png)
+
+There is also a timeline, a list of everyone and a page of open questions. Selecting a person opens the proof. Light and dark themes are included. The look and the reasons behind it are in [Tree page style](.claude/skills/family-history/references/08-tree-page-style.md).
 
 To make yours, tell Claude: "Build the tree page." It keeps your family in `my-family/family.json` and writes `my-family/tree.html`.
+
+## Take it anywhere
+
+| Say to Claude | You get |
+|---|---|
+| "Build the tree page" | One HTML file that opens without the internet |
+| "Make it an artifact" | The same page at a private claude.ai link |
+| "Export a GEDCOM" | A file for MyHeritage, Ancestry, Gramps and other programs. Links in question go in as notes, never as parents |
+| "Put it in Obsidian" | A linked note for each person. What you write yourself is kept |
+| "Make a report to print" | Generations, open questions, sources and pictures of the records |
+
+Any of them can leave out living people.
 
 ## What is inside
 
@@ -89,7 +105,7 @@ To make yours, tell Claude: "Build the tree page." It keeps your family in `my-f
 |---|---|
 | [01-plan.md](.claude/skills/family-history/references/01-plan.md) | The plan, stage by stage, with a prompt for each |
 | [02-what-you-need.md](.claude/skills/family-history/references/02-what-you-need.md) | Accounts, tools, papers, and what is optional |
-| [03-sources.md](.claude/skills/family-history/references/03-sources.md) | Where records are, by region |
+| [03-sources.md](.claude/skills/family-history/references/03-sources.md) | How to get from a village, a year and a faith to an archive, with guides for Ukraine, Poland, Belarus and Lithuania, Moldova and Romania, Jewish families, German colonists and emigrants |
 | [family-file.md](.claude/skills/family-history/references/family-file.md) | How people, links and records are written down |
 | [04-evidence.md](.claude/skills/family-history/references/04-evidence.md) | How to judge a match |
 | [05-reading-old-books.md](.claude/skills/family-history/references/05-reading-old-books.md) | Finding the page and reading the hand |
@@ -99,6 +115,7 @@ To make yours, tell Claude: "Build the tree page." It keeps your family in `my-f
 | [09-privacy.md](.claude/skills/family-history/references/09-privacy.md) | Living people, sharing, and what never to upload |
 | [SKILL.md](.claude/skills/family-history/SKILL.md) | The rules Claude follows |
 | `.claude/skills/family-history/` | The whole skill in one folder: instructions, scripts, letter templates, tree template |
+| `evals/`, `tests/` | [Trap cases](evals/README.md) that check whether Claude stays careful, and tests for every script |
 | `demo/` | An invented family with scans, proofs and a finished tree page |
 
 ## Licence

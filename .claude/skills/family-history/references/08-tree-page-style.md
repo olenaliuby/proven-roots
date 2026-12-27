@@ -17,6 +17,7 @@ The page should feel like an archive reading room: paper, ink, one lamp. The rec
 | `--rule` | `#dddddd` | `#3a3a3a` | Borders |
 | `--gold` | `#fabe2c` | `#fabe2c` | The path from you to the selected person, and nothing else |
 | `--ask` | `#7a5200` | `#f0c04f` | Anything in question |
+| `--l0` to `--l4` | `#2a70c8` `#c05a20` `#2f9e78` `#a03070` `#7d7ae0` | `#338ced` `#d9702c` `#2fae8c` `#b04580` `#9887ef` | Family lines, always in this order |
 
 One accent keeps its meaning. If gold also marks buttons, badges and headings, the path disappears.
 
@@ -31,9 +32,9 @@ Green appears in one place: the timeline bar of a living person.
 
 For another alphabet, check that both fonts contain it, or replace them.
 
-## Tree
+## Cards and lines
 
-- You are on the left, your parents to the right, and so on. Names stay horizontal and readable.
+- Sideways, you are on the left and your parents to the right. Top down, you are at the bottom. Names stay horizontal and readable.
 - Lines leave the middle of a card, turn once with a small curve, and enter the middle of the next.
 - A dashed outline with a question mark means uncertain. Colour is never the only sign.
 - "+4" under a card means four relatives are folded there. One press opens them in place.
@@ -57,6 +58,8 @@ Always in this order:
 | Sideways | Working. Long names fit, and it reads like a list |
 | Top down | Showing the family to someone new. Everybody knows this form |
 | Circle | Seeing everyone at once, and which side of the family is thin |
+
+![Circle](images/demo-circle.png)
 
 In the circle the starting person, brothers, sisters, partner and children are in the middle. Each grandparent has a sector, each generation has a ring, and each person has an angle of their own, so names do not collide. When there are many people the circle grows: text is never made smaller to fit.
 
