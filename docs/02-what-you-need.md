@@ -24,7 +24,6 @@
 |---|---|
 | [Nyshporka](https://github.com/SERGIUSH-UA/nyshporka) (AGPL-3.0) | Reading handwritten Cyrillic files and searching Ukrainian archive catalogues. We used it. |
 | [Obsidian](https://obsidian.md) | A linked note for each person, on top of plain Markdown files. |
-| [Impeccable](https://impeccable.style) | A design skill for Claude. We used it to refine the tree page. |
 | A printed parish guide | Tells you which books survive before you search for them. |
 
 ## What costs what
