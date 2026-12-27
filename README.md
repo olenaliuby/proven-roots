@@ -8,8 +8,6 @@ You bring names, stories and old papers. Claude searches catalogues, reads handw
 
 This repository is the method we arrived at while researching a real family in 18th–20th century church and civil records. The family itself is not here. Every person, village and archive code in the examples is invented.
 
-[Українською](README.uk.md)
-
 ## Start here
 
 **Give Claude this link and it sets itself up.** In [Claude Code](https://code.claude.com/docs/en/overview), in the terminal or the desktop app, paste:
