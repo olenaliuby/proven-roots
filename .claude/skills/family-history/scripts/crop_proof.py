@@ -1,6 +1,6 @@
 """Crop one record from a page and print its archive code underneath.
 
-    python3 tools/crop_proof.py page.jpg proof.jpg X Y WIDTH HEIGHT --label "code, sheet, entry"
+    python3 SKILL/scripts/crop_proof.py page.jpg proof.jpg X Y WIDTH HEIGHT --label "code, sheet, entry"
 """
 import argparse
 from pathlib import Path

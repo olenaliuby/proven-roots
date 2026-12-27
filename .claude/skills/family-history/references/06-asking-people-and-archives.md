@@ -34,7 +34,7 @@ Include:
 - the names, in the spelling of the time
 - a request for the number of images and the price before work begins
 
-Templates: [English](../templates/archive-letter.en.md), [Ukrainian](../templates/archive-letter.uk.md).
+Templates: [English](../assets/archive-letter.en.md), [Ukrainian](../assets/archive-letter.uk.md).
 
 Before sending:
 

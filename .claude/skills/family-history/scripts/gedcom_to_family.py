@@ -1,6 +1,6 @@
 """Turn a GEDCOM export into family.json.
 
-    python3 tools/gedcom_to_family.py tree.ged my-family/family.json --me "Anna Barvinok"
+    python3 SKILL/scripts/gedcom_to_family.py tree.ged my-family/family.json --me "Anna Barvinok"
 
 Imported facts get the level "family": a GEDCOM file says what someone typed, not what a document says.
 """

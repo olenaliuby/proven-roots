@@ -1,6 +1,6 @@
 """Build the tree page: one HTML file with the data and the proof images inside.
 
-    python3 tools/build_tree.py my-family/family.json my-family/tree.html [--hide-living]
+    python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html [--hide-living]
 
 --hide-living removes names, dates, places, notes and documents of living people.
 """
@@ -48,7 +48,7 @@ for key, doc in data["docs"].items():
         buffer = io.BytesIO()
         picture.save(buffer, "JPEG", quality=80)
         doc["image"] = "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode()
-page = (Path(__file__).parent / "tree.html").read_text(encoding="utf-8")
+page = (Path(__file__).resolve().parent.parent / "assets/tree.html").read_text(encoding="utf-8")
 payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 page = page.replace("__TITLE__", html.escape(data.get("title", "Our family")))
 page = re.sub(r"/\*DATA\*/.*?/\*END\*/", lambda _: payload, page, flags=re.S)

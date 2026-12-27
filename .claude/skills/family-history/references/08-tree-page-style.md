@@ -1,8 +1,8 @@
 # Tree page style
 
-![Light theme](../assets/demo-light.png)
+![Light theme](images/demo-light.png)
 
-![Dark theme](../assets/demo-dark.png)
+![Dark theme](images/demo-dark.png)
 
 The page should feel like an archive reading room: paper, ink, one lamp. The records are the only decoration.
 
@@ -52,13 +52,13 @@ Always in this order:
 
 ## Timeline
 
-![Timeline](../assets/demo-timeline.png)
+![Timeline](images/demo-timeline.png)
 
 Black is a finished life. Green runs to today. A bar fades out when the year of death is unknown. A dashed bar is a person in question. People without any year are listed underneath, so nobody is lost.
 
 ## Questions
 
-![Open questions](../assets/demo-questions.png)
+![Open questions](images/demo-questions.png)
 
 Open questions get their own page. Relatives often answer one within a day of seeing it. When a question is settled, remove it from here and record the decision.
 
@@ -68,7 +68,7 @@ Fan charts, circular layouts, maps of everyone at once, coloured branches, silho
 
 ## Changing the look
 
-Edit the variables at the top of `tools/tree.html`. To go further, ask:
+Edit the variables at the top of `assets/tree.html`. To go further, ask:
 
 > Use the family-tree-page skill. Keep the data and the rules, and change the look to [describe it]. Show me light and dark, at 1440 and 390 pixels.
 

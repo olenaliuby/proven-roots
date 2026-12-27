@@ -69,7 +69,7 @@ You decide. If your family accepts a link without a document, record it as `fami
 
 A page you can click finds mistakes that a table hides.
 
-> Build the tree page from family.json with tools/build_tree.py, then run tools/check_family.py. Open it, click through every view on a wide screen and at 390 pixels, and show me anything that is missing or unclear.
+> Build the tree page from family.json and check it for mistakes. Open it, click through every view on a wide screen and at 390 pixels, and show me anything that is missing or unclear.
 
 Show it to relatives early. Seeing a gap makes people remember.
 
@@ -85,7 +85,7 @@ By now you know exactly which file you need, and that makes the request short an
 
 > List what is still missing and the exact file where each record should be. Check that none of it is online. Then draft one letter per archive. Do not send anything.
 
-You read, sign, send and pay. [Letter templates](../templates/).
+You read, sign, send and pay. [Letter templates](../assets/).
 
 **You have finished when** the letters are sent and the log says what was asked, where and when.
 

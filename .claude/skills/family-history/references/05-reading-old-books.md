@@ -8,13 +8,13 @@ An archive file can have several hundred pages and six parishes. You need two of
 - Make a contact sheet. At thumbnail size you can already see title pages, blank halves and changes of form.
 
 ```bash
-python3 tools/pdf_pages.py book.pdf my-family/scans/000-1-23/
-python3 tools/contact_sheet.py my-family/scans/000-1-23 sheet.jpg 1-60
+python3 SKILL/scripts/pdf_pages.py book.pdf my-family/scans/000-1-23/
+python3 SKILL/scripts/contact_sheet.py my-family/scans/000-1-23 sheet.jpg 1-60
 ```
 
 ## 2. Know the form
 
-![Columns of a register of births, explained](../assets/register-anatomy.png)
+![Columns of a register of births, explained](images/register-anatomy.png)
 
 Printed registers repeat the same columns for decades. Learn one page well, and you can read the rest.
 
@@ -31,18 +31,18 @@ Spelling before 1918 used `ѣ`, `і`, `ѳ`, and `ъ` at the end of words. Surnam
 
 ## 3. Read the margins first
 
-![Margins cut out, turned and stacked](../assets/margin-trick.png)
+![Margins cut out, turned and stacked](images/margin-trick.png)
 
 If the surname is written along the edge, cut only the edge:
 
 ```bash
-python3 tools/margin_strips.py my-family/scans/000-1-23 strips.jpg 147-158
+python3 SKILL/scripts/margin_strips.py my-family/scans/000-1-23 strips.jpg 147-158
 ```
 
 In our case, one image like this held all 59 baptisms of a parish for a year. Without margins, use the column that holds the parents' names instead:
 
 ```bash
-python3 tools/margin_strips.py my-family/scans/000-1-23 strips.jpg 147-158 --left 0.50 --right 0.72 --rotate 0
+python3 SKILL/scripts/margin_strips.py my-family/scans/000-1-23 strips.jpg 147-158 --left 0.50 --right 0.72 --rotate 0
 ```
 
 This finds likely pages. It does not replace reading them: open each hit, and any strip you could not read, at full size.
@@ -57,7 +57,7 @@ This finds likely pages. It does not replace reading them: open each hit, and an
 ## 5. Save the proof
 
 ```bash
-python3 tools/crop_proof.py my-family/scans/000-1-23/0155.jpg my-family/proofs/petro-1905.jpg \
+python3 SKILL/scripts/crop_proof.py my-family/scans/000-1-23/0155.jpg my-family/proofs/petro-1905.jpg \
   200 480 1700 420 --label "Example Archive 000-1-23, sheet 163, entry 42"
 ```
 

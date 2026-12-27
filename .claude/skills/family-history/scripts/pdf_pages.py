@@ -1,6 +1,6 @@
 """Save the scanned pages of an archive PDF as numbered JPEG files.
 
-    python3 tools/pdf_pages.py book.pdf my-family/scans/CODE/ [--width 2400]
+    python3 SKILL/scripts/pdf_pages.py book.pdf my-family/scans/CODE/ [--width 2400]
 
 Fast path: archive PDFs usually hold one JPEG per page, which is copied out directly.
 If that fails, install pypdf (pip install pypdf) and run with --pypdf.

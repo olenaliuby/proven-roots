@@ -8,6 +8,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS, DEMO = ROOT / "assets", ROOT / "demo"
+SKILL = ROOT / ".claude/skills/family-history"
+IMAGES = SKILL / "references/images"
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@300;400&family=Onest:wght@400;500;600&family=Marck+Script&family=Old+Standard+TT:wght@400;700&display=block" rel="stylesheet">'
 BASE = """*{box-sizing:border-box;margin:0}body{background:#f8f8f8;color:#1a1a1a;font:400 24px/1.4 Onest}
@@ -113,16 +115,16 @@ def diagrams():
     # evidence
     levels = [("Document", "A record names this person and it is clearly them.", "Vasyl Barvinok", "1930–1998", ""), ("Family", "Relatives confirm it. No document yet.", "Olha Barvinok", "1936–2004", ""), ("Likely", "Documents exist. One link in the chain is unproven, and the card says which.", "Ivan Barvinok", "about 1874–1931", ""), ("Question", "A candidate, or two people with one name.", "Hryhorii Barvinok", "about 1845", "q")]
     cells = "".join(f'<div style="position:absolute;left:{60 + i * 400}px;top:50px;width:350px"><div class="h" style="font-size:62px">{a}</div><div style="font-size:23px;color:#5c5c5c;margin-top:12px">{b}</div></div>{card(60 + i * 400, 300, c, d, k, 320)}' for i, (a, b, c, d, k) in enumerate(levels))
-    shot(f'<div style="position:relative;width:1680px;height:430px">{cells}</div>', ASSETS / "evidence.png", 1680, 430)
+    shot(f'<div style="position:relative;width:1680px;height:430px">{cells}</div>', IMAGES / "evidence.png", 1680, 430)
     # margin trick, made with the real tool
     with tempfile.TemporaryDirectory() as tmp:
         strips = Path(tmp) / "s.jpg"
-        subprocess.run([sys.executable, str(ROOT / "tools/margin_strips.py"), str(DEMO / "scans"), str(strips), "--left", "0.03", "--right", "0.076", "--top", "0.11", "--bottom", "0.90"], check=True)
+        subprocess.run([sys.executable, str(SKILL / "scripts/margin_strips.py"), str(DEMO / "scans"), str(strips), "--left", "0.03", "--right", "0.076", "--top", "0.11", "--bottom", "0.90"], check=True)
         s = data(strips, 1800)
     shot(f'''<div style="position:relative;width:1680px;height:640px"><div style="position:absolute;left:60px;top:40px;font-size:25px;width:640px">One page, surname written sideways in the margin</div>
     <img src="{page}" style="position:absolute;left:60px;top:100px;width:680px"><div style="position:absolute;left:78px;top:151px;width:36px;height:380px;border:4px solid #fabe2c"></div>
     <svg style="position:absolute;left:750px;top:300px" width="90" height="40" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20H78M64 7l14 13-14 13"/></svg>
-    <div style="position:absolute;left:860px;top:40px;font-size:25px;width:760px">Only the margins, turned and stacked. Five pages at a glance</div><img src="{s}" style="position:absolute;left:860px;top:100px;width:760px"></div>''', ASSETS / "margin-trick.png", 1680, 640)
+    <div style="position:absolute;left:860px;top:40px;font-size:25px;width:760px">Only the margins, turned and stacked. Five pages at a glance</div><img src="{s}" style="position:absolute;left:860px;top:100px;width:760px"></div>''', IMAGES / "margin-trick.png", 1680, 640)
     # anatomy
 
     k = 1560 / 2000
@@ -135,17 +137,17 @@ def diagrams():
     for label, x1, x2, up in [("Surname", 62, 152, 1), ("Number, born, baptised", 154, 374, 0), ("Child", 376, 574, 1), ("Village, rank, father, mother, faith", 576, 1290, 0), ("Godparents, often relatives", 1292, 1690, 1), ("Who baptised", 1692, 1938, 0)]:
         c = 60 + (x1 + x2) / 2 * k
         text += f'<div style="position:absolute;left:{max(30, min(c - 230, 1200))}px;width:460px;top:{672 if up else 716}px;text-align:center;font-size:24px">{label}</div>' if 260 < c < 1430 else f'<div style="position:absolute;{"left:60px" if c < 260 else "right:60px"};top:{672 if up else 716}px;font-size:24px">{label}</div>'
-    shot(f'<div style="position:relative;width:1680px;height:780px"><div style="position:absolute;left:60px;top:50px;width:1560px;height:580px;overflow:hidden"><img src="{page}" style="width:1560px"></div><svg style="position:absolute;inset:0" width="1680" height="780" fill="none" stroke="#1a1a1a" stroke-width="2">{marks}</svg>{text}</div>', ASSETS / "register-anatomy.png", 1680, 780)
+    shot(f'<div style="position:relative;width:1680px;height:780px"><div style="position:absolute;left:60px;top:50px;width:1560px;height:580px;overflow:hidden"><img src="{page}" style="width:1560px"></div><svg style="position:absolute;inset:0" width="1680" height="780" fill="none" stroke="#1a1a1a" stroke-width="2">{marks}</svg>{text}</div>', IMAGES / "register-anatomy.png", 1680, 780)
 
 
 def demo():
-    subprocess.run([sys.executable, str(ROOT / "tools/build_tree.py"), str(DEMO / "family.json"), str(DEMO / "tree.html")], check=True)
+    subprocess.run([sys.executable, str(SKILL / "scripts/build_tree.py"), str(DEMO / "family.json"), str(DEMO / "tree.html")], check=True)
     html = (DEMO / "tree.html").read_text(encoding="utf-8")
     dark = html.replace('localStorage.getItem("theme") === "dark"', "true")
-    shot(html, ASSETS / "demo-light.png", 1440, 900, raw="#ivan")
-    shot(dark, ASSETS / "demo-dark.png", 1440, 900, raw="#ivan")
-    shot(html, ASSETS / "demo-timeline.png", 1440, 1000, raw="#time")
-    shot(html, ASSETS / "demo-questions.png", 1440, 1000, raw="#check")
+    shot(html, IMAGES / "demo-light.png", 1440, 900, raw="#ivan")
+    shot(dark, IMAGES / "demo-dark.png", 1440, 900, raw="#ivan")
+    shot(html, IMAGES / "demo-timeline.png", 1440, 1000, raw="#time")
+    shot(html, IMAGES / "demo-questions.png", 1440, 1000, raw="#check")
 
 
 for job in sys.argv[1:] or ["records", "diagrams", "demo"]:

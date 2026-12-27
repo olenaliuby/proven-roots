@@ -7,7 +7,7 @@
 | A Claude account and Claude Code | Claude has to open files, run scripts and keep notes between days. The desktop app and the terminal both work. |
 | One folder on your computer | All material, notes and images live there. |
 | One person with a name, a date and a place | A starting point old enough to appear in public records. |
-| Python 3 with Pillow | Used by the scripts in `tools/`. Claude can install it: `pip install pillow`. |
+| Python 3 with Pillow | Used by the scripts in `scripts/`. Claude can install it: `pip install pillow`. |
 
 ## Very useful
 

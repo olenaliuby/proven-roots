@@ -1,6 +1,6 @@
 # How to judge evidence
 
-![Four levels of confidence](../assets/evidence.png)
+![Four levels of confidence](images/evidence.png)
 
 ## Four levels
 

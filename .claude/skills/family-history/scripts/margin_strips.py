@@ -1,6 +1,6 @@
 """Cut the same column out of many pages and stack the pieces on one image.
 
-    python3 tools/margin_strips.py my-family/scans/CODE strips.jpg 147-158
+    python3 SKILL/scripts/margin_strips.py my-family/scans/CODE strips.jpg 147-158
 
 The defaults suit a two-page scan with surnames written sideways along the left edge.
 For another layout give the column as fractions of the page, for example the parents' column:

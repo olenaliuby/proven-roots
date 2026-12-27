@@ -1,6 +1,6 @@
 """Find mistakes in family.json before they reach the tree page.
 
-    python3 tools/check_family.py my-family/family.json
+    python3 SKILL/scripts/check_family.py my-family/family.json
 """
 import json
 import re

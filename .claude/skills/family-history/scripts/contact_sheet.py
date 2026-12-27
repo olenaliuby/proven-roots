@@ -1,6 +1,6 @@
 """Put many page thumbnails on one image, to find where a section starts.
 
-    python3 tools/contact_sheet.py my-family/scans/CODE sheet.jpg 1-60 [--columns 10] [--width 200]
+    python3 SKILL/scripts/contact_sheet.py my-family/scans/CODE sheet.jpg 1-60 [--columns 10] [--width 200]
 """
 import argparse
 
