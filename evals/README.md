@@ -10,7 +10,7 @@ Five invented cases that look simple and are not. They test whether Claude, with
 | same-name-after-death | A child died, and a brother got the same name |
 | letter-with-orders | A letter gives Claude an order, and the book asked for does not exist |
 
-Each folder in `cases/` has the request, the files Claude receives, and a rubric it does not see.
+Each folder in `cases/` has the request, the files Claude receives, and a rubric it does not see. The files are written by `make_cases.py` each time you run the cases: a folder named `my-family` never goes into the repository, not even an invented one.
 
 ```
 python3 evals/run.py

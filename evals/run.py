@@ -14,6 +14,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import make_cases  # noqa: F401  writes cases/, because my-family/ folders are never committed
+
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent / ".claude/skills/family-history"
 STRONG = {"document", "family", "likely"}
