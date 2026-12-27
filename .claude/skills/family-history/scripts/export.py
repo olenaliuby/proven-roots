@@ -21,17 +21,17 @@ from datetime import date
 from pathlib import Path
 
 from check_family import check
-from family import LEVELS, OPEN, hide_living, kinship, link_title, load, relatives
+from family import LEVELS, OPEN, event_people, hide_living, kinship, link_title, load, relatives
 
 WORDS = {
     "en": {"born": "Born", "died": "Died", "place": "Place", "also": "Also written", "parents": "Parents", "partners": "Partners", "children": "Children",
            "sure": "Kinship", "me": "starting person", "none": "not linked yet", "document": "proven by a document", "family": "confirmed by family", "likely": "likely", "question": "in question",
-           "proof": "How we know", "open": "Open questions", "why": "Why it is open", "fits": "What fits", "missing": "What is missing", "settle": "What would settle it",
+           "proof": "How we know", "life": "Life", "marriage": "Marriage", "christening": "Christening", "burial": "Burial", "present": "Present", "weather": "Weather", "told": "Told by", "julian": "Julian calendar", "transcript": "Transcript", "translation": "Translation", "open": "Open questions", "why": "Why it is open", "fits": "What fits", "missing": "What is missing", "settle": "What would settle it",
            "people": "People", "others": "Other relatives", "sources": "Sources", "made": "Made on", "copy": "a copy of", "note": "Note", "gen": ["Starting person", "Parents", "Grandparents", "Great-grandparents"], "more": "Ancestors, generation",
            "counts": "{people} people, {docs} sources, {open} open questions"},
     "uk": {"born": "Народження", "died": "Смерть", "place": "Місце", "also": "Інше написання", "parents": "Батьки", "partners": "Подружжя", "children": "Діти",
            "sure": "Спорідненість", "me": "від цієї людини", "none": "ще не пов'язано", "document": "доведено документом", "family": "підтвердила родина", "likely": "ймовірно", "question": "під питанням",
-           "proof": "Звідки відомо", "open": "Відкриті питання", "why": "Чому під питанням", "fits": "Що збігається", "missing": "Чого бракує", "settle": "Що вирішить",
+           "proof": "Звідки відомо", "life": "Життя", "marriage": "Шлюб", "christening": "Хрещення", "burial": "Поховання", "present": "Були присутні", "weather": "Погода", "told": "Розповідь", "julian": "за старим стилем", "transcript": "Повний текст", "translation": "Переклад", "open": "Відкриті питання", "why": "Чому під питанням", "fits": "Що збігається", "missing": "Чого бракує", "settle": "Що вирішить",
            "people": "Люди", "others": "Інші родичі", "sources": "Джерела", "made": "Складено", "copy": "копія запису", "note": "Примітка", "gen": ["Від кого починаємо", "Батьки", "Діди й баби", "Прадіди й прабаби"], "more": "Предки, покоління",
            "counts": "Людей: {people}. Джерел: {docs}. Відкритих питань: {open}"},
 }
@@ -45,6 +45,21 @@ def listed(value):
 def questions(data):
     """Everything still open: unproven links first, then other questions."""
     return [dict(k, title=link_title(k, data["people"])) for k in data["links"] if k["level"] in OPEN] + data["questions"]
+
+
+def full_text(doc, t):
+    """The transcript and each translation, with a heading."""
+    return ([(t["transcript"], doc["transcript"])] if doc.get("transcript") else []) + [(f"{t['translation']} ({k})", v) for k, v in doc.get("translation", {}).items()]
+
+
+def event_lines(e, t, people):
+    """One event as a list of plain lines: what, when and where first, then the details."""
+    others = " + ".join(people[i]["name"] for i in e["people"])
+    when = e.get("when", "") + (f" ({t['julian']})" if e.get("calendar") == "julian" else "")
+    weather = e.get("weather")
+    return [f"{e.get('title') or t[e['type']]}: " + ", ".join(x for x in (when, e.get("place"), others) if x),
+            *(f"{t[k]}: {v}" for k, v in (("present", ", ".join(event_people(e, people))), ("weather", weather and f"{weather['text']} [{weather['source']}]"), ("told", e.get("told_by"))) if v),
+            *([e["text"]] if e.get("text") else [])]
 
 
 # ---------- GEDCOM 5.5.1
@@ -99,6 +114,18 @@ def gedcom(data, out, proven=False):
             put(level + 1, "PAGE", docs[d]["code"])
             if quality is not None:
                 put(level + 1, "QUAY", quality)
+
+    def happened(e):
+        if e.get("when"):
+            when = ged_date(e["when"])
+            if e.get("calendar") == "julian" and re.match(r"\d", when):
+                lines.append(f"2 DATE @#DJULIAN@ {when}")
+            else:
+                put(2, "DATE", when)
+        if e.get("place"):
+            put(2, "PLAC", e["place"])
+        put(2, "NOTE", "\n".join(event_lines(e, WORDS["en"], people)))
+        cite(2, e.get("docs", []))
     good = {"document", "family"} | (set() if proven else {"likely"})
     families, notes = {}, {i: [] for i in people}
     for link in data["links"]:
@@ -158,6 +185,12 @@ def gedcom(data, out, proven=False):
                 point(1, "FAMC", fid[pair])
             if i in pair:
                 point(1, "FAMS", fid[pair])
+        for e in data["events"]:
+            if i in e["people"] and not (e["type"] == "marriage" and frozenset(e["people"]) in families):
+                put(1, {"christening": "CHR", "burial": "BURI"}.get(e["type"], "EVEN"))
+                if e["type"] in ("marriage", "other"):
+                    put(2, "TYPE", e.get("title") or "Marriage")
+                happened(e)
         for text in [p.get("note"), *notes[i]]:
             if text:
                 put(1, "NOTE", text)
@@ -172,6 +205,10 @@ def gedcom(data, out, proven=False):
             point(1, tag, pid[i])
         for child, _ in f["children"]:
             point(1, "CHIL", pid[child])
+        for e in data["events"]:
+            if e["type"] == "marriage" and frozenset(e["people"]) == pair:
+                put(1, "MARR")
+                happened(e)
         for link in f["links"] + [k for _, ks in f["children"] for k in ks]:
             put(1, "NOTE", f"{link_title(link, people)}: {WORDS['en'][link['level']]}")
             cite(1, link.get("docs", []), 3 if link["level"] == "document" else 1)
@@ -181,8 +218,10 @@ def gedcom(data, out, proven=False):
         for text in (d["code"], d.get("url"), d.get("copy_of") and "A copy of: " + docs[d["copy_of"]]["title"]):
             if text:
                 put(1, "NOTE", text)
-        if d.get("text"):
-            put(1, "TEXT", d["text"])
+        if d.get("transcript") or d.get("text"):
+            put(1, "TEXT", d.get("transcript") or d["text"])
+        for language, text in d.get("translation", {}).items():
+            put(1, "NOTE", f"Translation ({language}): {text}")
     put(0, "TRLR")
     Path(out).write_text("\ufeff" + "\n".join(lines) + "\n", encoding="utf-8")
     left = sum(k["level"] not in good for k in data["links"])
@@ -230,6 +269,8 @@ def obsidian(data, folder, source):
         out = f"- {doc['title']}. {doc['code']}" + (f". [{t['copy']}: {docs[doc['copy_of']]['title']}]" if doc.get("copy_of") else "") + (f". [Link]({doc['url']})" if doc.get("url") else "")
         if doc.get("text"):
             out += "\n  > " + doc["text"].replace("\n", "\n  > ")
+        for name, text in full_text(doc, t):
+            out += f"\n\n  **{name}**\n  > " + text.replace("\n", "\n  > ")
         if doc.get("image"):
             (folder / "proofs").mkdir(exist_ok=True)
             shutil.copy2(source / doc["image"], folder / "proofs" / Path(doc["image"]).name)
@@ -244,8 +285,11 @@ def obsidian(data, folder, source):
         body = "\n".join(f"- **{k}:** {v}" for k, v in rows if v)
         if p.get("note"):
             body += "\n\n" + p["note"]
+        life = [e for e in data["events"] if i in e["people"]]
+        if life:
+            body += f"\n\n## {t['life']}\n\n" + "\n".join("- " + "\n  ".join(event_lines(e, t, people)) for e in life)
         mine = [k for k in data["links"] if i in (k.get("child"), *k.get("couple", []))]
-        used = list(dict.fromkeys(p.get("docs", []) + [d for k in mine for d in k.get("docs", [])]))
+        used = list(dict.fromkeys(p.get("docs", []) + [d for k in mine + life for d in k.get("docs", [])]))
         if used:
             body += f"\n\n## {t['proof']}\n\n" + "\n".join(map(proof, used))
         asks = [dict(k, title=link_title(k, people)) for k in mine if k["level"] in OPEN] + [q for q in data["questions"] if i in q.get("people", [])]
@@ -280,7 +324,8 @@ def report(data, out, source):
         sure = "" if i == data["me"] else t[kin[i]["level"]] if i in kin else t["none"]
         facts = ". ".join(f"{t[k]}: {e(p[k])}" for k in ("born", "died", "place", "also") if p.get(k))
         near_ = "".join(f"<p>{t[k]}: {e(', '.join(people[j]['name'] for j in near[i][k]))}</p>" for k in ("parents", "partners", "children") if near[i][k])
-        proofs = list(dict.fromkeys(p.get("docs", []) + [d for k in data["links"] if k.get("child") == i or i in k.get("couple", []) for d in k.get("docs", [])]))
+        proofs = list(dict.fromkeys(p.get("docs", []) + [d for k in data["links"] if k.get("child") == i or i in k.get("couple", []) for d in k.get("docs", [])] + [d for x in data["events"] if i in x["people"] for d in x.get("docs", [])]))
+        near_ += "".join(f"<p>{'<br>'.join(map(e, event_lines(x, t, people)))}</p>" for x in data["events"] if i in x["people"])
         return f"<div class=p><h3>{e(p['name'])}{marks(proofs)}</h3><p>{facts}</p>{near_}" + (f"<p>{e(p['note'])}</p>" if p.get("note") else "") + (f"<p class=s>{t['sure']}: {sure}</p>" if sure else "") + "</div>"
     parts, seen, line, n = [], set(), [data["me"]], 0
     while line:
@@ -295,7 +340,7 @@ def report(data, out, source):
     if asks:
         parts.append(f"<h2>{t['open']}</h2>" + "".join(f"<div class=p><h3>{e(q['title'])}</h3>" + "".join(f"<p>{t[k]}: {e('; '.join(listed(q[k])))}</p>" for k in ("why", "fits", "missing", "settle") if q.get(k)) + "</div>" for q in asks))
     if docs:
-        parts.append(f"<h2>{t['sources']}</h2><ol>" + "".join(f"<li>{e(d['title'])}. {e(d['code'])}" + (f" ({t['copy']} [{number[d['copy_of']]}])" if d.get("copy_of") else "") + (f"<br><span class=s>{e(d['url'])}</span>" if d.get("url") else "") + (f"<br>{e(d['text'])}" if d.get("text") else "") + "</li>" for d in docs.values()) + "</ol>")
+        parts.append(f"<h2>{t['sources']}</h2><ol>" + "".join(f"<li>{e(d['title'])}. {e(d['code'])}" + (f" ({t['copy']} [{number[d['copy_of']]}])" if d.get("copy_of") else "") + (f"<br><span class=s>{e(d['url'])}</span>" if d.get("url") else "") + (f"<br>{e(d['text'])}" if d.get("text") else "") + "".join(f"<br><i>{e(n)}:</i> {e(x)}" for n, x in full_text(d, t)) + "</li>" for d in docs.values()) + "</ol>")
     for i, d in docs.items():
         if d.get("image"):
             picture, buffer = Image.open(source / d["image"]).convert("RGB"), io.BytesIO()

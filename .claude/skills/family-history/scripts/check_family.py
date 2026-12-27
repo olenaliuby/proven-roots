@@ -6,7 +6,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from family import LEVELS, OPEN, kinship, link_title, load, maybe_living, year
+from family import EVENTS, LEVELS, OPEN, kinship, link_title, load, maybe_living, year
 
 
 def check(data, folder):
@@ -21,6 +21,8 @@ def check(data, folder):
         for d in p.get("docs", []):
             if d not in docs:
                 bad.append(f"{who}: document {d} does not exist")
+        if p.get("photo") and not (folder / p["photo"]).exists():
+            bad.append(f"{who}: photo {p['photo']} not found")
         born, died = year(p.get("born")), year(p.get("died"))
         if born and died and not 0 <= died - born <= 105:
             warn.append(f"{who}: lived {died - born} years")
@@ -74,12 +76,42 @@ def check(data, folder):
         if len(found) > 2:
             bad.append(f"{people[i]['name']} ({i}): more than two parents. Rival candidates must be 'question'")
 
-    codes = {}
+    for n, e in enumerate(data.get("events", []), 1):
+        who = f"event {n} ({e.get('title') or e.get('type')}, {e.get('when', 'no date')})"
+        if e.get("type") not in EVENTS:
+            bad.append(f"{who}: type must be one of {', '.join(sorted(EVENTS))}")
+        if e.get("type") == "other" and not e.get("title"):
+            bad.append(f"{who}: needs a title")
+        lost = [i for i in [*e.get("people", []), *(g["id"] for g in e.get("present", []) if "id" in g)] if i not in people]
+        if lost or not e.get("people"):
+            bad.append(f"{who}: {'nobody is called ' + ', '.join(lost) if lost else 'names no people'}")
+        if any("id" not in g and not g.get("name") for g in e.get("present", [])):
+            bad.append(f"{who}: someone present has neither a name nor an id")
+        for d in e.get("docs", []):
+            if d not in docs:
+                bad.append(f"{who}: document {d} does not exist")
+        if not e.get("docs") and not e.get("told_by"):
+            bad.append(f"{who}: says nothing about how it is known. Add docs or told_by")
+        if e.get("weather") and not (e["weather"].get("text") and e["weather"].get("source")):
+            bad.append(f"{who}: weather needs both a text and a source")
+        for i in [] if lost else e.get("people", []):
+            when, born, died = year(e.get("when")), year(people[i].get("born")), year(people[i].get("died"))
+            if when and born and when < born + (14 if e.get("type") == "marriage" else 0) or when and died and when > died + 1:
+                warn.append(f"{who}: does not fit the life of {people[i]['name']}, {people[i].get('born', '?')} to {people[i].get('died', '?')}")
+
+    codes, spoken = {}, data.get("translate", ["uk"])
     for k, d in docs.items():
         if not d.get("code"):
             bad.append(f"document {k}: no archive code")
         if d.get("image") and not (folder / d["image"]).exists():
             bad.append(f"document {k}: image {d['image']} not found")
+        if d.get("page") and not (folder / d["page"]).exists():
+            bad.append(f"document {k}: page {d['page']} not found")
+        if not d.get("copy_of"):
+            lacks = [words for key, words in (("image", "a screenshot"), ("transcript", "the full transcript")) if not d.get(key)]
+            lacks += [f"a translation ({x})" for x in spoken if x != d.get("language") and not d.get("translation", {}).get(x)]
+            if lacks:
+                warn.append(f"document {k}: still needs {', '.join(lacks)}")
         seen, at = {k}, d.get("copy_of")
         while at in docs and at not in seen:
             seen.add(at)

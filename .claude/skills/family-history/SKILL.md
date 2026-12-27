@@ -31,7 +31,7 @@ Open only what the task needs. A narrow request, such as reading one page, needs
 
 - Record only what a source says. Never fill a gap with a plausible guess. Never invent a record, a code, a page number or a quotation.
 - Every fact needs an archive code, a page or frame, a link if there is one, and a level of confidence. Without a document it is an assumption, and you call it that.
-- Quote the original spelling first, then your reading, then the translation. Mark a word you cannot read as `[?]`.
+- **Save every record completely, the moment you find it, without being asked.** Four things: a picture of the entry (cropped, and the whole page in `my-family/scans/`), where it is (code, page, entry, link), the full transcript, and the translation made from that transcript. The transcript has every column of the entry in the original language and spelling, godparents, witnesses, ages and marginal notes included, not only the part about your ancestor. Mark a word you cannot read as `[?]`. The languages to translate into are in `translate` in `family.json`: Ukrainian, plus the language of the page, unless the user chose others. `check_family.py` lists every record that still lacks one of these.
 - Finding a person in a record and proving that they are a relative are two different claims. Attach a record that names someone to the person. Put the level of proof on the link between two people.
 - Four levels for a link: `document` (a record states this relation), `family` (a relative confirmed it), `likely`, `question`. For the last two always write what fits, what is missing and what would settle it.
 - How sure a kinship is follows from the weakest link on the way to that person. The scripts work it out. Never write it by hand.
@@ -42,6 +42,8 @@ Open only what the task needs. A narrow request, such as reading one page, needs
 
 - Do not merge two people because their names match. Compare date, place and parents, and look for a rival with the same name.
 - Do not mix faiths: Orthodox, Roman Catholic, Greek Catholic, Jewish and Protestant records are separate books.
+- Tell lives, not only dates. For a wedding, a christening or another day, add an event: when, where, the ages the record gives, who was present and as what. Godparents and witnesses were usually relatives or neighbours, so they are clues as well.
+- Weather, prices or what happened in the village that day come from a source, and the source is written beside them. For a day since 1940 `python3 SKILL/scripts/weather.py DATE LAT LON` asks a weather archive. It sends the date and rough coordinates to a website, so ask first. Before 1940 use a journal or a newspaper of the time, or a memory, or leave it out. Never write what the weather "must have been".
 - Add everyone a record names, wives and witnesses too. If the link is unproven, make it a `question`. Two candidates for one parent are two `question` links.
 - When the user settles something, write it in `my-family/decisions.md` with the date and do not ask again. If no document exists, keep saying so.
 
@@ -49,6 +51,7 @@ Open only what the task needs. A narrow request, such as reading one page, needs
 
 - Read `my-family/search-log.csv` before opening a book, and log every search, including empty ones: what, which years, which pages.
 - Before you write "not found", run `python3 SKILL/scripts/coverage.py my-family/search-log.csv`. It adds up all attempts and lists the pages nobody has read.
+- If pages are still unread, write in the family file only how far the search got: which book, which pages remain. Leave the conclusion out, even when the user asks for it and even with "not proven" beside it, because the note will be read later without the doubt. Say so in your answer.
 - "Not found" and "not available online" are different. Say which one it is.
 - If someone is missing where they should be, widen in this order: spelling, neighbouring years, neighbouring parish, other faith, other archive.
 - Do not bypass a sign-in, a CAPTCHA or a disabled download. If downloads are off, read on the site.
@@ -122,6 +125,8 @@ python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html
 
 The result is one self-contained file. It opens from disk and works as an artifact. Read `references/09-privacy.md` before sharing it, and use `--hide-living` for any page that people outside the family can open.
 
-The tree has three layouts of the same people: sideways, top down and a circle with everyone at once. Family lines have their own colours, and choosing one in the legend dims the rest.
+The page has four parts. **Tree** shows ancestors only or the whole family, sideways, top down, as a circle or on a timeline. **Families** is a map of households: each couple with their wedding and children in one box, and a line from each child to the family they started. **Numbers** counts births, lives, names and ancestors found. **Proof** lists what is proven, what is not, and what to look for next. Selecting a person opens their life in order: ages, weddings, who was there, the records with transcripts and translations.
+
+Portraits are optional: put them in `my-family/photos/` and add `"photo"` to the person. Never use a drawn or generated face for a real person.
 
 Before you show it, open it at 1440 and at 390 pixels, in both themes, and click through every view. Nobody may disappear after a change: compare the number of people. Other rules for the page are in `references/08-tree-page-style.md`.

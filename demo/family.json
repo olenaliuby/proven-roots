@@ -2,18 +2,19 @@
   "title": "The Barvinok family",
   "me": "anna",
   "language": "en",
+  "translate": ["uk", "en"],
   "people": {
-    "anna": {"name": "Anna Barvinok", "sex": "F", "born": "1988", "living": true},
-    "daniel": {"name": "Daniel Reed", "sex": "M", "born": "1986", "living": true},
+    "anna": {"name": "Anna Barvinok", "sex": "F", "born": "21 June 1988", "living": true},
+    "daniel": {"name": "Daniel Reed", "sex": "M", "born": "6 April 1986", "living": true},
     "marko": {"name": "Marko Barvinok", "sex": "M", "born": "1991", "living": true},
     "sofia": {"name": "Sofia Barvinok", "sex": "F", "born": "1983", "living": true, "note": "Half-sister of Anna and Marko."},
     "halyna": {"name": "Halyna Kravets", "sex": "F", "born": "1960", "living": true},
     "oleh": {"name": "Oleh Barvinok", "sex": "M", "born": "1958", "living": true},
     "iryna": {"name": "Iryna Verba", "sex": "F", "born": "1961", "living": true},
-    "vasyl": {"name": "Vasyl Barvinok", "sex": "M", "born": "14 March 1930", "died": "1998", "place": "Vymyslivka", "docs": ["civil1930"]},
+    "vasyl": {"name": "Vasyl Barvinok", "sex": "M", "born": "14 March 1930", "died": "8 December 1998", "place": "Vymyslivka", "docs": ["civil1930"]},
     "olha": {"name": "Olha Barvinok", "sex": "F", "born": "1936", "died": "2004"},
     "stepan": {"name": "Stepan Barvinok", "sex": "M", "born": "1927", "died": "1933", "note": "Remembered by his sister Olha."},
-    "nadiia": {"name": "Nadiia Sokyrko", "sex": "F", "born": "1934", "died": "2011"},
+    "nadiia": {"name": "Nadiia Sokyrko", "sex": "F", "born": "30 July 1934", "died": "2011", "note": "Kept bees and a notebook of songs."},
     "petro": {"name": "Petro Barvinok", "also": "Петръ in old records", "sex": "M", "born": "about 1905", "died": "1943", "place": "Vymyslivka", "docs": ["civil1930"], "note": "Named as the father in his son's birth record of 1930, aged 25."},
     "motria": {"name": "Motria Lastivka", "sex": "F", "born": "1908", "died": "1986", "place": "Vymyslivka", "docs": ["birth1908"]},
     "ivan": {"name": "Ivan Barvinok", "also": "Иванъ Григорьевъ Барвинокъ", "sex": "M", "born": "about 1874", "died": "1931", "place": "Vymyslivka", "docs": ["marriage1896"]},
@@ -27,12 +28,20 @@
     "yustyna": {"name": "Yustyna Koval", "sex": "F", "born": "about 1884", "died": "1947", "docs": ["birth1908"]},
     "andrii": {"name": "Andrii Sokyrko", "sex": "M", "born": "1909", "died": "1978"},
     "kateryna": {"name": "Kateryna Bilyk", "sex": "F", "born": "1912", "died": "1990"},
-    "mykola": {"name": "Mykola Verba", "sex": "M", "born": "1929", "died": "2001"},
-    "anastasia": {"name": "Anastasia Lys", "sex": "F", "born": "1932", "died": "2015"},
+    "mykola": {"name": "Mykola Verba", "sex": "M", "born": "3 May 1929", "died": "19 August 2001"},
+    "anastasia": {"name": "Anastasia Lys", "sex": "F", "born": "11 November 1932", "died": "2015"},
     "yosyp": {"name": "Yosyp Verba", "sex": "M", "born": "1898", "died": "1944"},
     "frantsishka": {"name": "Frantsishka Zaiats", "also": "Frania at home", "sex": "F", "born": "1901", "died": "1969"},
     "oleksii": {"name": "Oleksii Lys", "sex": "M", "born": "1907", "died": "unknown"},
-    "domna": {"name": "Domna Rak", "sex": "F", "born": "1910", "died": "1971"}
+    "domna": {"name": "Domna Rak", "sex": "F", "born": "1910", "died": "1971"},
+    "hryhorii3": {"name": "Hryhorii Moroz", "sex": "M", "born": "1933", "died": "1999"},
+    "larysa": {"name": "Larysa Moroz", "sex": "F", "born": "1962", "living": true},
+    "vasyl2": {"name": "Vasyl Lysenko", "sex": "M", "born": "1990", "living": true},
+    "bohdan": {"name": "Bohdan Verba", "sex": "M", "born": "1957", "living": true},
+    "nastia": {"name": "Anastasia Verba", "sex": "F", "born": "1985", "living": true},
+    "thomas": {"name": "Thomas Reed", "sex": "M", "born": "1955", "living": true},
+    "margaret": {"name": "Margaret Hill", "sex": "F", "born": "1958", "living": true},
+    "mila": {"name": "Mila Reed", "sex": "F", "born": "2018", "living": true}
   },
   "links": [
     {"child": "anna", "parents": ["oleh", "iryna"], "level": "family"},
@@ -53,14 +62,29 @@
     {"child": "anastasia", "parents": ["oleksii", "domna"], "level": "family"},
     {"child": "ivan", "parents": ["hryhorii2"], "level": "question", "why": "He is the other Hryhorii Barvinok of the same village.", "fits": "The same patronymic fits him just as well.", "missing": "Ivan's birth record, about 1874.", "settle": "The birth record, or a household list that names Ivan with his parents."},
     {"couple": ["ivan", "maria"], "level": "document", "docs": ["marriage1896"]},
-    {"couple": ["anna", "daniel"], "level": "family"}
+    {"couple": ["anna", "daniel"], "level": "family"},
+    {"child": "larysa", "parents": ["hryhorii3", "olha"], "level": "family"},
+    {"child": "vasyl2", "parents": ["larysa"], "level": "family"},
+    {"child": "bohdan", "parents": ["mykola", "anastasia"], "level": "family"},
+    {"child": "nastia", "parents": ["bohdan"], "level": "family"},
+    {"child": "daniel", "parents": ["thomas", "margaret"], "level": "family"},
+    {"child": "mila", "parents": ["daniel", "anna"], "level": "family"}
+  ],
+  "events": [
+    {"type": "marriage", "people": ["ivan", "maria"], "when": "28 January 1896", "calendar": "julian", "place": "Vymyslivka, parish church", "ages": {"ivan": 22, "maria": 18}, "present": [{"name": "Luka Klen", "role": "witness"}, {"name": "Karpo Sokyrko", "role": "witness"}], "weather": {"text": "Hard frost, minus 17 in the morning, clear", "source": "Journal of the weather station in the district town, invented for this demo"}, "docs": ["marriage1896"]},
+    {"type": "christening", "people": ["hanna"], "when": "1899", "place": "Vymyslivka", "present": [{"name": "Luka Klen", "role": "godfather, a witness at her parents' wedding"}, {"name": "Iryna Sokyrko", "role": "godmother"}], "docs": ["birth1899"]},
+    {"type": "christening", "people": ["motria"], "when": "1908", "place": "Vymyslivka", "present": [{"name": "Marko Kalyna", "role": "godfather"}, {"name": "Anna Dub", "role": "godmother"}], "docs": ["birth1908"]},
+    {"type": "marriage", "people": ["vasyl", "nadiia"], "when": "16 October 1955", "place": "Vymyslivka, in the yard of Nadiia's parents", "present": [{"id": "motria", "role": "the groom's mother"}, {"id": "olha", "role": "the groom's sister"}, {"name": "Fedir Klen", "role": "played the accordion"}], "weather": {"text": "Rain all day, so the tables stood in the barn", "source": "Olha's memory, told to Oleh"}, "text": "The bread was baked by three neighbours, because the oven at home was too small.", "told_by": "Oleh Barvinok"},
+    {"type": "marriage", "people": ["mykola", "anastasia"], "when": "2 September 1956", "told_by": "Iryna Verba"},
+    {"type": "marriage", "people": ["anna", "daniel"], "when": "20 June 2015", "place": "Lviv", "told_by": "Anna Barvinok"},
+    {"type": "other", "title": "Left for the front", "people": ["petro"], "when": "1941", "told_by": "Oleh Barvinok, from his father"}
   ],
   "docs": {
-    "civil1930": {"title": "Birth of Vasyl Barvinok, 1930", "code": "Example Archive, f. 000, op. 2, spr. 7, entry 31", "image": "proofs/civil1930.jpg", "text": "Father: Petro Barvinok, 25. Mother: Motria, 22."},
-    "birth1908": {"title": "Birth of Motria Lastivka, 1908", "code": "Example Archive, f. 000, op. 1, spr. 41, sheet 88, entry 17", "image": "proofs/birth1908.jpg", "text": "Parents: Fedir Lastivka and his lawful wife Yustyna."},
-    "birth1899": {"title": "Birth of Hanna Barvinok, 1899", "code": "Example Archive, f. 000, op. 1, spr. 23, sheet 163, entry 9", "image": "proofs/birth1899.jpg", "text": "Parents: Ivan Hryhorovych Barvinok and his lawful wife Maria."},
+    "civil1930": {"title": "Birth of Vasyl Barvinok, 1930", "code": "Example Archive, f. 000, op. 2, spr. 7, entry 31", "image": "proofs/civil1930.jpg", "text": "Father: Petro Barvinok, 25. Mother: Motria, 22.", "language": "uk", "transcript": "№ 31\nНародження: 14 березня 1930\nІм’я: Барвінок Василь\nБатько: Барвінок Петро, 25 років, с. Вимислівка\nМати: Барвінок Мотря, 22 роки", "translation": {"en": "No. 31\nBorn: 14 March 1930\nName: Barvinok Vasyl\nFather: Barvinok Petro, 25, village of Vymyslivka\nMother: Barvinok Motria, 22"}},
+    "birth1908": {"title": "Birth of Motria Lastivka, 1908", "code": "Example Archive, f. 000, op. 1, spr. 41, sheet 88, entry 17", "image": "proofs/birth1908.jpg", "text": "Parents: Fedir Lastivka and his lawful wife Yustyna.", "language": "ru", "transcript": "№ 17\nРожденія: 25 марта\nИмя: Матрона\nРодители: дер. Вымысловка, крестьянинъ Феодоръ Ластовка и законная жена его Іустина\nВоспріемники: Маркъ Калина и Анна Дубъ", "translation": {"uk": "№ 17\nНародження: 25 березня\nІм’я: Матрона\nБатьки: село Вимислівка, селянин Федір Ластівка і законна дружина його Юстина\nХрещені: Марко Калина та Анна Дуб", "en": "No. 17\nBorn: 25 March\nName: Matrona\nParents: village of Vymyslivka, peasant Fedir Lastivka and his lawful wife Yustyna\nGodparents: Marko Kalyna and Anna Dub"}},
+    "birth1899": {"title": "Birth of Hanna Barvinok, 1899", "code": "Example Archive, f. 000, op. 1, spr. 23, sheet 163, entry 9", "image": "proofs/birth1899.jpg", "text": "Parents: Ivan Hryhorovych Barvinok and his lawful wife Maria.", "language": "ru", "transcript": "№ 9\nРожденія: 2 февр.\nИмя: Анна\nРодители: дер. Вымысловка, крестьянинъ Иванъ Григорьевъ Барвинокъ и законная жена его Марія\nВоспріемники: Лука Кленъ и Ирина Сокирко", "translation": {"uk": "№ 9\nНародження: 2 лютого\nІм’я: Анна\nБатьки: село Вимислівка, селянин Іван Григорович Барвінок і законна дружина його Марія\nХрещені: Лука Клен та Ірина Сокирко", "en": "No. 9\nBorn: 2 February\nName: Anna\nParents: village of Vymyslivka, peasant Ivan Hryhorovych Barvinok and his lawful wife Maria\nGodparents: Luka Klen and Iryna Sokyrko"}},
     "copy1899": {"title": "Birth of Hanna Barvinok, consistory copy", "code": "Example Archive, f. 001, op. 4, spr. 12, sheet 90", "copy_of": "birth1899", "text": "The second copy of the same entry. It does not count as a second proof."},
-    "marriage1896": {"title": "Marriage of Ivan Barvinok and Maria Dub, 1896", "code": "Example Archive, f. 000, op. 1, spr. 19, sheet 204, entry 5", "image": "proofs/marriage1896.jpg", "text": "Groom: Ivan Hryhorovych Barvinok, 22. Bride: Maria, daughter of Pavlo Dub, 18."}
+    "marriage1896": {"title": "Marriage of Ivan Barvinok and Maria Dub, 1896", "code": "Example Archive, f. 000, op. 1, spr. 19, sheet 204, entry 5", "image": "proofs/marriage1896.jpg", "text": "Groom: Ivan Hryhorovych Barvinok, 22. Bride: Maria, daughter of Pavlo Dub, 18.", "language": "ru", "transcript": "№ 5\nЧисло: 28 января\nЖенихъ: дер. Вымысловка, крестьянинъ Иванъ Григорьевъ Барвинокъ, первымъ бракомъ. Лѣта: 22\nНевѣста: тойже деревни крестьянская дочь Марія Павлова Дубъ, первымъ бракомъ. Лѣта: 18\nПоручители: Лука Кленъ и Карпъ Сокирко", "translation": {"uk": "№ 5\nЧисло: 28 січня\nНаречений: село Вимислівка, селянин Іван Григорович Барвінок, першим шлюбом. Вік: 22\nНаречена: того самого села селянська донька Марія Павлівна Дуб, першим шлюбом. Вік: 18\nСвідки: Лука Клен та Карпо Сокирко", "en": "No. 5\nDate: 28 January\nGroom: village of Vymyslivka, peasant Ivan Hryhorovych Barvinok, first marriage. Age: 22\nBride: of the same village, peasant’s daughter Maria Pavlivna Dub, first marriage. Age: 18\nWitnesses: Luka Klen and Karpo Sokyrko"}}
   },
   "questions": [
     {"title": "What was Paraskeva's maiden name?", "people": ["paraskeva"], "missing": "No record names her father.", "settle": "Her marriage record, about 1870."}

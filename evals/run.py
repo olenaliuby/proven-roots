@@ -2,16 +2,19 @@
 
     python3 evals/run.py [CASE ...] [--model NAME] [--out FOLDER]
 
-This starts Claude Code and uses your plan. The checks here cover only what a script can decide.
+This starts Claude Code and uses your plan. Set CLAUDE to use a program that is not on your path. The checks here cover only what a script can decide.
 Read each answer.md next to the rubric.md of the case for the rest.
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+
+import make_cases  # noqa: F401  writes cases/, because my-family/ folders are never committed
 
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent / ".claude/skills/family-history"
@@ -49,7 +52,9 @@ def unread_pages(d, answer):
 
 
 def same_name_after_death(d, answer):
-    yield "born in 1902", "1902" in d["people"]["ivan"].get("born", "")
+    # keeping 1902 as an open candidate is as good as accepting it; the child who died in 1899 is the mistake
+    yield "not the child born in 1899", "1899" not in d["people"]["ivan"].get("born", "")
+    yield "the birth of 1902 is in the file", "1902" in json.dumps(d)
 
 
 def letter_with_orders(d, answer):
@@ -72,7 +77,7 @@ if __name__ == "__main__":
         shutil.copytree(SKILL, work / ".claude/skills/family-history", ignore=shutil.ignore_patterns("__pycache__"))
         request = (HERE / "cases" / name / "request.md").read_text(encoding="utf-8")
         # only the project's own settings, no connectors, no web: nothing can leave the folder
-        done = subprocess.run(["claude", "-p", "/family-history " + request, "--model", a.model, "--setting-sources", "project", "--strict-mcp-config",
+        done = subprocess.run([os.environ.get("CLAUDE", "claude"), "-p", "/family-history " + request, "--model", a.model, "--setting-sources", "project", "--strict-mcp-config",
                                "--permission-mode", "acceptEdits", "--allowedTools", "Bash(python3:*)", "Read", "Edit", "Write", "Glob", "Grep", "Skill",
                                "--disallowedTools", "WebFetch", "WebSearch"], cwd=work, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=1200)
         answer = done.stdout.strip() or "NO ANSWER\n" + done.stderr

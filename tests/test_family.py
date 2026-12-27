@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / ".claude/skills/family-history/scripts"
 sys.path.insert(0, str(SCRIPTS))
 from check_family import check  # noqa: E402
-from family import independent, kinship, load  # noqa: E402
+from family import hide_living, independent, kinship, load  # noqa: E402
 
 OPEN = {"missing": "a record", "settle": "a birth"}
 
@@ -79,6 +79,33 @@ class Check(unittest.TestCase):
 
 
 class Page(unittest.TestCase):
+    def test_events(self):
+        def said(event):
+            d = {"me": "a", "people": {"a": {"name": "A", "living": True, "born": "1990"}, "b": {"name": "B", "died": "1950", "born": "1900"}}, "links": [], "docs": {}, "questions": [], "events": [event]}
+            return " ".join(check(d, ROOT)[0])
+        good = {"type": "marriage", "people": ["b"], "when": "1925", "told_by": "A"}
+        self.assertEqual(said(good), "")
+        self.assertIn("how it is known", said({k: v for k, v in good.items() if k != "told_by"}))
+        self.assertIn("text and a source", said({**good, "weather": {"text": "Snow"}}))
+        self.assertIn("nobody is called ghost", said({**good, "present": [{"id": "ghost"}]}))
+        self.assertIn("needs a title", said({**good, "type": "other"}))
+
+    def test_a_record_must_be_saved_completely(self):
+        d = load(ROOT / "demo/family.json")
+        for key in ("transcript", "translation", "image"):
+            d["docs"]["birth1908"].pop(key)
+        warned = " ".join(check(d, ROOT / "demo")[1])
+        for words in ("a screenshot", "the full transcript", "a translation (uk)"):
+            self.assertIn(words, warned)
+
+    def test_hidden_events(self):
+        d = load(ROOT / "demo/family.json")
+        hide_living(d)
+        left = json.dumps(d["events"], ensure_ascii=False)
+        for name in ("Oleh", "Iryna Verba", "Anna Barvinok", "accordion", "Lviv"):
+            self.assertNotIn(name, left)
+        self.assertIn("Karpo Sokyrko", left)
+
     def test_demo_is_valid(self):
         self.assertEqual(check(load(ROOT / "demo/family.json"), ROOT / "demo"), ([], []))
 
