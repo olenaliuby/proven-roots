@@ -512,7 +512,12 @@ function beside(i) {
   if (i === root) { partners(i).forEach(add); children(i).forEach(c => { add(c); partners(c).forEach(add); }); }
   return out;
 }
-function shown() { if (scope === "all") return new Set([...GEN.keys()].filter(i => !folded(i))); const s = new Set([root]); for (const i of s) parents(i).forEach(p => s.add(p)); for (const i of [...s]) if (open.has(i)) beside(i).forEach(j => s.add(j)); return s; }
+/* the next people a card unfolds. From the direct line: brothers, sisters and other partners. From anyone else: whoever is closest. So everybody can be reached one step at a time */
+const direct = () => { const s = new Set([root]); for (const i of s) parents(i).forEach(p => s.add(p)); return s; };
+const next = (i, line) => (line.has(i) ? uniq([...beside(i), ...partners(i), ...told(i)]) : near(i)).filter(j => !line.has(j) && !folded(j));
+function shown() { if (scope === "all") return new Set([...GEN.keys()].filter(i => !folded(i))); const line = direct(), s = new Set(line); for (const i of s) if (open.has(i)) next(i, line).forEach(j => s.add(j)); return s; }
+/* unfolds only the cards that lead to this person. False when no unfolding gets there */
+function unfold(to) { const line = direct(), from = new Map([...line].map(i => [i, null])); for (const [i] of from) { if (i === to) break; next(i, line).forEach(j => { if (!from.has(j)) from.set(j, i); }); } if (!from.has(to)) return false; for (let i = from.get(to); i != null; i = from.get(i)) open.add(i); return true; }
 
 /* ---------- places things in columns: nothing overlaps, everything sits as near its relatives as it can ---------- */
 function arrange(items, gapV) { /* items: {id, col, size, ties: [[other, my offset, its offset]]}, in reading order */
@@ -571,6 +576,8 @@ function centre(i, soft) {
 }
 let keeping = false;
 const keep = () => { const b = document.getElementById("tree"), at = b && [b.scrollLeft, b.scrollTop]; keeping = !!at; draw_(); keeping = false; const n = document.getElementById("tree"); if (at && n) [n.scrollLeft, n.scrollTop] = at; };
+/* after unfolding, the card that was pressed stays where it was on the screen */
+const still = i => { const q = () => document.querySelector(`#plane [data-id="${CSS.escape(i)}"]`), a = q().getBoundingClientRect(); keep(); const b = q().getBoundingClientRect(), box = document.getElementById("tree"); box.scrollLeft += b.x - a.x; box.scrollTop += b.y - a.y; [...document.querySelectorAll(".more")].find(m => m.dataset.of === i)?.focus({preventScroll: true}); };
 const curve = (pt, u1, v1, m, u2, v2) => { const r = 7, s = Math.sign(v2 - v1) || 1, a = Math.sign(m - u1) || 1, b = Math.sign(u2 - m) || 1; return Math.abs(v2 - v1) < 2 * r ? `M${pt(u1, v1)}L${pt(m, v1)}L${pt(m, v2)}L${pt(u2, v2)}` : `M${pt(u1, v1)}L${pt(m - r * a, v1)}Q${pt(m, v1)} ${pt(m, v1 + r * s)}L${pt(m, v2 - r * s)}Q${pt(m, v2)} ${pt(m + r * b, v2)}L${pt(u2, v2)}`; };
 
 /* a first name alone says little, so the card adds whose child or partner it is */
@@ -596,14 +603,17 @@ function cards(plane) {
     }
     across = top; deep = Math.max(...[...place.values()].map(p => p.u)) + SU + 30;
   } else {
-    const seen = new Set([root]), items = [];
-    const walk = (i, depth) => {
-      const mine = parents(i).filter(p => !seen.has(p)); mine.forEach(p => seen.add(p)); const n = Math.ceil(mine.length / 2); mine.slice(0, n).forEach(p => walk(p, depth + 1));
-      items.push({id: i, col: depth, size: SV, ties: near(i).map(j => [j, 0, 0])}); const others = beside(i).filter(j => !seen.has(j));
-      if (open.has(i)) others.forEach(j => { seen.add(j); items.push({id: j, col: depth, size: SV, side: true, ties: []}); });
-      if (others.length) more.push([i, others.length]); mine.slice(n).forEach(p => walk(p, depth + 1));
+    const line = direct(), seen = new Set(line), items = [];
+    const spread = (i, depth) => {
+      const others = next(i, line).filter(j => !seen.has(j)); if (others.length) more.push([i, others.length]); if (!open.has(i)) return;
+      others.forEach(j => seen.add(j));
+      others.forEach(j => { const d = depth + GEN.get(j) - GEN.get(i); items.push({id: j, col: d, size: SV, side: true, ties: near(j).filter(k => !line.has(k) || d !== depth).map(k => [k, 0, 0])}); spread(j, d); });
     };
-    walk(root, 0); const col = new Map(items.map(k => [k.id, k.col])); items.forEach(k => { k.ties = k.ties.filter(t => col.has(t[0]) && col.get(t[0]) !== k.col); });
+    const been = new Set([root]), walk = (i, depth) => {
+      const mine = parents(i).filter(p => !been.has(p)); mine.forEach(p => been.add(p)); const n = Math.ceil(mine.length / 2); mine.slice(0, n).forEach(p => walk(p, depth + 1));
+      items.push({id: i, col: depth, size: SV, ties: near(i).filter(j => line.has(j)).map(j => [j, 0, 0])}); spread(i, depth); mine.slice(n).forEach(p => walk(p, depth + 1));
+    };
+    walk(root, 0); const low = Math.min(...items.map(k => k.col)); items.forEach(k => { k.col -= low; }); const col = new Map(items.map(k => [k.id, k.col])); items.forEach(k => { k.ties = k.ties.filter(t => col.has(t[0]) && col.get(t[0]) !== k.col); });
     across = arrange(items, GAPV) + 70; items.forEach(k => place.set(k.id, {u: 24 + k.col * (SU + GAPU), v: 20 + k.v, side: k.side})); deep = Math.max(...[...place.values()].map(p => p.u)) + SU + 40;
   }
   const spot = i => { const p = place.get(i); return flat ? [p.u, p.v] : [p.v + 16, deep - p.u - TH]; };
@@ -623,7 +633,7 @@ function cards(plane) {
   plane.append(svg);
   const has = new Set(more.map(m => m[0]));
   for (const [i, at] of place) { const [x, y] = spot(i), b = card(i, x, y, has.has(i)); if (at.side) b.classList.add("side"); plane.append(b); boxes.push([x, y, TW, TH, tint(i).trim()]); }
-  for (const [i, n] of more) { const b = btn("more", () => { open.has(i) ? open.delete(i) : open.add(i); keep(); }, open.has(i) ? "–" : `+${n}`), [x, y] = spot(i); name_(b, `${full(i)}: ${n} ${T.relatives}`); b.setAttribute("aria-expanded", open.has(i)); b.style.left = x + TW - 48 + "px"; b.style.top = y + TH - 32 + "px"; plane.append(b); }
+  for (const [i, n] of more) { const b = btn("more", () => { open.has(i) ? open.delete(i) : open.add(i); still(i); }, open.has(i) ? "–" : `+${n}`), [x, y] = spot(i); name_(b, `${full(i)}: ${n} ${T.relatives}`); b.dataset.of = i; b.setAttribute("aria-expanded", open.has(i)); b.style.left = x + TW - 48 + "px"; b.style.top = y + TH - 32 + "px"; plane.append(b); }
 }
 /* circle: each family line has its own sector, each generation its own ring, each person their own angle */
 function circle(plane) {
@@ -870,7 +880,7 @@ function show(i, from, quiet) {
   if (i !== root) panel.append(el("p", ""), btn("act", () => { root = i; open.clear(); F.line = ""; zoom = null; view = "tree"; hide(true); draw_(); }, T.from));
   panel.hidden = false; panel.scrollTop = 0; panel.setAttribute("aria-label", p.name); document.body.classList.add("o");
   if (folded(i)) aside = true;
-  if (view === "tree" && !shown().has(i) && GEN.has(i)) scope = "all";
+  if (view === "tree" && !shown().has(i) && GEN.has(i) && !unfold(i)) scope = "all";
   if (view === "tree") { keep(); centre(i, true); }
   if (!quiet) x.focus({preventScroll: true});
   cover(true); { const in_ = same || history.state && history.state.record; /* a page opened by a link to a person has no step of ours behind it */ go(i, quiet || in_ && !(history.state || {}).person && !(history.state || {}).record ? null : {person: 1}, in_ || quiet); }
