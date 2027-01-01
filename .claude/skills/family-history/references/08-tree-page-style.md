@@ -88,7 +88,7 @@ Always in this order:
 
 If almost nothing is known, the page says so and asks relatives to help.
 
-The Back button closes a record, then the person, then returns to the page before.
+The Back button closes a record, then the person, then returns to the page before. A click on empty space closes the person too; dragging the tree does not.
 
 A life is told, not listed: "Married Maria Dub, aged 22, Sunday, in the parish church, hard frost, present were...". Every part of that sentence has a source, and a part without one is left out.
 

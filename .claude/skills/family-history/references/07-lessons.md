@@ -32,3 +32,4 @@ Things that went wrong, or nearly did.
 - **Read your saved records again, for names.** When we compared every name in them with the tree, dozens of relatives were missing: brothers and sisters, second wives, children in a census. The records had been read for one person each.
 - **A death in one list does not make a second person.** One census said a boy had died, and two later lists showed a living boy of that name and age. Keep one person, and write down that the sources disagree.
 - **Two tabs must not answer the same question.** A map of households beside the tree showed the same people with the same lines. Nobody knew which to open, so we kept the tree.
+- **Never say one thing twice on a person.** When notes from two passes are joined, the same fact appears in two wordings, and once the pair contradicted itself. Read every joined note before you show it.

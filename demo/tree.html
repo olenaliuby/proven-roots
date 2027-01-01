@@ -282,7 +282,7 @@ summary::after{content:"";width:7px;height:7px;margin:-3px 4px 0 auto;border:sol
 #fil .key{display:grid;gap:8px;margin:16px 0 0;white-space:normal}
 @media(min-width:1000px){body.o main,body.o header{margin-right:460px}body.o .key,body.o #mini,body.o .seg .i{display:none}}
 @media(max-width:1340px){.seg .i{display:none}}
-@media(min-width:1000px) and (max-width:1500px){body.o h1{font-size:28px}body.o header{gap:10px}body.o #q{width:130px}}
+@media(min-width:1000px) and (max-width:1500px){body.o h1{font-size:28px}body.o header{gap:10px}body.o #q{width:185px}}
 @media(max-width:999px){header,.bar,.page{padding-inline:20px}.strip{padding-inline:12px}.intro{padding-inline:20px}h1{font-size:28px}header{gap:10px}#q{width:140px}.key{display:none}.zoom{left:20px}.path{padding-inline:7px 20px}.fams{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#panel{box-shadow:var(--lift)}}
 @media(max-width:700px){
 header{min-height:56px;padding-inline:14px}
@@ -828,6 +828,12 @@ addEventListener("popstate", () => {
   walking = false;
 });
 big.addEventListener("close", () => { if (history.state && history.state.record) history.back(); });
+/* a click on empty space closes the person; dragging the tree or selecting text does not */
+let down_ = null; addEventListener("pointerdown", e => { down_ = [e.clientX, e.clientY]; }, true);
+main.addEventListener("click", e => {
+  if (panel.hidden || big.open || String(getSelection()) || e.target.closest("button,a,input,select,summary,label,.n,#mini") || down_ && Math.hypot(e.clientX - down_[0], e.clientY - down_[1]) > 5) return;
+  leave();
+});
 const phone = matchMedia("(max-width:999px)"), cover = on => [document.querySelector("header"), main].forEach(n => n.inert = on && phone.matches);
 function show(i, from, quiet) {
   if (from) opener = i; const same = !panel.hidden;
@@ -859,7 +865,7 @@ function show(i, from, quiet) {
   if (view === "tree" && !shown().has(i) && GEN.has(i)) scope = "all";
   if (view === "tree") { keep(); centre(i, true); }
   if (!quiet) x.focus({preventScroll: true});
-  cover(true); { const in_ = same || history.state && history.state.record; go(i, in_ && !(history.state || {}).person && !(history.state || {}).record ? null : {person: 1}, in_ || quiet); }
+  cover(true); { const in_ = same || history.state && history.state.record; /* a page opened by a link to a person has no step of ours behind it */ go(i, quiet || in_ && !(history.state || {}).person && !(history.state || {}).record ? null : {person: 1}, in_ || quiet); }
 }
 function hide(quiet) {
   if (panel.hidden) return;
