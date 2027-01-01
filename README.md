@@ -94,6 +94,7 @@ To make yours, tell Claude: "Build the tree page." It keeps your family in `my-f
 | "Build the tree page" | One HTML file that opens without the internet |
 | "Make it an artifact" | The same page at a private claude.ai link |
 | "Export a GEDCOM" | A file for MyHeritage, Ancestry, Gramps and other programs. Links in question go in as notes, never as parents |
+| "Put the findings into my original GEDCOM" | Your own file with everything still in it, plus the findings, photos and scans. It lists every line that changed |
 | "Put it in Obsidian" | A linked note for each person. What you write yourself is kept |
 | "Make a report to print" | Generations, open questions, sources and pictures of the records |
 

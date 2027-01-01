@@ -80,6 +80,30 @@ class Export(unittest.TestCase):
         next(iter(demo["people"].values()))["brth"] = "1900"
         self.assertEqual(len(list(faults(demo))), 1)
 
+    def test_consolidate_keeps_the_original_file(self):
+        from consolidate import consolidate, kids, missing, read
+        ged = ("0 HEAD\n1 CHAR UTF-8\n0 @X01@ INDI\n1 NAME Anna /Test/\n2 GIVN Anna\n1 _UID AA\n1 FAMC @F1@\n1 OBJE\n2 FILE https://example.org/expires.jpg\n2 _PHOTO_RIN MH:P5\n"
+               "0 @X02@ INDI\n1 NAME Petro /Test/\n1 NOTE line one\n2 CONT line two\n1 FAMS @F1@\n0 @X03@ INDI\n1 NAME //\n1 FAMS @F1@\n0 @X04@ INDI\n1 NAME Anna /Test/\n1 FAMC @F1@\n"
+               "0 @F1@ FAM\n1 HUSB @X02@\n1 WIFE @X03@\n1 CHIL @X01@\n1 CHIL @X04@\n0 TRLR\n")
+        src, out = self.dir / "s.ged", self.dir / "export/t.ged"
+        src.write_text(ged, encoding="utf-8")
+        (self.dir / "saved").mkdir()
+        (self.dir / "saved/P5.jpg").write_bytes(b"photo")
+        data = {"title": "T", "language": "en", "start": "1", "docs": {}, "events": [], "links": [{"child": "1", "parents": ["2", "n1"], "level": "family"}, {"couple": ["2", "n1"], "level": "family"}],
+                "people": {"1": {"name": "Hanna Test", "born": "1900"}, "2": {"name": "Petro Test", "note": "New " + "word " * 90}, "n1": {"name": "Olha Found", "sex": "F"}}}
+        said = consolidate(src, data, out, photos=self.dir / "saved", same=[("4", "1")])
+        after = {r["ref"]: r for r in read(out) if r["ref"]}
+        self.assertEqual(src.read_text(encoding="utf-8"), ged)
+        self.assertEqual([k["v"] for k in kids(after["@X01@"], "NAME")], ["Hanna /Test/", "Anna /Test/"])
+        self.assertEqual(kids(kids(after["@X01@"], "OBJE")[0], "FILE")[0]["v"], "photos/P5.jpg")
+        self.assertTrue((self.dir / "export/photos/P5.jpg").is_file())
+        self.assertIn("New " + ("word " * 90).strip(), [k["v"].strip() for k in kids(after["@X02@"], "NOTE")])
+        self.assertIn("line one\nline two", [k["v"] for k in kids(after["@X02@"], "NOTE")])
+        self.assertIn("@X03@", after)  # nameless, and still in the file
+        self.assertNotIn("@X04@", after)
+        self.assertTrue(any("second copy" in x for x in said))
+        self.assertEqual({r for r, _, _ in missing(src, out)} - {"@X04@"}, {"@F1@", "@X03@"})  # the twin, and the nameless wife whose place in the family Olha takes
+
     def test_gedcom_there_and_back(self):
         run("export.py", "gedcom", DEMO, self.dir / "t.ged")
         run("gedcom_to_family.py", self.dir / "t.ged", self.dir / "back.json", "--me", "Anna Barvinok")

@@ -18,7 +18,10 @@ def records(text):
     current = None
     for line in text.splitlines():
         m = re.match(r"\s*(\d+)\s+(?:(@[^@]+@)\s+)?(\w+)(?: (.*))?$", line)
-        if not m:
+        if not m:  # a line break typed inside a note
+            if line.strip() and current and current["lines"]:
+                level, tag, value = current["lines"][-1]
+                current["lines"][-1] = (level, tag, value + "\n" + line.strip())
             continue
         level, ref, tag, value = int(m[1]), m[2], m[3], (m[4] or "").strip()
         if level == 0:
