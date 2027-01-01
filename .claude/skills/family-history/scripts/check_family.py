@@ -2,6 +2,7 @@
 
     python3 SKILL/scripts/check_family.py my-family/family.json
 """
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -99,6 +100,35 @@ def check(data, folder):
             if when and born and when < born + (14 if e.get("type") == "marriage" else 0) or when and died and when > died + 1:
                 warn.append(f"{who}: does not fit the life of {people[i]['name']}, {people[i].get('born', '?')} to {people[i].get('died', '?')}")
 
+    for n, group in enumerate(data.get("siblings", []), 1):
+        who = f"siblings {n}"
+        lost = [i for i in group.get("people", []) if i not in people]
+        if lost or len(group.get("people", [])) < 2:
+            bad.append(f"{who}: {'nobody is called ' + ', '.join(lost) if lost else 'needs two people or more'}")
+            broken = True
+        if group.get("level") not in ("family", "document"):
+            bad.append(f"{who}: level must be family or document. An unproven one belongs in a link to a parent")
+            broken = True
+        if not group.get("told_by") and not group.get("docs"):
+            bad.append(f"{who}: says nothing about how it is known. Add docs or told_by")
+    for kind, needs in (("stories", ("title", "text")), ("photos", ("title", "image"))):
+        for n, x in enumerate(data.get(kind, []), 1):
+            who = f"{kind} {n} ({x.get('title', 'no title')})"
+            bad += [f"{who}: no {key}" for key in needs if not x.get(key)]
+            bad += [f"{who}: nobody is called {i}" for i in x.get("people", []) if i not in people]
+            if kind == "stories" and not x.get("told_by") and not x.get("docs"):
+                bad.append(f"{who}: says nothing about how it is known. Add docs or told_by")
+            if kind == "stories" and not x.get("people"):
+                bad.append(f"{who}: names no people")
+            if x.get("image") and not (folder / x["image"]).exists():
+                bad.append(f"{who}: image {x['image']} not found")
+    for kind in ("questions", "siblings", "stories"):
+        for n, x in enumerate(data.get(kind, []), 1):
+            bad += [f"{kind} {n}: document {d} does not exist" for d in x.get("docs", []) if d not in docs]
+    for i, p in people.items():
+        if any(not (isinstance(f, list) and len(f) == 2 and all(isinstance(x, str) and x for x in f)) for f in p.get("facts", [])):
+            bad.append(f"{p.get('name', '?')} ({i}): each fact is a pair, [\"label\", \"text\"]")
+
     codes, spoken = {}, data.get("translate", ["uk"])
     for k, d in docs.items():
         if not d.get("code"):
@@ -122,6 +152,14 @@ def check(data, folder):
             if d["code"] in codes:
                 warn.append(f"documents {codes[d['code']]} and {k} have the same code. Is one a copy_of the other?")
             codes.setdefault(d["code"], k)
+    ids, born = list(people), {i: re.search(r"\d{4}", p.get("born") or "") for i, p in people.items()}
+    for n, i in enumerate(ids):
+        for j in ids[n + 1:]:
+            one, two = people[i].get("name", ""), people[j].get("name", "")
+            apart = abs(int(born[i][0]) - int(born[j][0])) if born[i] and born[j] else None
+            kin = set(above.get(i, ())) & set(above.get(j, ()))
+            if apart is not None and one and one == two and (apart == 0 or apart <= 5 and kin) and j not in people[i].get("not_same", []) and i not in people[j].get("not_same", []):
+                warn.append(f"{one} ({i}) and ({j}): same name and nearly the same birth year. One person written twice? If not, add \"not_same\": [\"{j}\"] to {i}")
     for i in people:
         seen, stack = set(), list(above.get(i, ()))
         while stack:

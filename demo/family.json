@@ -3,6 +3,9 @@
   "me": "anna",
   "language": "en",
   "translate": ["uk", "en"],
+  "show": "all",
+  "start": {"date": "1 March 2026", "people": 17, "dated": 15, "ancestors": 8, "earliest": 1905, "records": 0},
+  "stories": [{"title": "The witness who became a godfather", "people": ["ivan", "maria", "hanna"], "text": ["Luka Klen stood as a witness when Ivan Barvinok married Maria Dub on 28 January 1896. Ivan was 22 and Maria 18.", "Three years later the same name returns. Luka Klen is the godfather of their daughter Hanna.", "No record says whether he was a relative or a neighbour."], "docs": ["marriage1896", "birth1899"]}],
   "people": {
     "anna": {"name": "Anna Barvinok", "sex": "F", "born": "21 June 1988", "living": true},
     "daniel": {"name": "Daniel Reed", "sex": "M", "born": "6 April 1986", "living": true},

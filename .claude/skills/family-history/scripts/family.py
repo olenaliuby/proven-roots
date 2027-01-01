@@ -14,7 +14,7 @@ OPEN = {"question", "likely"}
 
 def load(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    for key, empty in (("people", {}), ("links", []), ("docs", {}), ("questions", []), ("events", [])):
+    for key, empty in (("people", {}), ("links", []), ("docs", {}), ("questions", []), ("events", []), ("siblings", []), ("stories", []), ("photos", [])):
         data.setdefault(key, empty)
     return data
 
@@ -60,6 +60,9 @@ def kinship(data):
             a, b = link["couple"]
             steps.setdefault(a, []).append((b, "side", rank, n))
             steps.setdefault(b, []).append((a, "side", rank, n))
+    for group in data.get("siblings", []):  # known to be brothers and sisters, while their parents are not
+        for a in group["people"]:
+            steps.setdefault(a, []).extend((b, "beside", LEVELS.index(group["level"]), None) for b in group["people"] if b != a)
     me, result = data["me"], {}
     for blood in (True, False):
         found = {}
@@ -69,9 +72,11 @@ def kinship(data):
             for state in line:
                 who, phase = state
                 for other, way, rank, n in steps.get(who, []):
-                    if rank < least or blood and (way == "side" or phase == "down" and way == "up"):
+                    if rank < least or blood and (way == "side" or phase == "down" and way != "down"):
                         continue
-                    after = (other, way if blood else "up")
+                    if not blood and other in result and LEVELS.index(result[other]["level"]) < least:
+                        continue  # a relative by marriage is no surer than the blood relatives on the way
+                    after = (other, ("down" if way == "beside" else way) if blood else "up")
                     if after not in came:
                         came[after] = (state, n)
                         line.append(after)
@@ -79,7 +84,8 @@ def kinship(data):
                             path, at = [], after
                             while came[at]:
                                 at, used = came[at]
-                                path.append(used)
+                                if used is not None:
+                                    path.append(used)
                             weak = [k for k in reversed(path) if data["links"][k]["level"] in OPEN]
                             weak.sort(key=lambda k: LEVELS.index(data["links"][k]["level"]))
                             found[other] = {"level": LEVELS[least], "via": list(dict.fromkeys(weak))}
@@ -115,9 +121,16 @@ def hide_living(data):
             for k in ("text", "weather"):
                 e.pop(k, None)
         e.pop("told_by", None)
-    used = {d for x in [*data["people"].values(), *data["links"], *data["events"]] for d in x.get("docs", [])}
-    data["docs"] = {k: v for k, v in data["docs"].items() if k in used}
+    for group in data.get("siblings", []):
+        if hidden & set(group["people"]):
+            for k in ("docs", "told_by"):
+                group.pop(k, None)
     data["questions"] = [q for q in data["questions"] if not hidden & set(q.get("people", []))]
+    # a story or a photo with nobody named may show someone alive, so it goes too
+    for kind in ("stories", "photos"):
+        data[kind] = [x for x in data.get(kind, []) if x.get("people") and not hidden & set(x["people"])]
+    used = {d for x in [*data["people"].values(), *data["links"], *data["events"], *data["questions"], *data.get("siblings", []), *data.get("stories", [])] for d in x.get("docs", [])}
+    data["docs"] = {k: v for k, v in data["docs"].items() if k in used}
     # the keys can be names too, so replace them everywhere
     key = {i: f"living-{n}" for n, i in enumerate(sorted(hidden), 1)}
     data["people"] = {key.get(i, i): p for i, p in data["people"].items()}
@@ -127,6 +140,8 @@ def hide_living(data):
                 link[k] = [key.get(j, j) for j in link[k]]
         if "child" in link:
             link["child"] = key.get(link["child"], link["child"])
+    for group in data.get("siblings", []):
+        group["people"] = [key.get(j, j) for j in group["people"]]
     data["me"] = key.get(data["me"], data["me"])
     return len(hidden)
 

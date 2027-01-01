@@ -28,6 +28,34 @@ class Export(unittest.TestCase):
                              "spring 1911": "(spring 1911)", "14 Brumaire 1930": "(14 Brumaire 1930)", "\u0431\u043b\u0438\u0437\u044c\u043a\u043e 1880": "ABT 1880"}.items():
             self.assertEqual(ged_date(ours), theirs)
 
+    def test_import_keeps_everything_or_says_so(self):
+        """dates, places, weddings, work and married names come over; the rest is named"""
+        (self.dir / "a.ged").write_text("""0 HEAD
+0 @I1@ INDI
+1 NAME Anna /Test/
+2 _MARNM Sample
+1 BIRT
+2 DATE 29 AUG 1996
+2 PLAC Hometown
+1 OCCU Baker
+1 EMAIL a@example.org
+0 @I2@ INDI
+1 NAME Ben /Sample/
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I1@
+1 MARR
+2 DATE 21 MAY 2021
+2 PLAC Big City
+0 TRLR
+""", encoding="utf-8")
+        said = run("gedcom_to_family.py", self.dir / "a.ged", self.dir / "a.json", "--me", "Anna Test")
+        d = json.loads((self.dir / "a.json").read_text(encoding="utf-8")); p = d["people"]["I1"]
+        self.assertEqual((p["born"], p["born_at"]), ("29 AUG 1996", "Hometown"))
+        self.assertEqual(p["facts"], [["Married name", "Sample"], ["Work", "Baker"]])
+        self.assertEqual((d["events"][0]["when"], d["events"][0]["place"]), ("21 MAY 2021", "Big City"))
+        self.assertIn("EMAIL (1)", getattr(said, "stdout", said) or "")
+
     def test_gedcom_there_and_back(self):
         run("export.py", "gedcom", DEMO, self.dir / "t.ged")
         run("gedcom_to_family.py", self.dir / "t.ged", self.dir / "back.json", "--me", "Anna Barvinok")
