@@ -10,6 +10,8 @@ import json
 import sys
 from pathlib import Path
 
+from family import before
+
 LISTS = ("links", "events", "stories", "photos", "siblings", "questions")
 OWN = {"people", "left_out", "places", "notes_read", *LISTS, "docs"}
 
@@ -69,6 +71,8 @@ def merge(base, extra):
     out.update({k: v for k, v in extra.items() if k not in OWN})
     out.update(people=people, links=kept + links, docs=extra.get("docs", {}), events=events + extra.get("events", []))
     out.update({k: extra.get(k, []) for k in LISTS[2:]})
+    if extra.get("start"):  # what the tree held before is counted from the GEDCOM file, never typed in
+        out["start"] = {**before(base, set(extra.get("left_out", {}))), **extra["start"]}
     return out, wrong, unread
 
 

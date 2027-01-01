@@ -104,6 +104,26 @@ class Export(unittest.TestCase):
         self.assertTrue(any("second copy" in x for x in said))
         self.assertEqual({r for r, _, _ in missing(src, out)} - {"@X04@"}, {"@F1@", "@X03@"})  # the twin, and the nameless wife whose place in the family Olha takes
 
+    def test_inlaws_leave_the_page_but_not_the_family(self):
+        from family import without_inlaws
+        kid = lambda c, *p: {"child": c, "parents": list(p), "level": "family"}
+        names = "me mum gran uncle aunt aunts_dad aunts_sister aunts_son cousin love loves_mum"
+        data = {"me": "me", "people": {n: {"name": n} for n in names.split()}, "docs": {"d": {}}, "questions": [], "stories": [], "photos": [],
+                "events": [{"type": "other", "people": ["aunt", "aunts_dad"]}, {"type": "other", "people": ["aunts_dad"]}],
+                "siblings": [{"people": ["aunt", "aunts_sister"]}],
+                "links": [kid("me", "mum"), kid("mum", "gran"), kid("uncle", "gran"), kid("cousin", "uncle", "aunt"), kid("aunt", "aunts_dad"),
+                          kid("aunts_son", "aunt"), {"couple": ["me", "love"], "level": "family"}, kid("love", "loves_mum")]}
+        self.assertEqual(without_inlaws(data), ["aunts_dad", "aunts_sister"])
+        self.assertEqual([e["people"] for e in data["events"]], [["aunt"]])
+        self.assertEqual((len(data["links"]), data["siblings"]), (7, []))
+
+    def test_the_count_before_the_search_comes_from_the_file(self):
+        from family import before
+        base = {"me": "a", "people": {"a": {"name": "A", "born": "1990"}, "b": {"name": "?"}, "c": {"name": "C", "born": "1930"}, "d": {"name": "D"}, "e": {"name": "E"}},
+                "links": [{"child": "a", "parents": ["b", "d"], "level": "family"}, {"child": "b", "parents": ["c"], "level": "family"}, {"child": "d", "parents": ["e"], "level": "family"}]}
+        self.assertEqual(before(base, {"e"}, "x"), {"date": "x", "people": 3, "dated": 2, "parents": 0, "weddings": 0, "ancestors": 2, "back": 2, "earliest": 1930})
+        self.assertEqual(len(base["people"]), 5)
+
     def test_gedcom_there_and_back(self):
         run("export.py", "gedcom", DEMO, self.dir / "t.ged")
         run("gedcom_to_family.py", self.dir / "t.ged", self.dir / "back.json", "--me", "Anna Barvinok")

@@ -4,6 +4,7 @@ A person says who someone was. A link says how two people are related, and carri
 How sure we are that someone is a relative is never typed in: it is the weakest link on the way to them.
 """
 import json
+import copy
 import re
 from datetime import date
 from pathlib import Path
@@ -144,6 +145,95 @@ def hide_living(data):
         group["people"] = [key.get(j, j) for j in group["people"]]
     data["me"] = key.get(data["me"], data["me"])
     return len(hidden)
+
+
+def without_inlaws(data):
+    """Take the parents and wider family of people who married in off the page. Spouses and all their children stay, and so does
+    the whole side of the starting person's own partner. Changes data and returns the names taken off."""
+    parents, children, partners, siblings = {}, {}, {}, {}
+
+    def tie(where, a, others):
+        where.setdefault(a, set()).update(set(others) - {a})
+    for link in data["links"]:
+        if "child" in link:
+            tie(parents, link["child"], link["parents"])
+            for j in link["parents"]:
+                tie(children, j, [link["child"]])
+        for j in link.get("parents") or link["couple"]:
+            tie(partners, j, link.get("parents") or link["couple"])
+    for group in data.get("siblings", []):
+        for j in group["people"]:
+            tie(siblings, j, group["people"])
+
+    def reach(first, *kinds):
+        found, todo = set(first), list(first)
+        while todo:
+            i = todo.pop()
+            new = {j for kind in kinds for j in kind.get(i, ())} - found
+            found |= new
+            todo += new
+        return found
+    me = data["me"]
+    mine = partners.get(me, set())
+    everyone = (parents, children, partners, siblings)
+    keep = reach(reach([me], parents, siblings), children, partners)
+    cut = [{i: js - mine if i == me else js for i, js in kind.items()} for kind in everyone]
+    own = reach([me], *cut)  # everybody on the starting person's side; the partner's side is left alone
+    hidden = own - keep - mine
+    for link in data["links"]:
+        if "child" in link:
+            link["parents"] = [j for j in link["parents"] if j not in hidden]
+    data["links"] = [k for k in data["links"] if not hidden & {k.get("child"), *k.get("couple", [])} and k.get("parents", True)]
+    for kind in ("events", "stories", "photos", "siblings", "questions"):
+        for x in data.get(kind, []):
+            if x.get("people") and hidden & set(x["people"]):
+                x["people"] = [j for j in x["people"] if j not in hidden]
+                x["gone"] = not x["people"] or kind == "siblings" and len(x["people"]) < 2
+        data[kind] = [x for x in data.get(kind, []) if not x.pop("gone", False)]
+    names = [data["people"].pop(i)["name"] for i in list(data["people"]) if i in hidden]
+    used = {d for x in [*data["people"].values(), *data["links"], *data["events"], *data["questions"], *data["siblings"], *data["stories"]] for d in x.get("docs", [])}
+    for k in [k for k in data["docs"] if k not in used and names]:
+        del data["docs"][k]
+    return names
+
+
+def before(base, left_out=(), date_=""):
+    """What the GEDCOM file held about the starting person's own family before the search, counted the way the page counts it now.
+    People without a name still connect the others, but are not counted."""
+    data = {"docs": {}, **copy.deepcopy(base)}
+    for k in ("events", "stories", "photos", "siblings", "questions"):
+        data.setdefault(k, [])
+    without_inlaws(data)
+    people, parents, near = data["people"], {}, {}
+    for link in data["links"]:
+        who = [link["child"], *link["parents"]] if "child" in link else link["couple"]
+        if "child" in link:
+            parents.setdefault(link["child"], set()).update(link["parents"])
+        for i in who:
+            near.setdefault(i, set()).update(who)
+    me = data["me"]
+    mine = {j for k in data["links"] if me in k.get("couple", []) for j in k["couple"]} - {me}
+    mine |= {j for k in data["links"] if me in k.get("parents", []) for j in k["parents"]} - {me}
+    seen, todo = {me}, [me]
+    while todo:
+        new = near.get(todo.pop(), set()) - seen - mine
+        seen |= new
+        todo += new
+    named = {i for i, p in people.items() if i not in left_out and re.search(r"\w", p["name"])}
+    seen = (seen | mine) & named
+    depth, todo = {}, [(me, 0)]
+    while todo:
+        i, n = todo.pop()
+        for j in parents.get(i, ()):
+            if j not in depth:
+                depth[j] = n + 1
+                todo.append((j, n + 1))
+    depth = {i: n for i, n in depth.items() if i in seen}
+    years = [y for y in (year(people[i].get("born")) for i in depth) if y]
+    out = {"date": date_, "people": len(seen), "dated": sum(bool(year(people[i].get("born")) or year(people[i].get("died"))) for i in seen),
+           "parents": sum(len(parents.get(i, set()) & named) > 1 for i in seen), "weddings": sum(e["type"] == "marriage" and bool(year(e.get("when"))) and set(e["people"]) <= seen for e in data["events"]),
+           "ancestors": len(depth), "back": max(depth.values(), default=0), "earliest": min(years, default=None)}
+    return {k: v for k, v in out.items() if v is not None}
 
 
 def relatives(data, levels=LEVELS):

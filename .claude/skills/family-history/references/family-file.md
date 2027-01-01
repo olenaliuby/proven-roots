@@ -115,9 +115,10 @@ What a relative told, or what several records say when read side by side.
 | Field | What it does |
 |---|---|
 | `show` | `"all"` opens the page on the whole family. Without it the page opens on direct ancestors. The switch stays in both cases. |
+| `inlaws` | `false` leaves the parents and wider family of people who married in off the page. Spouses, their children and the whole side of your own partner stay. Nothing is removed from the files or the GEDCOM export. |
 | `memories_to` | Who collects memories. Adds a button to every person that helps a visitor write one down and copy it into a message. A shared page cannot save it itself. |
 | `siblings` | Groups of brothers and sisters whose parents are not known: `{"people": [...], "level": "family", "told_by": "..."}` |
 | `photos` | `{"title": "...", "image": "photos/wedding.jpg", "people": [...]}` |
 | `lines` | Your own name for a family line, by its eldest person: `{"ivan": "Barvinok, Dub"}` |
-| `start` | What you had before the search: `{"date": "1 March 2026", "people": 12, "dated": 9, "ancestors": 6, "earliest": 1930, "records": 0, "notes": {"people": "..."}}`. Numbers compares it with the tree now. |
+| `start` | What you had before the search: `{"date": "1 March 2026", "people": 12, "dated": 9, "parents": 7, "weddings": 1, "ancestors": 6, "back": 3, "earliest": 1930, "records": 0, "notes": {"people": "..."}}`. Numbers shows it beside the tree now. With a GEDCOM file, write only `date` and `records`: the merge counts the rest from the file. |
 | `against` | On a link: what speaks against it |
