@@ -51,6 +51,9 @@
 
 - `photo` is an optional portrait, such as `photos/petro.jpg`.
 
+- `facts` is a list of pairs, such as `[["Trade", "Stonemason"]]`, for what has no field of its own. `born_at` and `died_at` are the places, when a source names them.
+- `not_same` lists people with the same name whom you have compared and found to be someone else. Without it, the check asks about two people who share a name and a birth year.
+
 ## Events
 
 A day in the life of one or more people. Events make the life story, the marks on the timeline and the wedding line in the map of families.
@@ -81,3 +84,27 @@ A day in the life of one or more people. Events make the life story, the marks o
 ## Questions
 
 Only for things that are not a link: a maiden name, a date, a place.
+`docs` lists the records that raised it.
+
+## Stories
+
+What a relative told, or what several records say when read side by side.
+
+```json
+{"title": "The witness who became a godfather", "people": ["ivan", "maria"],
+ "text": ["First paragraph.", "> Words as they were said"], "docs": ["marriage1896", "birth1899"]}
+```
+
+- `told_by` names the relative, `docs` lists the records. One of them is required.
+- A story from records states only what the records state. Ages, days between two events and a repeated name are facts. Feelings and reasons are not. When the reason is unknown, say so.
+
+## Optional parts
+
+| Field | What it does |
+|---|---|
+| `show` | `"all"` opens the page on the whole family. Without it the page opens on direct ancestors. The switch stays in both cases. |
+| `siblings` | Groups of brothers and sisters whose parents are not known: `{"people": [...], "level": "family", "told_by": "..."}` |
+| `photos` | `{"title": "...", "image": "photos/wedding.jpg", "people": [...]}` |
+| `lines` | Your own name for a family line, by its eldest person: `{"ivan": "Barvinok, Dub"}` |
+| `start` | What you had before the search: `{"date": "1 March 2026", "people": 12, "dated": 9, "ancestors": 6, "earliest": 1930, "records": 0, "notes": {"people": "..."}}`. Numbers compares it with the tree now. |
+| `against` | On a link: what speaks against it |

@@ -1,7 +1,8 @@
 """Build the tree page: one HTML file with the data and the proof images inside.
 
-    python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html [--hide-living]
+    python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html [--hide-living] [--link-images FOLDER]
 
+--link-images photos keeps the pictures as files in my-family/photos/ beside the page, for a large tree. Move the two together.
 --hide-living removes names, dates, places, notes and documents of people who are, or may be, alive.
 """
 import argparse
@@ -21,6 +22,7 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument("family")
 ap.add_argument("output")
 ap.add_argument("--hide-living", action="store_true")
+ap.add_argument("--link-images", metavar="FOLDER")
 a = ap.parse_args()
 source = Path(a.family)
 data = load(source)
@@ -34,6 +36,28 @@ for link in data["links"]:
     link["records"] = independent(link.get("docs", []), data["docs"])
 
 
+folder = Path(a.output).parent / (a.link_images or "")
+if a.link_images:
+    folder.mkdir(parents=True, exist_ok=True)
+used = {}
+
+
+def beside(path, size):
+    """Write the picture into the folder and return its address from the page."""
+    if path not in used:
+        name = re.sub(r"[^\w.-]+", "-", Path(path).with_suffix(".jpg").name)
+        while name in used.values():
+            name = "x" + name
+        used[path] = name
+        picture = Image.open(source.parent / path)
+        if picture.format == "JPEG" and max(picture.size) <= size * 1.15 and not picture.getexif():
+            data_ = (source.parent / path).read_bytes()  # small enough, and with no camera or place data inside
+        else:
+            data_ = base64.b64decode(inside(path, size).split(",", 1)[1])
+        (folder / name).write_bytes(data_)
+    return f"{folder.name}/{used[path]}"
+
+
 def inside(path, size):
     picture = ImageOps.exif_transpose(Image.open(source.parent / path)).convert("RGB")
     picture.thumbnail((size, size))
@@ -45,7 +69,9 @@ def inside(path, size):
 for doc in data["docs"].values():
     doc.pop("page", None)  # the whole page stays on this computer
     if doc.get("image"):
-        doc["image"] = inside(doc["image"], 1400)
+        doc["image"] = (beside if a.link_images else inside)(doc["image"], 1400)
+for photo in data["photos"]:
+    photo["image"] = (beside if a.link_images else inside)(photo["image"], 1400)
 for person in data["people"].values():
     if person.get("photo"):
         person["photo"] = inside(person["photo"], 480)

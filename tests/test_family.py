@@ -106,6 +106,18 @@ class Page(unittest.TestCase):
             self.assertNotIn(name, left)
         self.assertIn("Karpo Sokyrko", left)
 
+    def test_same_person_twice(self):
+        twins = lambda **k: check(family(child("me", "dad", level="family"), child("a", "dad", level="family"), child("b", "dad", level="family"), a={"name": "Fedir Klen", "born": "about 1807", **k}, b={"name": "Fedir Klen", "born": "about 1809"}), ROOT)[1]
+        self.assertTrue(any("written twice" in w for w in twins()))
+        self.assertFalse(any("written twice" in w for w in twins(not_same=["b"])))
+
+    def test_story_needs_a_source(self):
+        f = family(child("me", "a", level="family"))
+        f["stories"] = [{"title": "T", "people": ["a"], "text": ["x"]}]
+        self.assertTrue(any("told_by" in b for b in check(f, ROOT)[0]))
+        f["stories"][0]["told_by"] = "Aunt"
+        self.assertEqual(check(f, ROOT)[0], [])
+
     def test_demo_is_valid(self):
         self.assertEqual(check(load(ROOT / "demo/family.json"), ROOT / "demo"), ([], []))
 
