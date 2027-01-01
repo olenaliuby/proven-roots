@@ -81,10 +81,6 @@ Show ancestors only or the whole family, and look at them four ways: sideways, t
 
 ![Everyone in a circle, one coloured sector for each grandparent](.claude/skills/family-history/references/images/demo-circle.png)
 
-**Families** shows how households connect: each couple with their wedding and children, and a line from each child to the family they started.
-
-![A map of households joined by their children](.claude/skills/family-history/references/images/demo-families.png)
-
 Selecting a person tells their life in order: how old they were when they married, where, who was there, what the weather was if a source says so, and how long they lived. Every record comes with its picture, a full transcript and a translation, into Ukrainian by default.
 
 **Numbers** counts births, lives, names and ancestors found. It compares what you started with and what you have now, and shows who still lacks a birth year, parents or a record. **Proof** lists what is proven, what is not, and what to look for next. Light and dark themes are included. The look and the reasons behind it are in [Tree page style](.claude/skills/family-history/references/08-tree-page-style.md).

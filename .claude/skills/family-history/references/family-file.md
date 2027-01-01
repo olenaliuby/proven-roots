@@ -56,7 +56,7 @@
 
 ## Events
 
-A day in the life of one or more people. Events make the life story, the marks on the timeline and the wedding line in the map of families.
+A day in the life of one or more people. Events make the life story and the marks on the timeline.
 
 - `type` is `marriage`, `christening`, `burial` or `other`. `other` needs a `title`, such as "Left for the front".
 - `people` are those it happened to. `present` are the others: `id` if they are in the file, `name` if not, and their `role`.

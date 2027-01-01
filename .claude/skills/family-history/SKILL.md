@@ -127,7 +127,7 @@ Before each build, compare every name in the saved records with the tree, and ad
 
 The result is one self-contained file. It opens from disk and works as an artifact. Read `references/09-privacy.md` before sharing it, and use `--hide-living` for any page that people outside the family can open.
 
-The page has four parts. **Tree** shows ancestors only or the whole family, sideways, top down, as a circle or on a timeline. **Families** is a map of households: each couple with their wedding and children in one box, and a line from each child to the family they started. **Numbers** counts births, lives, names and ancestors found. **Proof** lists what is proven, what is not, and what to look for next. Selecting a person opens their life in order: ages, weddings, who was there, the records with transcripts and translations.
+The page has three parts. **Tree** shows ancestors only or the whole family, sideways, top down, as a circle or on a timeline. **Numbers** counts births, lives, names and ancestors found. **Proof** lists what is proven, what is not, and what to look for next. Selecting a person opens their life in order: ages, weddings, who was there, the records with transcripts and translations.
 
 Portraits are optional: put them in `my-family/photos/` and add `"photo"` to the person. Never use a drawn or generated face for a real person.
 

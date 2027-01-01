@@ -31,3 +31,4 @@ Things that went wrong, or nearly did.
 - **The same data must feed every view.** An old copy of one list stayed on our page after the facts had changed.
 - **Read your saved records again, for names.** When we compared every name in them with the tree, dozens of relatives were missing: brothers and sisters, second wives, children in a census. The records had been read for one person each.
 - **A death in one list does not make a second person.** One census said a boy had died, and two later lists showed a living boy of that name and age. Keep one person, and write down that the sources disagree.
+- **Two tabs must not answer the same question.** A map of households beside the tree showed the same people with the same lines. Nobody knew which to open, so we kept the tree.
