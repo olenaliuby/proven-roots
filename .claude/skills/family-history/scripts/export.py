@@ -74,14 +74,14 @@ def ged_date(text):
             sign, t = tag, t[m.end():]
             break
     m = re.fullmatch(r"(\d{4})\s*[-\u2013]\s*(\d{4})", t)
-    if m and not sign:
+    if m and sign in ("", "ABT "):
         return f"BET {m[1]} AND {m[2]}"
     day = month = None
     if re.fullmatch(r"\d{4}", t):
         return sign + t
     if m := re.fullmatch(r"(\d{4})-(\d\d)(?:-(\d\d))?", t):
         year, month, day = m[1], int(m[2]), m[3]
-    elif m := re.fullmatch(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", t):
+    elif m := re.fullmatch(r"(?:(\d{1,2})\.)?(\d{1,2})\.(\d{4})", t):
         day, month, year = m[1], int(m[2]), m[3]
     elif m := re.fullmatch(r"(?:(\d{1,2}) )?([A-Za-z]{3,9})\.? (\d{4})", t):
         day, year = m[1], m[3]
@@ -89,6 +89,21 @@ def ged_date(text):
     if not month or not 1 <= month <= 12 or day and not 1 <= int(day) <= 31:
         return f"({text})"
     return f"{sign}{int(day)} {MONTHS[month - 1]} {year}" if day else f"{sign}{MONTHS[month - 1]} {year}"
+
+
+FATHERS = re.compile(r"(?:івна|ївна|овна|евна|ович|евич|йович|ич|ична)$", re.I)
+LABELS = {"Married name": "_MARNM", "Прізвище в шлюбі": "_MARNM", "Work": "OCCU", "Робота": "OCCU", "Education": "EDUC", "Навчання": "EDUC", "Освіта": "EDUC"}
+
+
+def ged_name(p):
+    """'Anna (Hanna) Test' -> 'Anna (Hanna) /Test/'. A patronymic, a remark after a comma and a bracket are not surnames."""
+    name, last = re.sub(r"\s+", " ", p["name"].split(",")[0]).strip(), p.get("surname")
+    if last and last in name:
+        return re.sub(r"\s+", " ", name.replace(last, f"/{last}/", 1))
+    words = name.rsplit(" ", 1)
+    if "," in p["name"] and len(words) == 1 and re.search("name|ім.я", p["name"].split(",")[1]):
+        return f"/{name}/"
+    return "{} /{}/".format(*words) if len(words) == 2 and name != "Living person" and not words[1].endswith(")") and not FATHERS.search(words[1]) else name
 
 
 def gedcom(data, out, proven=False):
@@ -158,25 +173,31 @@ def gedcom(data, out, proven=False):
     put(1, "NAME", data.get("title", "Our family"))
     for i, p in people.items():
         put(0, "INDI", ref=pid[i])
-        name, last = p["name"].strip(), p.get("surname")
-        if last and last in name:
-            put(1, "NAME", re.sub(r"\s+", " ", name.replace(last, f"/{last}/", 1)))
-        elif " " in name and name != "Living person":
-            put(1, "NAME", "{} /{}/".format(*name.rsplit(" ", 1)))
-        else:
-            put(1, "NAME", name)
+        facts = [(LABELS.get(k), k, v) for k, v in p.get("facts", [])]
+        put(1, "NAME", ged_name(p))
+        for tag, _, v in facts:
+            if tag == "_MARNM":
+                put(2, tag, v)
         if p.get("also"):
             put(1, "NAME", p["also"])
             put(2, "TYPE", "aka")
         if p.get("sex"):
             put(1, "SEX", p["sex"])
-        if p.get("born"):
+        if p.get("born") or p.get("born_at"):
             put(1, "BIRT")
-            put(2, "DATE", ged_date(p["born"]))
+            if p.get("born"):
+                put(2, "DATE", ged_date(p["born"]))
+            if p.get("born_at"):
+                put(2, "PLAC", p["born_at"])
         if p.get("died"):
             put(1, "DEAT", "Y" if p["died"] == "unknown" else "")
             if p["died"] != "unknown":
                 put(2, "DATE", ged_date(p["died"]))
+            if p.get("died_at"):
+                put(2, "PLAC", p["died_at"])
+        for tag, _, v in facts:
+            if tag in ("OCCU", "EDUC"):
+                put(1, tag, v)
         if p.get("place"):  # "place" says where someone is known from, which is not proof of a birthplace
             put(1, "RESI")
             put(2, "PLAC", p["place"])
@@ -191,7 +212,8 @@ def gedcom(data, out, proven=False):
                 if e["type"] in ("marriage", "other"):
                     put(2, "TYPE", e.get("title") or "Marriage")
                 happened(e)
-        for text in [p.get("note"), *notes[i]]:
+        tales = ["\n".join([z["title"], *listed(z["text"]), *([z["told_by"]] if z.get("told_by") else [])]) for z in data.get("stories", []) if i in z["people"]]
+        for text in [p.get("note"), *(f"{k}: {v}" for tag, k, v in facts if not tag), *tales, *notes[i]]:
             if text:
                 put(1, "NOTE", text)
         cite(1, p.get("docs", []))
@@ -209,6 +231,8 @@ def gedcom(data, out, proven=False):
             if e["type"] == "marriage" and frozenset(e["people"]) == pair:
                 put(1, "MARR")
                 happened(e)
+                if e.get("over"):
+                    put(1, "DIV", "Y")
         for link in f["links"] + [k for _, ks in f["children"] for k in ks]:
             put(1, "NOTE", f"{link_title(link, people)}: {WORDS['en'][link['level']]}")
             cite(1, link.get("docs", []), 3 if link["level"] == "document" else 1)

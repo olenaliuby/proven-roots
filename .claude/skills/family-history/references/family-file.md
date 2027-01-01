@@ -1,5 +1,17 @@
 # The family file
 
+Started from a GEDCOM file? Keep three files, and never edit the middle one by hand:
+
+| File | What it is |
+|---|---|
+| `tree.ged` | The export from your genealogy program. The source for everything it contains. |
+| `research.json` | Only what the search added or corrected. Same fields as below. |
+| `family.json` | Made from the two by `merge_research.py`. Made again each time. |
+
+In `research.json`, a value that replaces something from the GEDCOM file names the old one: `{"name": "Petro Barvinok", "was": {"name": "Peter Barvinok"}}`. A fact is named as `"facts:Work"`. `left_out` lists people not taken over, each with the reason. `places` gives one spelling to places written in several ways. `notes_read` lists people whose GEDCOM notes have been used; the merge names the others.
+
+[family.schema.json](family.schema.json) lists every field and its type. The merge refuses a file that does not match it.
+
 `my-family/family.json` holds everything the tree page shows. A person says who someone was. A link says how two people are related and carries its own proof.
 
 ```json
@@ -103,6 +115,7 @@ What a relative told, or what several records say when read side by side.
 | Field | What it does |
 |---|---|
 | `show` | `"all"` opens the page on the whole family. Without it the page opens on direct ancestors. The switch stays in both cases. |
+| `memories_to` | Who collects memories. Adds a button to every person that helps a visitor write one down and copy it into a message. A shared page cannot save it itself. |
 | `siblings` | Groups of brothers and sisters whose parents are not known: `{"people": [...], "level": "family", "told_by": "..."}` |
 | `photos` | `{"title": "...", "image": "photos/wedding.jpg", "people": [...]}` |
 | `lines` | Your own name for a family line, by its eldest person: `{"ivan": "Barvinok, Dub"}` |
