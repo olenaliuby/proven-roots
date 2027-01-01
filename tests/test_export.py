@@ -56,6 +56,30 @@ class Export(unittest.TestCase):
         self.assertEqual((d["events"][0]["when"], d["events"][0]["place"]), ("21 MAY 2021", "Big City"))
         self.assertIn("EMAIL (1)", getattr(said, "stdout", said) or "")
 
+    def test_research_never_replaces_the_source_silently(self):
+        ged = ("0 HEAD\n1 CHAR UTF-8\n0 @X01@ INDI\n1 NAME Anna /Test/\n1 BIRT\n2 DATE 1 MAY 1990\n0 @X02@ INDI\n1 NAME Petro /Test/\n1 DEAT Y\n"
+               "1 NOTE He kept b").encode() + "ї".encode()[:1] + b"\n2 CONC " + "ї".encode()[1:] + "\n0 @F1@ FAM\n1 HUSB @X02@\n1 CHIL @X01@\n0 TRLR\n".encode()
+        (self.dir / "s.ged").write_bytes(ged)
+        run("gedcom_to_family.py", self.dir / "s.ged", self.dir / "g.json", "--me", "1", "--short-ids", "--language", "uk")
+        base = json.loads((self.dir / "g.json").read_text(encoding="utf-8"))
+        self.assertEqual(base["people"]["1"]["born"], "01.05.1990")
+        self.assertIn("bї", base["people"]["2"]["source_notes"][0])  # a letter cut in two is whole again
+        research = {"people": {"2": {"name": "Peter Test"}}}
+        from merge_research import merge
+        out, wrong, unread = merge(base, research)
+        self.assertTrue(wrong and unread == ["2"])
+        research["people"]["2"]["was"] = {"name": "Petro Test"}
+        research["notes_read"] = ["2"]
+        out, wrong, unread = merge(base, research)
+        self.assertEqual((wrong, unread, out["people"]["2"]["name"], out["people"]["2"]["died"]), ([], [], "Peter Test", "unknown"))
+
+    def test_schema_names_the_unknown_field(self):
+        from schema import faults
+        demo = json.loads(DEMO.read_text(encoding="utf-8"))
+        self.assertEqual(list(faults(demo)), [])
+        next(iter(demo["people"].values()))["brth"] = "1900"
+        self.assertEqual(len(list(faults(demo))), 1)
+
     def test_gedcom_there_and_back(self):
         run("export.py", "gedcom", DEMO, self.dir / "t.ged")
         run("gedcom_to_family.py", self.dir / "t.ged", self.dir / "back.json", "--me", "Anna Barvinok")

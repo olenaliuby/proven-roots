@@ -73,7 +73,7 @@ Open only what the task needs. A narrow request, such as reading one page, needs
    - Which grandparents or great-grandparents can you name, and where did they live?
    - Do you have a GEDCOM file, documents or notes? They go in `my-family/inbox/`.
    - Is there an older relative you can call this week?
-3. If there is a GEDCOM file, import it: `python3 SKILL/scripts/gedcom_to_family.py my-family/inbox/FILE.ged my-family/family.json --me "Name"`.
+3. If there is a GEDCOM file, import it: `python3 SKILL/scripts/gedcom_to_family.py my-family/inbox/FILE.ged my-family/gedcom.json --me "Name"`. Keep everything the search adds in `my-family/research.json`, and make `family.json` from the two with `merge_research.py`. Change `research.json`, never the other two. Read every note the merge names. See references/family-file.md.
 4. Put the first people and links in `my-family/family.json`, in the form shown in `references/family-file.md`. What relatives remember gets the level `family`.
 5. Build the tree at once: `python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html`. An early tree, even with five people, shows what is missing.
 6. End with who we know, what is contradictory, and up to ten questions for relatives, ordered by who might be able to answer.
