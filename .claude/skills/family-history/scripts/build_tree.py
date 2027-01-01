@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 from check_family import check
-from family import hide_living, independent, kinship, load
+from family import hide_living, independent, kinship, load, without_inlaws
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("family")
@@ -29,6 +29,8 @@ data = load(source)
 errors, _ = check(data, source.parent)
 if errors:
     raise SystemExit("Fix family.json first:\n" + "\n".join(errors))
+if data.get("inlaws") is False:
+    print("Not on the page, kept in the files:", ", ".join(without_inlaws(data)) or "nobody")
 if a.hide_living:
     print(f"{hide_living(data)} living people hidden. Notes about others may still mention them: read the page.")
 data["kin"] = kinship(data)

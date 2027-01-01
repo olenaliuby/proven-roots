@@ -109,6 +109,7 @@ Everything is made from `my-family/family.json`, so one correction there reaches
 | A page to look at or send | The tree page, below |
 | A page at a link | Publish `tree.html` as a private artifact, if you have an artifact tool. Ask before anyone else is given access |
 | To move it to another program or site | `python3 SKILL/scripts/export.py gedcom my-family/family.json my-family/tree.ged`. The user uploads it themselves |
+| Everything back into the GEDCOM file they started from | `python3 SKILL/scripts/consolidate.py my-family/inbox/FILE.ged my-family/family.json my-family/export/tree.ged --photos DIR`. Keeps every line of the original, adds what the search found, copies photos and scans, and names each line that changed |
 | Notes in Obsidian | `python3 SKILL/scripts/export.py obsidian my-family/family.json "VAULT/Family"`. Text the user writes outside the marked block is kept |
 | Something on paper | `python3 SKILL/scripts/export.py report my-family/family.json my-family/report.html`, then print or save as PDF |
 

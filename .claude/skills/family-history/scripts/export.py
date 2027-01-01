@@ -106,10 +106,11 @@ def ged_name(p):
     return "{} /{}/".format(*words) if len(words) == 2 and name != "Living person" and not words[1].endswith(")") and not FATHERS.search(words[1]) else name
 
 
-def gedcom(data, out, proven=False):
+def gedcom(data, out, proven=False, ids=None):
     people, docs = data["people"], data["docs"]
-    pid = {i: f"@I{n}@" for n, i in enumerate(people, 1)}
-    sid = {i: f"@S{n}@" for n, i in enumerate(docs, 1)}
+    mark = "NEW" if ids else ""  # added to somebody else's file, our numbers must not meet theirs
+    pid = {i: (ids or {}).get(i, f"@{mark}I{n}@") for n, i in enumerate(people, 1)}
+    sid = {i: f"@{mark}S{n}@" for n, i in enumerate(docs, 1)}
     lines = []
 
     def put(level, tag, text="", ref=""):
@@ -129,6 +130,13 @@ def gedcom(data, out, proven=False):
             put(level + 1, "PAGE", docs[d]["code"])
             if quality is not None:
                 put(level + 1, "QUAY", quality)
+
+    def picture(level, file, title=""):
+        put(level, "OBJE")
+        put(level + 1, "FORM", Path(file).suffix[1:].lower().replace("jpeg", "jpg"))
+        put(level + 1, "FILE", file)
+        if title:
+            put(level + 1, "TITL", title)
 
     def happened(e):
         if e.get("when"):
@@ -159,7 +167,7 @@ def gedcom(data, out, proven=False):
     for link in data["links"]:
         if "couple" in link and link["level"] in good:
             families.setdefault(frozenset(link["couple"]), {"children": [], "links": []})["links"].append(link)
-    fid = {pair: f"@F{n}@" for n, pair in enumerate(families, 1)}
+    fid = {pair: f"@{mark}F{n}@" for n, pair in enumerate(families, 1)}
     put(0, "HEAD")
     put(1, "SOUR", "family-history-skill")
     put(1, "DATE", ged_date(date.today().isoformat()))
@@ -217,6 +225,11 @@ def gedcom(data, out, proven=False):
             if text:
                 put(1, "NOTE", text)
         cite(1, p.get("docs", []))
+        if p.get("photo"):
+            picture(1, p["photo"])
+        for z in data.get("photos", []):
+            if i in z["people"]:
+                picture(1, z["image"], z.get("title"))
     for pair, f in families.items():
         put(0, "FAM", ref=fid[pair])
         tags = ["HUSB", "WIFE"]
@@ -246,6 +259,8 @@ def gedcom(data, out, proven=False):
             put(1, "TEXT", d.get("transcript") or d["text"])
         for language, text in d.get("translation", {}).items():
             put(1, "NOTE", f"Translation ({language}): {text}")
+        if d.get("image"):
+            picture(1, d["image"], d["title"])
     put(0, "TRLR")
     Path(out).write_text("\ufeff" + "\n".join(lines) + "\n", encoding="utf-8")
     left = sum(k["level"] not in good for k in data["links"])

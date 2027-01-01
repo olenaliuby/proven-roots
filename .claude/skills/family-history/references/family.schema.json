@@ -1,611 +1,614 @@
 {
- "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "family.json",
- "description": "What the tree page is built from. The guide with examples is family-file.md.",
- "type": "object",
- "required": [
-  "title",
-  "me",
-  "language",
-  "people",
-  "links"
- ],
- "additionalProperties": false,
- "properties": {
-  "title": {
-   "type": "string"
-  },
-  "me": {
-   "type": "string"
-  },
-  "language": {
-   "type": "string"
-  },
-  "translate": {
-   "type": "array",
-   "items": {
-    "type": "string"
-   }
-  },
-  "show": {
-   "type": "string",
-   "enum": [
-    "all",
-    "direct"
-   ]
-  },
-  "memories_to": {
-   "type": "string"
-  },
-  "people": {
-   "type": "object",
-   "additionalProperties": {
-    "$ref": "#/$defs/person"
-   }
-  },
-  "links": {
-   "type": "array",
-   "items": {
-    "$ref": "#/$defs/link"
-   }
-  },
-  "docs": {
-   "type": "object",
-   "additionalProperties": {
-    "$ref": "#/$defs/record"
-   }
-  },
-  "events": {
-   "type": "array",
-   "items": {
-    "$ref": "#/$defs/event"
-   }
-  },
-  "questions": {
-   "type": "array",
-   "items": {
-    "$ref": "#/$defs/question"
-   }
-  },
-  "stories": {
-   "type": "array",
-   "items": {
-    "$ref": "#/$defs/story"
-   }
-  },
-  "photos": {
-   "type": "array",
-   "items": {
-    "$ref": "#/$defs/photo"
-   }
-  },
-  "siblings": {
-   "type": "array",
-   "items": {
-    "$ref": "#/$defs/siblings"
-   }
-  },
-  "lines": {
-   "type": "object",
-   "additionalProperties": {
-    "type": "string"
-   }
-  },
-  "start": {
-   "type": "object"
-  }
- },
- "$defs": {
-  "person": {
-   "type": "object",
-   "required": [
-    "name"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "name": {
-     "type": "string"
-    },
-    "surname": {
-     "type": "string"
-    },
-    "also": {
-     "type": "string"
-    },
-    "sex": {
-     "type": "string",
-     "enum": [
-      "M",
-      "F",
-      "U",
-      "X",
-      ""
-     ]
-    },
-    "born": {
-     "type": "string"
-    },
-    "died": {
-     "type": "string"
-    },
-    "born_at": {
-     "type": "string"
-    },
-    "died_at": {
-     "type": "string"
-    },
-    "place": {
-     "type": "string"
-    },
-    "living": {
-     "type": "boolean"
-    },
-    "note": {
-     "type": "string"
-    },
-    "photo": {
-     "type": "string"
-    },
-    "docs": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "not_same": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "source_notes": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "facts": {
-     "type": "array",
-     "items": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     }
-    }
-   }
-  },
-  "link": {
-   "type": "object",
-   "required": [
-    "level"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "child": {
-     "type": "string"
-    },
-    "parents": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "couple": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "level": {
-     "type": "string",
-     "enum": [
-      "document",
-      "family",
-      "likely",
-      "question"
-     ]
-    },
-    "docs": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "told_by": {
-     "type": "string"
-    },
-    "why": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    },
-    "fits": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    },
-    "against": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    },
-    "missing": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    },
-    "settle": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    }
-   }
-  },
-  "record": {
-   "type": "object",
-   "required": [
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "family.json",
+  "description": "What the tree page is built from. The guide with examples is family-file.md.",
+  "type": "object",
+  "required": [
     "title",
-    "code"
-   ],
-   "additionalProperties": false,
-   "properties": {
+    "me",
+    "language",
+    "people",
+    "links"
+  ],
+  "additionalProperties": false,
+  "properties": {
     "title": {
-     "type": "string"
+      "type": "string"
     },
-    "code": {
-     "type": "string"
-    },
-    "url": {
-     "type": "string"
-    },
-    "image": {
-     "type": "string"
-    },
-    "page": {
-     "type": "string"
-    },
-    "text": {
-     "type": "string"
+    "me": {
+      "type": "string"
     },
     "language": {
-     "type": "string"
-    },
-    "transcript": {
-     "type": "string"
-    },
-    "translation": {
-     "type": "object",
-     "additionalProperties": {
       "type": "string"
-     }
     },
-    "copy_of": {
-     "type": "string"
-    }
-   }
-  },
-  "event": {
-   "type": "object",
-   "required": [
-    "type",
-    "people",
-    "when"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "type": "string",
-     "enum": [
-      "marriage",
-      "christening",
-      "burial",
-      "other"
-     ]
+    "translate": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     },
-    "title": {
-     "type": "string"
+    "show": {
+      "type": "string",
+      "enum": [
+        "all",
+        "direct"
+      ]
+    },
+    "memories_to": {
+      "type": "string"
     },
     "people": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "when": {
-     "type": "string"
-    },
-    "calendar": {
-     "type": "string",
-     "enum": [
-      "julian",
-      "gregorian"
-     ]
-    },
-    "place": {
-     "type": "string"
-    },
-    "ages": {
-     "type": "object"
-    },
-    "present": {
-     "type": "array",
-     "items": {
       "type": "object",
-      "required": [],
+      "additionalProperties": {
+        "$ref": "#/$defs/person"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/link"
+      }
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    },
+    "stories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/story"
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/photo"
+      }
+    },
+    "siblings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/siblings"
+      }
+    },
+    "lines": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "start": {
+      "type": "object"
+    },
+    "inlaws": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "person": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
       "additionalProperties": false,
       "properties": {
-       "id": {
-        "type": "string"
-       },
-       "name": {
-        "type": "string"
-       },
-       "role": {
-        "type": "string"
-       }
+        "name": {
+          "type": "string"
+        },
+        "surname": {
+          "type": "string"
+        },
+        "also": {
+          "type": "string"
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "M",
+            "F",
+            "U",
+            "X",
+            ""
+          ]
+        },
+        "born": {
+          "type": "string"
+        },
+        "died": {
+          "type": "string"
+        },
+        "born_at": {
+          "type": "string"
+        },
+        "died_at": {
+          "type": "string"
+        },
+        "place": {
+          "type": "string"
+        },
+        "living": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        },
+        "photo": {
+          "type": "string"
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "not_same": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       }
-     }
     },
-    "weather": {
-     "type": "object",
-     "required": [
-      "text",
-      "source"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "text": {
-       "type": "string"
-      },
-      "source": {
-       "type": "string"
+    "link": {
+      "type": "object",
+      "required": [
+        "level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "child": {
+          "type": "string"
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "couple": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "document",
+            "family",
+            "likely",
+            "question"
+          ]
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "told_by": {
+          "type": "string"
+        },
+        "why": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "fits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "against": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "missing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "settle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
       }
-     }
     },
-    "text": {
-     "type": "string"
+    "record": {
+      "type": "object",
+      "required": [
+        "title",
+        "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "page": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "transcript": {
+          "type": "string"
+        },
+        "translation": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "copy_of": {
+          "type": "string"
+        }
+      }
     },
-    "docs": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
+    "event": {
+      "type": "object",
+      "required": [
+        "type",
+        "people",
+        "when"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "marriage",
+            "christening",
+            "burial",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "when": {
+          "type": "string"
+        },
+        "calendar": {
+          "type": "string",
+          "enum": [
+            "julian",
+            "gregorian"
+          ]
+        },
+        "place": {
+          "type": "string"
+        },
+        "ages": {
+          "type": "object"
+        },
+        "present": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "weather": {
+          "type": "object",
+          "required": [
+            "text",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "text": {
+          "type": "string"
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "told_by": {
+          "type": "string"
+        },
+        "over": {
+          "type": "boolean"
+        }
+      }
     },
-    "told_by": {
-     "type": "string"
+    "question": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "why": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "fits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "against": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "missing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "settle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      }
     },
-    "over": {
-     "type": "boolean"
+    "story": {
+      "type": "object",
+      "required": [
+        "title",
+        "people",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "told_by": {
+          "type": "string"
+        }
+      }
+    },
+    "photo": {
+      "type": "object",
+      "required": [
+        "title",
+        "image"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "siblings": {
+      "type": "object",
+      "required": [
+        "people",
+        "level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "document",
+            "family",
+            "likely",
+            "question"
+          ]
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "told_by": {
+          "type": "string"
+        }
+      }
     }
-   }
-  },
-  "question": {
-   "type": "object",
-   "required": [
-    "title"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "title": {
-     "type": "string"
-    },
-    "people": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "docs": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "why": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    },
-    "fits": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    },
-    "against": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    },
-    "missing": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    },
-    "settle": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    }
-   }
-  },
-  "story": {
-   "type": "object",
-   "required": [
-    "title",
-    "people",
-    "text"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "title": {
-     "type": "string"
-    },
-    "people": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "text": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     ]
-    },
-    "docs": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "told_by": {
-     "type": "string"
-    }
-   }
-  },
-  "photo": {
-   "type": "object",
-   "required": [
-    "title",
-    "image"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "title": {
-     "type": "string"
-    },
-    "image": {
-     "type": "string"
-    },
-    "people": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    }
-   }
-  },
-  "siblings": {
-   "type": "object",
-   "required": [
-    "people",
-    "level"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "people": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "level": {
-     "type": "string",
-     "enum": [
-      "document",
-      "family",
-      "likely",
-      "question"
-     ]
-    },
-    "docs": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "told_by": {
-     "type": "string"
-    }
-   }
   }
- }
 }

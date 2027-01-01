@@ -38,3 +38,5 @@ Things that went wrong, or nearly did.
 - **Read the notes in the GEDCOM file too.** Names, dates and links can all match while whole stories written in notes never reached the page.
 - **Build from the source every time.** A page converted once and patched six times lost 30 deaths that the GEDCOM file states. Keep the export, keep the research apart from it, and make the page again from both.
 - **Working notes are not for relatives.** "One duplicate removed" says what you did, not who someone was. Keep it out of the page.
+- **Save the photos on the day of the export.** Photo links in a MyHeritage GEDCOM file stop working after about a week. The file alone does not keep the pictures.
+- **A line that is not GEDCOM is still data.** Notes can contain raw line breaks. Half of one note was skipped in silence because of that.
