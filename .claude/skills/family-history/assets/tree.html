@@ -223,7 +223,7 @@ blockquote{padding-left:14px;border-left:2px solid var(--gold);font-size:17px}
 .texts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 32px}
 /* ---- the finish: flat paper, white cards, one ink, one gold ---- */
 header{min-height:64px}
-h1{font:400 32px/1 var(--head);letter-spacing:0;text-transform:none}
+h1{white-space:nowrap;font:400 32px/1 var(--head);letter-spacing:0;text-transform:none}
 h2{font-size:48px;line-height:.96}
 h3{margin:36px 0 10px;font:400 28px/1.1 var(--head)}
 nav button[aria-current=page]{font-weight:500}
@@ -319,7 +319,7 @@ const P = DATA.people, DOC = DATA.docs, ME = DATA.me, LINKS = DATA.links, KIN = 
 const WORDS = {
  en:{tree:"Tree",numbers:"Numbers",check:"Proof",find:"Name or surname",dark:"Dark theme",light:"Light theme",close:"Close",
   document:"Proven",found:"In the records",family:"Confirmed by family",likely:"Likely",question:"In question",apart:"Not linked yet",kin:"Kinship",parentsof:"parents",father:"father",mother:"mother",parent:"parent",couple:"a couple",and:"and",records:"independent records",depend:"People who depend on it",why:"Why likely, not certain",whyq:"Why in question",fits:"What fits",against:"What does not fit",missing:"What is missing",settle:"Which record would settle it",
-  parents:"Parents",siblings:"Brothers and sisters",partners:"Partners",children:"Children",docs:"Records",born:"Born",died:"Died",place:"Place in the records",living:"living",b:"born",d:"died",gaps:"What is still missing",gapsub:(n, d)=>`Out of ${n} people in the file, ${d} of them dead. Select a row to see who.`,gap:{born:"No birth year",died:"Dead, no year of death",alive:"Not known whether alive",parents:"No parents",one:"Only one parent",docs:"Dead, no record yet",surname:"No surname"},view:"View",shown:"Marks",told_:"no mark: told by relatives",thin:"Little is known about this person yet. If you remember something, please tell the family.",alllife:"The whole life",original:"Original text",intro:(who, n, g)=>[`The family of ${who}.`, `${n} people over ${g} generations. Select a person to read their story.`],record_:"Told from the records:",told:"Told by",
+  parents:"Parents",siblings:"Brothers and sisters",partners:"Partners",children:"Children",docs:"Records",born:"Born",died:"Died",place:"Place in the records",living:"living",b:"born",d:"died",gaps:"What is still missing",gapsub:(n, d)=>`Out of ${n} people in the file, ${d} of them dead. Select a row to see who.`,gap:{born:"No birth year",died:"Dead, no year of death",alive:"Not known whether alive",parents:"No parents",one:"Only one parent",docs:"Dead, no record yet",surname:"No surname"},view:"View",shown:"Marks",told_:"no mark: told by relatives",thin:"Little is known about this person yet. If you remember something, please tell the family.",alllife:"The whole life",original:"Original text",intro:(who, n, g)=>[`The family of ${who}.`, `${n} people over ${g} generations. Select a person to read their story.`],baby:"less than a year",either:n=>n > 1 ? `${n - 1} or ${n} years` : "less than two years",theirs:x=>`Show on the tree: ${x}`,record_:"Told from the records:",told:"Told by",
   direct:"Ancestors",all:"Whole family",side:"Left to right",down:"Top down",circle:"Circle",time:"Timeline",closest:"Closest family",zin:"Zoom in",zout:"Zoom out",fit:"Fit the page",home:n=>`Back to ${n}`,from:"Show the tree from this person",nobody:"Nobody found. Try only a surname or a first name.",
   filters:"Filters",line:"Family line",birth:"Born",has:"Photo, records, dates",proof:"Proof",any:"Any",photo:"Has a photo",doc:"Has a record",nodate:"No dates",reset:"Reset",done:"Done",century:c=>`${c - 1}00s`,
   alive:"Living",ended:"Died",fade:"Death unknown",guess:"No years, placed roughly",wedding:"Marriage",relatives:"relatives",life:"Life",link:"Open the source",
@@ -332,7 +332,7 @@ const WORDS = {
   tabs:["Proven","Unproven","To look for"],proven:"A record states each of these relations.",unproven:"What fits, what is missing, and what single record would settle it. The link that most people depend on comes first.",todo:"The records that would settle something.",who:"Relation",what:"What to look for",whatfor:"What it would settle",stories:"Family stories",photos:"Photos",open:"Open questions",same:"The same reason applies to",start_:"Before and now",startsub:d=>`The tree as it was on ${d}, and as it is now`,st:{dated:"With a birth or death year",people:"People",ancestors:"Direct ancestors",earliest:"Earliest birth",records:"Records attached"},inlaw:(r, h)=>`${h}'s ${r}`,noq:"Nothing is open here.",none:"No birth year"},
  uk:{tree:"Дерево",numbers:"Цифри",check:"Докази",find:"Ім'я або прізвище",dark:"Темна тема",light:"Світла тема",close:"Закрити",
   document:"Доведено",found:"Є в записах",family:"Підтвердила родина",likely:"Ймовірно",question:"Під питанням",apart:"Ще не пов'язані",kin:"Спорідненість",parentsof:"батьки",father:"батько",mother:"мати",parent:"один із батьків",couple:"подружжя",and:"і",records:"незалежних записів",depend:"Від цього залежать",why:"Чому ймовірно, а не точно",whyq:"Чому під питанням",fits:"Що збігається",against:"Що не збігається",missing:"Чого бракує",settle:"Який запис це вирішить",
-  parents:"Батьки",siblings:"Брати й сестри",partners:"Подружжя",children:"Діти",docs:"Записи",born:"Народження",died:"Смерть",place:"Місце в записах",living:"живе",b:"нар.",d:"пом.",gaps:"Чого ще бракує",gapsub:(n, d)=>`Із ${n} людей у файлі, ${d} з них померли. Оберіть рядок, щоб побачити, хто це.`,gap:{born:"Немає року народження",died:"Померли, рік невідомий",alive:"Невідомо, чи живі",parents:"Немає батьків",one:"Відомий один із батьків",docs:"Померли, запису ще немає",surname:"Немає прізвища"},view:"Вигляд",shown:"Позначки",told_:"без позначки: зі слів родини",thin:"Про цю людину ще мало відомо. Якщо ви щось пам'ятаєте, розкажіть рідним.",alllife:"Усе життя",original:"Текст оригіналу",intro:(who, n, g)=>[`Рід, з якого походить ${who}.`, `${n} ${plural(n, "людина", "людини", "людей")}, ${g} ${plural(g, "покоління", "покоління", "поколінь")}. Натисніть на людину, щоб прочитати її історію.`],record_:"За документами:",told:"Розповідь",
+  parents:"Батьки",siblings:"Брати й сестри",partners:"Подружжя",children:"Діти",docs:"Записи",born:"Народження",died:"Смерть",place:"Місце в записах",living:"живе",b:"нар.",d:"пом.",gaps:"Чого ще бракує",gapsub:(n, d)=>`Із ${n} людей у файлі, ${d} з них померли. Оберіть рядок, щоб побачити, хто це.`,gap:{born:"Немає року народження",died:"Померли, рік невідомий",alive:"Невідомо, чи живі",parents:"Немає батьків",one:"Відомий один із батьків",docs:"Померли, запису ще немає",surname:"Немає прізвища"},view:"Вигляд",shown:"Позначки",told_:"без позначки: зі слів родини",thin:"Про цю людину ще мало відомо. Якщо ви щось пам'ятаєте, розкажіть рідним.",alllife:"Усе життя",original:"Текст оригіналу",intro:(who, n, g)=>[`Рід, з якого походить ${who}.`, `${n} ${plural(n, "людина", "людини", "людей")}, ${g} ${plural(g, "покоління", "покоління", "поколінь")}. Натисніть на людину, щоб прочитати її історію.`],baby:"менше року",either:n=>n > 1 ? `${n - 1} або ${n} ${plural(n, "рік", "роки", "років")}` : "менше двох років",theirs:x=>`Показати на дереві: ${x}`,record_:"За документами:",told:"Розповідь",
   direct:"Предки",all:"Уся родина",side:"Вшир",down:"Згори вниз",circle:"Коло",time:"Часова шкала",closest:"Найближчі",zin:"Збільшити",zout:"Зменшити",fit:"Показати все",home:n=>`Повернутися до початку: ${n}`,from:"Показати дерево від цієї людини",nobody:"Нікого не знайдено. Спробуйте лише прізвище або ім'я.",
   filters:"Фільтри",line:"Рід",birth:"Народження",has:"Фото, записи, дати",proof:"Доказ",any:"Усі",photo:"Є фото",doc:"Є запис",nodate:"Без дат",reset:"Скинути",done:"Готово",century:c=>`${c} століття`,
   alive:"Живі",ended:"Померли",fade:"Рік смерті невідомий",guess:"Без років, приблизно",wedding:"Шлюб",relatives:"родичів",life:"Життя",link:"Відкрити джерело",
@@ -377,13 +377,17 @@ const calendar = (d, julian) => { const t = new Date(Date.UTC(d[0], d[1] - 1, d[
 const say = (t, o) => new Intl.DateTimeFormat(L === "uk" ? "uk" : "en-GB", {timeZone: "UTC", ...o}).format(t);
 const whenText = e => { const d = day(e.when); if (!d) return e.when || ""; const old = e.calendar === "julian", t = calendar(d, old); if (!old && d[0] < 1918) return e.when; return `${say(t, {weekday: "long"})}, ${e.when}` + (old ? ` (${say(t, {day: "numeric", month: "long"})} ${T.today})` : ""); };
 /* a number is exact only when both dates are exact; otherwise it says "about" */
-function gap(a, b) { const x = year(a), y = year(b); if (!x || !y || y < x) return null; const p = day(a), q = day(b); if (p && q) return {n: y - x - (q[1] < p[1] || q[1] === p[1] && q[2] < p[2] ? 1 : 0), about: false}; return {n: y - x, about: true}; }
-const span = g => g && (g.about ? T.about + " " : "") + T.years(g.n, g.about), num = g => g && (g.about ? T.about + " " : "") + g.n;
-const today = new Date().toISOString().slice(0, 10), NOW = new Date().getFullYear();
+function gap(a, b) { const x = year(a), y = year(b); if (!x || !y || y < x) return null; const bare = s => day(String(s).replace(/^(about|близько)\s+(?=\d{1,2}[. ])/i, "")), p = bare(a), q = bare(b); if (p && q) return {n: y - x - (q[1] < p[1] || q[1] === p[1] && q[2] < p[2] ? 1 : 0), about: !day(a) || !day(b)}; return {n: y - x, about: true}; }
+const span = g => g && !g.n ? T.baby : g && (g.about ? T.about + " " : "") + T.years(g.n, g.about), num = g => g && (g.about ? T.about + " " : "") + g.n;
+const today = (t => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`)(new Date()), NOW = new Date().getFullYear();
 const lived = i => P[i].living ? null : gap(P[i].born, P[i].died);
 const ageAt = (i, when, e) => e && e.ages && e.ages[i] != null ? {n: e.ages[i], about: false, said: true} : gap(P[i].born, when);
 const rough = s => { const m = /^(about|before|after|бл\.|близько|до|після)(?=\s)/i.exec(s || ""); return m ? m[0] + " " : ""; };
 const dates = i => { const p = P[i], b = year(p.born), d = year(p.died); if (p.living) return b ? `${T.b} ${b}` : T.living; if (b && p.died) return `${rough(p.born)}${b}–${d ? rough(p.died) + d : "?"}`; return b ? `${T.b} ${rough(p.born)}${b}` : d ? `${T.d} ${rough(p.died)}${d}` : ""; };
+/* the full dates, where they are known, for the page of one person */
+const fullDates = i => { const p = P[i], b = day(p.born), d = day(p.died); return !b && !d ? dates(i) : p.living ? `${T.b} ${p.born}` : p.born && year(p.died) && p.born !== p.died ? `${p.born}–${p.died}` : b ? `${T.b} ${p.born}` : `${T.d} ${p.died}`; };
+/* with only a year of birth, the birthday may still be ahead: two possible ages, not a guess */
+const ageNow = i => { const g = gap(P[i].born, today); return g && (g.about && !loose(P[i].born) && g.n ? T.either(g.n) : span(g)); };
 const datesAge = i => { const g = lived(i); return dates(i) + (g ? `, ${g.about ? "~" : ""}${g.n} ${T.y}` : ""); };
 
 /* ---------- who is related to whom ---------- */
@@ -694,7 +698,7 @@ function households() {
 }
 
 /* ---------- controls ---------- */
-const legend = () => el("div", "fams", ...LINES.map((l, n) => l.partner ? press(btn("fam l" + n % 5, () => { aside = !aside; F.line = ""; keep(); }, icon(aside ? "minus" : "plus"), l.name, el("span", "sub", String(l.people.length))), aside) : press(btn("fam l" + n % 5, () => { F.line = F.line === String(n) ? "" : String(n); keep(); if (F.line) centre((l.heads || l.people)[0]); }, el("span", "dot"), l.name, el("span", "sub", String(l.people.length))), F.line === String(n))));
+const legend = () => el("div", "fams", ...LINES.map((l, n) => l.partner && !aside ? null : l.partner ? press(btn("fam l" + n % 5, () => { aside = !aside; F.line = ""; keep(); }, icon(aside ? "minus" : "plus"), l.name, el("span", "sub", String(l.people.length))), aside) : press(btn("fam l" + n % 5, () => { F.line = F.line === String(n) ? "" : String(n); keep(); if (F.line) centre((l.heads || l.people)[0]); }, el("span", "dot"), l.name, el("span", "sub", String(l.people.length))), F.line === String(n))));
 const seg = (items, now, set) => el("div", "seg", ...items.map(([k, label, ic]) => press(btn("", () => set(k), ic ? icon(ic) : null, label), k === now)));
 function filterButton() { const n = filtering(), b = btn("act", () => { fil.togglePopover(); place_(b); }, icon("filter"), T.filters, n ? el("span", "n", String(n)) : null); b.id = "fb"; return b; }
 const place_ = b => { const r = b.getBoundingClientRect(); fil.style.left = Math.max(8, Math.min(r.left, innerWidth - 322)) + "px"; fil.style.top = r.bottom + 8 + "px"; };
@@ -736,7 +740,7 @@ function numbers() {
   /* what is still missing, over everyone in the file; the charts further down take it up */
   /* the things people retell */
   const lives = all.filter(lived).sort((a, b) => lived(b).n - lived(a).n), weds = EVENTS.filter(e => e.type === "marriage" && e.people.length === 2 && e.people.every(i => all.includes(i))), brides = weds.flatMap(e => e.people.map(i => [i, ageAt(i, e.when, e), e])).filter(x => x[1]).sort((a, b) => a[1].n - b[1].n);
-  const lasted = weds.map(e => { const ends = e.people.map(i => P[i].living ? today : year(P[i].died) ? P[i].died : null); return [e, ends.includes(null) ? null : gap(e.when, ends.sort((a, b) => year(a) - year(b))[0])]; }).filter(x => x[1]).sort((a, b) => b[1].n - a[1].n), houses = households().filter(h => !h.q).sort((a, b) => b.kids.length - a.kids.length);
+  const lasted = weds.filter(e => !e.over).map(e => { const ends = e.people.map(i => P[i].living ? today : year(P[i].died) ? P[i].died : null); return [e, ends.includes(null) ? null : gap(e.when, ends.sort((a, b) => year(a) - year(b))[0])]; }).filter(x => x[1]).sort((a, b) => b[1].n - a[1].n), houses = households().filter(h => !h.q).sort((a, b) => b.kids.length - a.kids.length);
   const tell = (label, value, who, go) => btn("", go, el("small", "sub", label), el("b", "", value), who);
   const facts = [lives[0] && tell(T.longest, span(lived(lives[0])), full(lives[0]), () => show(lives[0])), brides[0] && tell(T.young, span(brides[0][1]), `${full(brides[0][0])}, ${year(brides[0][2].when)}`, () => story(brides[0][2])), lasted[0] && tell(T.longwed, span(lasted[0][1]), lasted[0][0].people.map(full).join(` ${T.and} `), () => story(lasted[0][0])), houses[0] && houses[0].kids.length > 1 && tell(T.bigfam, T.kids(houses[0].kids.length), houses[0].who.map(full).join(` ${T.and} `), () => show(houses[0].who[houses[0].who.length - 1]))].filter(Boolean);
   if (facts.length) s.append(el("h3", "big", T.notable), el("div", "facts", ...facts));
@@ -812,26 +816,29 @@ function lifeOf(i) {
   return out.sort((x, y) => x[0] - y[0] || place(x) - place(y) || String(day(x[1]) || "").localeCompare(String(day(y[1]) || ""), "en", {numeric: true}));
 }
 function summary(i) {
-  const g = lived(i), n = children(i).filter(c => between(c, i) !== "question").length, w = EVENTS.filter(e => e.type === "marriage" && e.people.includes(i)).map(e => ageAt(i, e.when, e)).filter(Boolean), age = P[i].living && year(P[i].born) ? gap(P[i].born, today) : null;
-  return [g ? T.lived(span(g)) : age ? T.now(span(age)) : "", w.length ? `${T.wedat} ${w.map(num).join(", ")}` : "", n ? T.kids(n) : ""].filter(Boolean).join(". ");
+  const g = lived(i), n = children(i).filter(c => between(c, i) !== "question").length, w = EVENTS.filter(e => e.type === "marriage" && e.people.includes(i)).map(e => ageAt(i, e.when, e)).filter(Boolean), age = P[i].living && year(P[i].born) ? ageNow(i) : null;
+  return [g ? T.lived(span(g)) : age ? T.now(age) : "", w.length ? `${T.wedat} ${w.map(num).join(", ")}` : "", n ? T.kids(n) : ""].filter(Boolean).join(". ");
 }
 /* a person, a page and a record are steps that the Back button takes back */
 let walking = false, closing = false;
 const go = (h, state, replace) => { if (walking) return; try { history[replace ? "replaceState" : "pushState"](state, "", "#" + encodeURIComponent(h)); } catch (e) {} };
-const leave = () => { if (history.state && history.state.person) { closing = true; history.back(); } else hide(); };
+/* closing never waits for the browser history: inside a frame, as on claude.ai, going back may do nothing */
+const framed = window !== window.parent;
+const leave = () => { const back = !framed && history.state && history.state.person; if (back) walking = true; hide(); walking = false; if (back) { closing = true; setTimeout(() => { closing = false; }, 600); history.back(); } };
 addEventListener("popstate", () => {
   if (big.open) { big.close(); return; }
   const h = decodeURIComponent(location.hash.slice(1));
-  if (closing) { closing = false; hide(); return; }
+  if (closing) { closing = false; return; }
   walking = true;
   if (Object.hasOwn(P, h)) { if (h !== current) show(h); } else { hide(); if (Object.hasOwn(VIEW, h) && h !== view) { view = h; zoom = null; draw_(); } }
   walking = false;
 });
-big.addEventListener("close", () => { if (history.state && history.state.record) history.back(); });
+big.addEventListener("close", () => { if (!history.state || !history.state.record) return; if (framed) { try { history.replaceState({...history.state, record: 0}, ""); } catch (e) {} } else history.back(); });
 /* a click on empty space closes the person; dragging the tree or selecting text does not */
 let down_ = null; addEventListener("pointerdown", e => { down_ = [e.clientX, e.clientY]; }, true);
-main.addEventListener("click", e => {
-  if (panel.hidden || big.open || String(getSelection()) || e.target.closest("button,a,input,select,summary,label,.n,#mini") || down_ && Math.hypot(e.clientX - down_[0], e.clientY - down_[1]) > 5) return;
+/* on a narrow screen everything behind the panel is switched off, so the click lands on the document, not on main */
+document.addEventListener("click", e => {
+  if (panel.hidden || big.open || e.target.closest("#panel,#big,#fil,.find") || String(getSelection()) || e.target.closest("button,a,input,select,summary,label,.n,#mini") || down_ && Math.hypot(e.clientX - down_[0], e.clientY - down_[1]) > 5) return;
   leave();
 });
 const phone = matchMedia("(max-width:999px)"), cover = on => [document.querySelector("header"), main].forEach(n => n.inert = on && phone.matches);
@@ -841,7 +848,7 @@ function show(i, from, quiet) {
   const x = name_(btn("x", leave, icon("x")), T.close), d = (p.docs || []).filter(k => DOC[k]), sum = summary(i);
   panel.append(x, el("h2", "", p.name)); if (p.also) panel.append(el("p", "sub", p.also));
   if (p.photo) { const m = face(i); m.alt = p.name; panel.append(m); }
-  panel.append(el("p", "sub", [i === root ? "" : relation(i), dates(i)].filter(Boolean).join(", ")));
+  panel.append(el("p", "sub", [i === root ? "" : relation(i), fullDates(i)].filter(Boolean).join(", ")));
   if (sum) panel.append(el("p", "sum", sum + "."));
   if (i !== ME) panel.append(el("div", "lvl", mark(sure(i)), `${T.kin}: ${T[sure(i)].toLowerCase()}`));
   if (d.length) panel.append(el("div", "lvl", mark("document"), `${T.docs}: ${d.length}`));
@@ -859,6 +866,7 @@ function show(i, from, quiet) {
   for (const n of KIN[i] ? KIN[i].via : []) { const l = LINKS[n], box = el("section", "tie", el("h3", "", l.level === "question" ? T.whyq : T.why), el("p", "sub", linkName(l))); if (l.why) box.append(...[l.why].flat().map(t => el("p", "", t))); for (const k of WHYS) if (l[k]) box.append(el("h4", "", T[k]), list(l[k])); panel.append(box); }
   const mine = ASKED.filter(q => (q.people || []).includes(i)); if (mine.length) panel.append(el("h3", "", T.open), ...mine.map(q => el("details", "tale", el("summary", "", q.title), ...(q.why ? [q.why].flat().map(t => el("p", "", t)) : []), ...WHYS.flatMap(k => q[k] ? [el("h4", "", T[k]), list(q[k])] : []), proofs(q))));
   people(T.siblings, siblings(i), () => null);
+  const theirs = LINES.find(l => l.partner); if (theirs && !aside && partners(ME).includes(i)) panel.append(el("p", ""), btn("act", () => { aside = true; keep(); show(i); }, icon("plus"), T.theirs(theirs.name)));
   if (i !== root) panel.append(el("p", ""), btn("act", () => { root = i; open.clear(); F.line = ""; zoom = null; view = "tree"; hide(true); draw_(); }, T.from));
   panel.hidden = false; panel.scrollTop = 0; panel.setAttribute("aria-label", p.name); document.body.classList.add("o");
   if (folded(i)) aside = true;

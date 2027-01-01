@@ -33,3 +33,4 @@ Things that went wrong, or nearly did.
 - **A death in one list does not make a second person.** One census said a boy had died, and two later lists showed a living boy of that name and age. Keep one person, and write down that the sources disagree.
 - **Two tabs must not answer the same question.** A map of households beside the tree showed the same people with the same lines. Nobody knew which to open, so we kept the tree.
 - **Never say one thing twice on a person.** When notes from two passes are joined, the same fact appears in two wordings, and once the pair contradicted itself. Read every joined note before you show it.
+- **An import must name what it leaves out.** Exact dates, birthplaces and weddings were once lost between the GEDCOM file and the page, and ages came out a year wrong. Compare every field of the source with the result after each import, and show two possible ages when only the year of birth is known.

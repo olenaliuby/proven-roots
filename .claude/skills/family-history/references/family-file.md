@@ -51,7 +51,7 @@
 
 - `photo` is an optional portrait, such as `photos/petro.jpg`.
 
-- `facts` is a list of pairs, such as `[["Trade", "Stonemason"]]`, for what has no field of its own. `born_at` and `died_at` are the places, when a source names them.
+- `facts` is a list of pairs, such as `[["Trade", "Stonemason"]]`, for what has no field of its own. `born_at` and `died_at` are the places, when a source names them. On a marriage, `"over": true` keeps an ended marriage out of the longest ones.
 - `not_same` lists people with the same name whom you have compared and found to be someone else. Without it, the check asks about two people who share a name and a birth year.
 
 ## Events
