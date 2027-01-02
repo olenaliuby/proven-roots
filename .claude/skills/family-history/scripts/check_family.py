@@ -120,6 +120,9 @@ def check(data, folder):
             bad += [f"history {h['title']}: document {d} does not exist" for d in x.get("docs", []) if d not in docs]
             if not x["people"] or not x.get("docs") and not x.get("told_by"):
                 bad.append(f"history {h['title']}: \"{x['text'][:40]}\" names nobody or says nothing about how it is known")
+    for f in data.get("facts", []):
+        if not f["source"].get("url", "").startswith("https://"):
+            bad.append(f"fact {f['title']}: the source needs a link")
     map_ = data.get("map", {})
     names = [z["name"] for z in map_.get("places", [])]
     for z in map_.get("places", []):

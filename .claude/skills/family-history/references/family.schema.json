@@ -37,6 +37,20 @@
     "memories_to": {
       "type": "string"
     },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "string",
+          "pattern": "^[^\\s@?&]+@[^\\s@?&]+$"
+        },
+        "instagram": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._]+$"
+        }
+      }
+    },
     "people": {
       "type": "object",
       "additionalProperties": {
@@ -168,6 +182,15 @@
       "items": {
         "$ref": "#/$defs/period"
       }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fact"
+      }
+    },
+    "memories_title": {
+      "type": "string"
     }
   },
   "$defs": {
@@ -623,6 +646,16 @@
         },
         "told_by": {
           "type": "string"
+        },
+        "when": {
+          "type": "string",
+          "pattern": "\\d{4}"
+        },
+        "things": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
@@ -835,6 +868,45 @@
           "type": "string"
         },
         "license": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "title",
+            "url"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "title",
+        "text",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string"
+        },
+        "place": {
           "type": "string"
         },
         "source": {

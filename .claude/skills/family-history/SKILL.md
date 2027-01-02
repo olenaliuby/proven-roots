@@ -67,6 +67,28 @@ Open only what the task needs. A narrow request, such as reading one page, needs
 
 - The user's own material stays in `my-family/`. Never commit it, never upload it, and never copy a name from it into a file outside that folder.
 
+## From small to large
+
+Cheapest first, a result at every step, and the user decides how deep to go.
+
+1. **What is already here:** the family file, the log, `my-family/inbox/`, typed lists and indexes.
+2. **Indexes and catalogues** online, for one person or one village.
+3. **One book:** the margins first, then only the pages with a hit. Look for a namesake in the same margins.
+4. **More:** a second book, other years, another archive, helpers working in parallel.
+
+**Stop and report** as soon as a step answers the question or has nothing more to give. Do not start the next step in the same turn: offer it. Before a second book, or more than about 20 pictures or 10 websites, say what it may tell, how large it is in pages, and what the smaller choice is. Then wait. A yes covers that step. If the user has already said to go all the way, go on, and still report after each step.
+
+**Spend their plan with care.** Pictures cost the most. Read the saved transcript instead of opening a picture again. Use `--help` instead of reading a script. Everything is kept in files, so when a step is finished a new chat costs less than a long one: say so once.
+
+**Talk like a person.** Before anything that takes more than a minute, say in one sentence what you are doing and why. Ask one question at a time. Answer in this order:
+
+1. The answer, and how sure it is. If there is none yet, say that first.
+2. Why, in up to three points, with the record behind it.
+3. What is still unknown.
+4. One next step with its size, as a question. Every answer ends with it: "Shall I read the margins of 1904 and 1906 next? That is 300 pages, about six pictures."
+
+Explain a special word the first time: "a GEDCOM file, which holds a whole family tree". Leave out script names, checks that passed, and anything the user cannot act on.
+
 ## First session
 
 Small first. Someone who sees five relatives on a page in ten minutes comes back; someone who gets a plan of eight stages does not.
@@ -89,9 +111,9 @@ Do not search any archive in the first session unless the user asks.
 
 1. Read `my-family/family.json`, `my-family/search-log.csv` and `my-family/decisions.md`.
 2. Say in two sentences where things stand and what the next step is.
-3. Work, one stage of the plan at a time. Log each search as you go, not at the end.
+3. Work from small to large, as above. Log each search as you go, not at the end.
 4. Update the family file, add the proof image, run `check_family.py`, rebuild the page. The check also lists the open links by how many people depend on them: that is where the next search helps most.
-5. Finish with what was found, what was searched without result, and what the user should decide.
+5. Report in the order above. Name what was searched without result.
 
 ## Reading a scanned book
 

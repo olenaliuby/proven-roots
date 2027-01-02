@@ -14,6 +14,8 @@ When these feel easy, go on.
 
 ## The eight stages
 
+Go from small to large: a short answer after each step, and a yes from you before a long one.
+
 The first two need no archive at all, and they decide how well the rest goes.
 
 Each stage ends with something you can check. Do not start the next one until it exists.

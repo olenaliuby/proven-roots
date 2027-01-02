@@ -26,13 +26,23 @@ Names are enough. Skip what you do not know. An ordinary chat window will not do
 
 > Here is a photo of an old family paper. Read it, translate it, and add what it proves to my tree.
 
-That is a real beginning: a tree, a memory and a first proof. Everything below is for when you want more.
+That is a real beginning: a tree, a memory and a first proof.
+
+### New to this?
+
+- **What you need.** The desktop app of Claude or Codex, and an account. You can ignore the terminal. How much you can do in a day depends on your plan.
+- **It asks before it acts.** You will see requests to create files or run a command in your family folder. That is normal. If you do not understand one, answer "explain this in simple words first".
+- **It goes from small to large.** You get an answer after each step. Before a long search it says how many pages it wants to read, and you can say no.
+- **Come back any day.** Open the same folder and write "where did we stop?". Everything is saved in files, so a new chat is fine, and nothing is lost when you reach the limit of your plan.
+- **It can be wrong.** Ask "how do you know?" about any name. The answer should be a record you can look at, or a relative who said so.
+
+Everything below is for when you want more.
 
 ## When you want more
 
 Say "what is the next small step?" and Claude picks one. Or follow [the plan][] one stage at a time.
 
-- **You have a tree on MyHeritage, Ancestry or another site?** Export it as a GEDCOM file, put it in `my-family/inbox/`, and say "import my tree". If you have none, you do not need one. A photo of a tree drawn on paper works too.
+- **You have a tree on MyHeritage, Ancestry or another site?** Export it as a GEDCOM file, the format most family tree sites can save, put it in `my-family/inbox/`, and say "import my tree". If you have none, you do not need one. A photo of a tree drawn on paper works too.
 - **Where your files are.** Everything you add stays in the `my-family/` folder on your computer. Git ignores it, so none of it reaches GitHub.
 
 ### Already have a project folder?

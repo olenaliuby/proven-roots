@@ -5,7 +5,8 @@
   "translate": ["uk", "en"],
   "show": "all",
   "start": {"date": "1 March 2026", "people": 17, "dated": 15, "ancestors": 8, "earliest": 1905, "records": 0},
-  "stories": [{"title": "The witness who became a godfather", "people": ["ivan", "maria", "hanna"], "text": ["Luka Klen stood as a witness when Ivan Barvinok married Maria Dub on 28 January 1896. Ivan was 22 and Maria 18.", "Three years later the same name returns. Luka Klen is the godfather of their daughter Hanna.", "No record says whether he was a relative or a neighbour."], "docs": ["marriage1896", "birth1899"]}],
+  "facts": [{"title": "Thirteen days that never happened", "when": "1918", "place": "Ukraine", "text": "The Ukrainian People's Republic moved to the new calendar: 16 February 1918 became 1 March. Dates in older parish books are behind ours.", "source": {"title": "Wikipedia (Ukrainian): Gregorian calendar", "url": "https://uk.wikipedia.org/wiki/Григоріанський_календар"}}],
+  "stories": [{"title": "The accordion", "when": "1938", "things": ["accordion"], "people": ["petro"], "text": ["Petro Barvinok took his accordion everywhere, even to the mill.", "> \"A mill without music grinds slower.\""], "told_by": "Oleh Barvinok, from his father"}, {"title": "The witness who became a godfather", "when": "1896", "people": ["ivan", "maria", "hanna"], "text": ["Luka Klen stood as a witness when Ivan Barvinok married Maria Dub on 28 January 1896. Ivan was 22 and Maria 18.", "Three years later the same name returns. Luka Klen is the godfather of their daughter Hanna.", "No record says whether he was a relative or a neighbour."], "docs": ["marriage1896", "birth1899"]}],
   "people": {
     "anna": {"name": "Anna Barvinok", "sex": "F", "born": "21 June 1988", "born_at": "Lviv", "living": true},
     "daniel": {"name": "Daniel Reed", "sex": "M", "born": "6 April 1986", "living": true},

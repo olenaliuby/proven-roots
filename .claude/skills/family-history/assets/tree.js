@@ -16,7 +16,7 @@ const WORDS = {
   form:n=>`Memory of: ${n}\n\nWhat I remember: \n\nWhen it was: \nWho told me: \nMy name: `,yourtext:"Your memory",copy:"Copy the text",copied:"Copied. Now paste it into a message.",nocopy:"The text is selected. Copy it yourself.",
   transcript:"Full transcript",translation:"Translation",lang:{uk:"Ukrainian",en:"English",ru:"Russian",pl:"Polish",de:"German",la:"Latin"},bigger:"Enlarge",
   start:"start",relative:"relative",
-  births:"When they were born",birthsub:(n, by)=>`${by === 10 ? "By decade" : `Every ${by} years`}, ${n} people with a known year. Select a bar to see who is in it.`,women:"Women's names that return",men:"Men's names that return",ages:"How long they lived",agesub:n=>`Age at death, ${n} people with both years known`,gens:"Ancestors found",genssub:"Known people out of those who must have existed",gen:n=>["","Parents","Grandparents","Great-grandparents"][n] || `${n - 2}× great-grandparents`,notable:"Worth telling",history:"What the family lived through",stops:["Facts","History","Before and after","Years","Names","Still missing"],historysub:"Events of their time, and what records and relatives say about our people.",alive_:n=>`At least ${n} of our people ${n === 1 ? "was" : "were"} alive then.`,record_:"record",longest:"Longest life",young:"Youngest at marriage",longwed:"Longest marriage",bigfam:"Most children",youngmum:"Youngest mother",oldparent:"Oldest at a child's birth",childis:c=>`child: ${c}`,genlen:"Parent to child, on average",genlensub:n=>`between their births, ${n} known pairs`,kingap:"Widest gap between siblings",pairgap:"Widest gap in a couple",mostbelow:"Most known descendants",people_:n=>`${n} ${n === 1 ? "person" : "people"}`,sameday:"Most shared birthday",namesake:"Same first name as a grandparent",namesakesub:"Select to see who",wedday:"Most common wedding day",weddaysub:(n, of)=>`${n} of ${of} weddings with an exact date`,firstpaper:"Oldest record",mostpapers:"Named in most records",nrec:n=>`${n} records`,
+  births:"When they were born",birthsub:(n, by)=>`${by === 10 ? "By decade" : `Every ${by} years`}, ${n} people with a known year. Select a bar to see who is in it.`,women:"Women's names that return",men:"Men's names that return",ages:"How long they lived",agesub:n=>`Age at death, ${n} people with both years known`,gens:"Ancestors found",genssub:"Known people out of those who must have existed",gen:n=>["","Parents","Grandparents","Great-grandparents"][n] || `${n - 2}× great-grandparents`,notable:"Worth telling",history:"History",hist:{time:"Through time",told:"Memories",kept:"From the records",facts:"Good to know"},told_n:n=>`${n} ${n === 1 ? "story" : "stories"} told in the family. Pick a thing, or open a story.`,kept_n:n=>`${n} ${n === 1 ? "story" : "stories"} put together from records only.`,facts_n:"What sources say about our villages and our time.",all_:"All",stops:["Years","Ancestors","Facts","Before and after","Still missing","Names"],added:"Added",earlier:n=>`${n} years earlier`,outof:(n, of)=>`${n} of ${of}`,astable:"Show as a table",total:"Total",agerange:(a, b)=>`Aged ${a} to ${b}`,write_:"Write to me",mail:"Email",historysub:"Events of their time, and what records and relatives say about our people.",alive_:n=>`At least ${n} of our people ${n === 1 ? "was" : "were"} alive then.`,record_:"record",longest:"Longest life",young:"Youngest at marriage",longwed:"Longest marriage",bigfam:"Most children",youngmum:"Youngest mother",oldparent:"Oldest at a child's birth",childis:c=>`child: ${c}`,genlen:"Parent to child, on average",genlensub:n=>`between their births, ${n} known pairs`,kingap:"Widest gap between siblings",pairgap:"Widest gap in a couple",mostbelow:"Most known descendants",people_:n=>`${n} ${n === 1 ? "person" : "people"}`,sameday:"Most shared birthday",namesake:"Same first name as a grandparent",namesakesub:"Select to see who",wedday:"Most common wedding day",weddaysub:(n, of)=>`${n} of ${of} weddings with an exact date`,firstpaper:"Oldest record",mostpapers:"Named in most records",nrec:n=>`${n} records`,
   tabs:["Proven","Unproven","To look for"],proven:"A record states each of these relations.",unproven:"What fits, what is missing, and what single record would settle it. The link that most people depend on comes first.",todo:"The records that would settle something.",who:"Relation",what:"What to look for",whatfor:"About",kinfolk:"Family",alsoknown:"Also known",top:["people","generations","named in a record","earliest known birth"],stories:"Family stories",photos:"Photos",open:"Open questions",same:"The same reason applies to",start_:"Before and after the search",then:"Before",since:"After",startsub:d=>`Before: the family tree on ${d}. After: the same tree with what archives, online records and relatives added.`,st:{people:"People",dated:"Birth or death year known",parents:"Both parents known",weddings:"Weddings with a date",ancestors:"Direct ancestors",back:"Generations of ancestors",earliest:"Earliest birth of an ancestor",records:"Records attached"},inlaw:(r, h)=>`${h}'s ${r}`,noq:"Nothing is open here.",none:"No birth year"},
  uk:{tree:"Дерево",numbers:"Цифри",check:"Докази",places:"Місця",wherefrom:"Звідки родина",oldmap:"Стара карта",todaymap:"Сучасна карта",pickplace:"Виберіть місце, щоб побачити, хто там жив і який воно мало вигляд.",
   here:(a, b) => [a ? `Народилися тут: ${a}` : "", b ? `${a ? "у" : "У"} записах звідси: ${b}` : ""].filter(Boolean).join(", "),everyone:n=>`Усі люди: ${n}`,onmap:"На карті",theirtime:"Як тоді жили",notours:"Це не наші родичі. Це справжні світлини з тих самих країв і тих самих років.",photoby:"Світлина",fromsource:"Звідки зображення",find:"Ім'я або прізвище",dark:"Темна тема",light:"Світла тема",close:"Закрити",
@@ -32,7 +32,7 @@ const WORDS = {
   form:n=>`Про кого: ${n}\n\nЩо я пам’ятаю: \n\nКоли це було: \nХто розповів: \nМоє ім’я: `,yourtext:"Ваш спогад",copy:"Скопіювати текст",copied:"Скопійовано. Тепер вставте в повідомлення.",nocopy:"Текст виділено. Скопіюйте його вручну.",
   transcript:"Повний текст",translation:"Переклад",lang:{uk:"українська",en:"англійська",ru:"російська",pl:"польська",de:"німецька",la:"латина"},bigger:"Збільшити",
   start:"початок",relative:"родич",
-  births:"Коли народжувалися",birthsub:(n, by)=>`${by === 10 ? "За десятиліттями" : `По ${by} років`}, людей із відомим роком: ${n}. Натисніть смужку, щоб побачити, хто це.`,women:"Жіночі імена, що повторюються",men:"Чоловічі імена, що повторюються",ages:"Скільки прожили",agesub:n=>`Вік на час смерті, людей з обома роками: ${n}`,gens:"Знайдені предки",genssub:"Скільки відомо з тих, хто мусив бути",gen:n=>["","Батьки","Діди й баби","Прадіди й прабаби"][n] || (n === 4 ? "Прапрадіди й прапрабаби" : `${n - 2}× прадіди й прабаби`),notable:"Варто розповісти",history:"Що пережила родина",stops:["Факти","Історія","До і після","Роки","Імена","Чого бракує"],historysub:"Події їхнього часу і що про наших людей кажуть записи та рідні.",alive_:n=>`Тоді жили щонайменше ${n} наших людей.`,record_:"запис",longest:"Найдовше життя",young:"Наймолодший вік при шлюбі",longwed:"Найдовший шлюб",bigfam:"Найбільше дітей",youngmum:"Наймолодша мати",oldparent:"Найстарший вік при народженні дитини",childis:c=>`дитина: ${c}`,genlen:"Між батьками й дітьми в середньому",genlensub:n=>`різниця в роках народження, ${n} відомих пар`,kingap:"Найбільша різниця між братами й сестрами",pairgap:"Найбільша різниця в подружжі",mostbelow:"Найбільше відомих нащадків",people_:n=>`${n} ${n % 10 === 1 && n % 100 !== 11 ? "людина" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? "людини" : "людей"}`,sameday:"Найчастіший день народження",namesake:"Ім’я як у діда чи баби",namesakesub:"Натисніть, щоб побачити хто",wedday:"Найчастіший день весілля",weddaysub:(n, of)=>`${n} з ${of} весіль із точною датою`,firstpaper:"Найстаріший запис",mostpapers:"Найбільше записів про людину",nrec:n=>`${n} ${n % 10 === 1 && n % 100 !== 11 ? "запис" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? "записи" : "записів"}`,
+  births:"Коли народжувалися",birthsub:(n, by)=>`${by === 10 ? "За десятиліттями" : `По ${by} років`}, людей із відомим роком: ${n}. Натисніть смужку, щоб побачити, хто це.`,women:"Жіночі імена, що повторюються",men:"Чоловічі імена, що повторюються",ages:"Скільки прожили",agesub:n=>`Вік на час смерті, людей з обома роками: ${n}`,gens:"Знайдені предки",genssub:"Скільки відомо з тих, хто мусив бути",gen:n=>["","Батьки","Діди й баби","Прадіди й прабаби"][n] || (n === 4 ? "Прапрадіди й прапрабаби" : `${n - 2}× прадіди й прабаби`),notable:"Варто розповісти",history:"Історія",hist:{time:"У часі",told:"Спогади",kept:"Із записів",facts:"Цікаво знати"},told_n:n=>`${n} ${plural(n, "історія", "історії", "історій")}, які розповіли рідні. Оберіть річ або відкрийте історію.`,kept_n:n=>`${n} ${plural(n, "історія", "історії", "історій")}, складені лише із записів.`,facts_n:"Що джерела кажуть про наші села й наш час.",all_:"Усі",stops:["Роки","Предки","Факти","До і після","Чого бракує","Імена"],added:"Додалося",earlier:n=>`на ${n} ${plural(n, "рік", "роки", "років")} раніше`,outof:(n, of)=>`${n} з ${of}`,astable:"Показати таблицею",total:"Разом",agerange:(a, b)=>`Вік: ${a}–${b}`,write_:"Написати мені",mail:"Пошта",historysub:"Події їхнього часу і що про наших людей кажуть записи та рідні.",alive_:n=>`Тоді жили щонайменше ${n} наших людей.`,record_:"запис",longest:"Найдовше життя",young:"Наймолодший вік при шлюбі",longwed:"Найдовший шлюб",bigfam:"Найбільше дітей",youngmum:"Наймолодша мати",oldparent:"Найстарший вік при народженні дитини",childis:c=>`дитина: ${c}`,genlen:"Між батьками й дітьми в середньому",genlensub:n=>`різниця в роках народження, ${n} відомих пар`,kingap:"Найбільша різниця між братами й сестрами",pairgap:"Найбільша різниця в подружжі",mostbelow:"Найбільше відомих нащадків",people_:n=>`${n} ${n % 10 === 1 && n % 100 !== 11 ? "людина" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? "людини" : "людей"}`,sameday:"Найчастіший день народження",namesake:"Ім’я як у діда чи баби",namesakesub:"Натисніть, щоб побачити хто",wedday:"Найчастіший день весілля",weddaysub:(n, of)=>`${n} з ${of} весіль із точною датою`,firstpaper:"Найстаріший запис",mostpapers:"Найбільше записів про людину",nrec:n=>`${n} ${n % 10 === 1 && n % 100 !== 11 ? "запис" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? "записи" : "записів"}`,
   tabs:["Доведено","Не доведено","Що шукати"],proven:"Кожен із цих зв'язків називає документ.",unproven:"Що збігається, чого бракує і який запис це вирішить. Першим стоїть зв'язок, від якого залежить найбільше людей.",todo:"Записи, які щось вирішать.",who:"Зв'язок",what:"Що шукати",whatfor:"Про кого",kinfolk:"Родина",alsoknown:"Також відомо",top:["людей","поколінь","є в записах","найдавніше відоме народження"],stories:"Родинні історії",photos:"Світлини",open:"Відкриті питання",same:"Та сама причина стосується",start_:"До і після пошуку",then:"До",since:"Після",startsub:d=>`До: родинне дерево станом на ${d}. Після: те саме дерево з тим, що додали архіви, онлайн-бази й рідні.`,st:{people:"Людей",dated:"Відомий рік народження чи смерті",parents:"Відомі обоє батьків",weddings:"Шлюбів із датою",ancestors:"Прямих предків",back:"Поколінь предків",earliest:"Найдавніше народження предка",records:"Записів додано"},noq:"Тут нічого не відкрито.",none:"Без року народження"}};
 function plural(n, one, few, many) { const a = n % 100, b = n % 10; return a > 10 && a < 15 ? many : b === 1 ? one : b > 1 && b < 5 ? few : many; }
 const L = WORDS[DATA.language] ? DATA.language : "en", T = WORDS[L];
@@ -228,12 +228,12 @@ function arrange(items, gapV) { /* items: {id, col, size, ties: [[other, my offs
   return Math.max(...items.map(k => k.v + k.size));
 }
 
-/* neighbours in a column change places when that takes crossings off the lines to the next columns */
+/* neighbours in a column change places when that takes crossings off the lines to the next columns. The starting person stays first */
 function uncross(units) {
   const cols = new Map(), of = new Map(units.map(u => [u.id, u])), rank = new Map(); units.forEach(u => { if (!cols.has(u.col)) cols.set(u.col, []); rank.set(u.id, cols.get(u.col).push(u) - 1); });
   const ends = u => u.ties.filter(t => of.has(t[0]) && of.get(t[0]).col !== u.col).map(([o, , h]) => [of.get(o).col, rank.get(o) + h / 1e4]);
   const cost = (a, b) => { let n = 0; for (const [c, x] of a) for (const [d, y] of b) if (c === d && x > y) n++; return n; };
-  for (let n = 0, moved = true; moved && n < 40; n++) { moved = false; for (const c of cols.values()) for (let k = 0; k + 1 < c.length; k++) { const a = ends(c[k]), b = ends(c[k + 1]); if (cost(a, b) > cost(b, a)) { [c[k], c[k + 1]] = [c[k + 1], c[k]]; rank.set(c[k].id, k); rank.set(c[k + 1].id, k + 1); moved = true; } } }
+  for (let n = 0, moved = true; moved && n < 40; n++) { moved = false; for (const c of cols.values()) for (let k = 0; k + 1 < c.length; k++) { const a = ends(c[k]), b = ends(c[k + 1]); if (!(c[k].of || []).includes(root) && cost(a, b) > cost(b, a)) { [c[k], c[k + 1]] = [c[k + 1], c[k]]; rank.set(c[k].id, k); rank.set(c[k + 1].id, k + 1); moved = true; } } }
   units.sort((a, b) => a.col - b.col || rank.get(a.id) - rank.get(b.id));
 }
 
@@ -255,7 +255,8 @@ function couples(items, size, gapV) {
 }
 
 /* ---------- the drawing area ---------- */
-const TW = 256, TH = 60;
+/* one card is one column of the page grid, and the gap is the same too, so the tree and the other pages share their lines */
+const TW = 264, TH = 60, edge = () => innerWidth < 701 ? 14 : innerWidth < 1100 ? 20 : 40;
 let boxes = [];
 function canvas(draw, label) {
   const stage = el("div"), box = el("div"), plane = el("div"); stage.id = "stage"; box.id = "tree"; plane.id = "plane"; box.tabIndex = 0; box.setAttribute("role", "region"); box.setAttribute("aria-label", label); box.append(plane); stage.append(box); main.append(stage);
@@ -316,7 +317,7 @@ function card(i, x, y, more) {
 }
 /* cards: u runs from the starting person to the ancestors, v runs across. Sideways and top down only swap the two */
 function cards(plane) {
-  const flat = layout === "side", SU = flat ? TW : TH, SV = flat ? TH : TW, GAPU = 56, GAPV = flat ? 18 : 28, place = new Map(), wires = [], more = [], bands = []; NEXT = new Map();
+  const flat = layout === "side", SU = flat ? TW : TH, SV = flat ? TH : TW, GAPU = flat ? 48 : 56, GAPV = flat ? 18 : 28, IN = edge(), place = new Map(), wires = [], more = [], bands = []; NEXT = new Map();
   let across, deep;
   if (scope === "all") {
     const mums = parents(root), other = partners, close = uniq([...mums.slice(0, 1).flatMap(p => [...parents(p), ...other(p).filter(j => !mums.includes(j)), p]), ...CORE, ...mums.slice(1).flatMap(p => [p, ...other(p), ...parents(p)])]), seq = order(), ring = Math.min(...GEN.values()), parts = LINES.map((l, n) => ({n, name: l.name, of: seq.filter(i => i && LINE.get(i) === n && !close.includes(i))})), cut = parents(root).slice(0, 1).map(p => new Set(parents(p).map(j => LINE.get(j))).size || 1)[0] || 0;
@@ -327,9 +328,9 @@ function cards(plane) {
     /* a chosen family stands alone with the closest people; the others leave the page until it is released */
     for (const g of parts.filter(g => g.of.length && (F.line === "" || g.n == null || String(g.n) === F.line))) {
       const its = new Set(g.of), items = g.of.map(i => ({id: i, col: GEN.get(i) - ring, size: SV, ties: near(i).filter(j => its.has(j) && GEN.get(j) !== GEN.get(i)).map(j => [j, 0, 0])}));
-      const tall = couples(items, SV, GAPV); items.forEach(k => place.set(k.id, {u: 24 + k.col * (SU + GAPU), v: top + HEAD + 8 + k.v})); bands.push([g, top, HEAD + 8 + tall + 22]); top += HEAD + tall + 30;
+      const tall = couples(items, SV, GAPV); items.forEach(k => place.set(k.id, {u: (flat ? IN : 24) + k.col * (SU + GAPU), v: top + HEAD + 8 + k.v})); bands.push([g, top, HEAD + 8 + tall + 22, Math.min(...items.map(k => k.col))]); top += HEAD + tall + 30;
     }
-    const first = Math.min(...[...place.values()].map(p => p.u)) - 24; if (first > 0) place.forEach(p => { p.u -= first; });
+    const first = Math.min(...[...place.values()].map(p => p.u)) - (flat ? IN : 24); if (first > 0) { place.forEach(p => { p.u -= first; }); bands.forEach(b => { b[3] -= first / (SU + GAPU); }); }
     across = top; deep = Math.max(...[...place.values()].map(p => p.u)) + SU + 30;
   } else {
     const line = direct(), seen = new Set(line), items = [];
@@ -343,11 +344,12 @@ function cards(plane) {
       items.push({id: i, col: depth, size: SV, ties: near(i).filter(j => line.has(j)).map(j => [j, 0, 0])}); spread(i, depth); mine.slice(n).forEach(p => walk(p, depth + 1));
     };
     walk(root, 0); const low = Math.min(...items.map(k => k.col)); items.forEach(k => { k.col -= low; }); const col = new Map(items.map(k => [k.id, k.col])); items.forEach(k => { k.ties = k.ties.filter(t => col.has(t[0]) && col.get(t[0]) !== k.col); });
-    across = couples(items, SV, GAPV) + 70; items.forEach(k => place.set(k.id, {u: 24 + k.col * (SU + GAPU), v: 20 + k.v, side: k.side})); deep = Math.max(...[...place.values()].map(p => p.u)) + SU + 40;
+    across = couples(items, SV, GAPV) + 70; items.forEach(k => place.set(k.id, {u: (flat ? IN : 24) + k.col * (SU + GAPU), v: 20 + k.v, side: k.side})); deep = Math.max(...[...place.values()].map(p => p.u)) + SU + 40;
   }
   const spot = i => { const p = place.get(i); return flat ? [p.u, p.v] : [p.v + 16, deep - p.u - TH]; };
   plane.style.width = (flat ? deep : across + 32) + "px"; plane.style.height = (flat ? across + 60 : deep + 40) + "px";
-  for (const [g, a, size] of bands) { const b = el("div", "band" + (bands.findIndex(x => x[0] === g) % 2 ? " alt" : "")), h = el("h2", "bname" + (g.n == null ? "" : " l" + g.n % 5), el("span", "dot"), g.name); Object.assign(b.style, flat ? {left: 0, right: 0, top: a + "px", height: size + "px", borderTopWidth: "1px"} : {top: 0, bottom: 0, left: a + 8 + "px", width: size + "px", borderLeftWidth: "1px"}); Object.assign(h.style, flat ? {left: "24px", top: a + 9 + "px"} : {left: a + 24 + "px", top: "10px"}); plane.append(b, h); }
+  /* a group's name stands over its first column. Only the families have a colour */
+  for (const [g, a, size, col] of bands) { const b = el("div", "band" + (bands.findIndex(x => x[0] === g) % 2 ? " alt" : "")), h = el("h2", "bname" + (g.n == null ? "" : " l" + g.n % 5), g.n == null ? null : el("span", "dot"), g.name); Object.assign(b.style, flat ? {left: 0, right: 0, top: a + "px", height: size + "px", borderTopWidth: "1px"} : {top: 0, bottom: 0, left: a + 8 + "px", width: size + "px", borderLeftWidth: "1px"}); Object.assign(h.style, flat ? {left: IN + col * (SU + GAPU) + "px", top: a + 9 + "px"} : {left: a + 24 + "px", top: "10px"}); plane.append(b, h); }
   /* one line from a couple to each child. Two lines only when one of the two parents is not proven */
   const pair = (i, j) => NEXT.get(i) === j || NEXT.get(j) === i;
   for (const [c] of place) { const up = parents(c).filter(p => place.has(p)), [p, q] = up; if (up.length === 2 && pair(p, q) && (between(c, p) === "question") === (between(c, q) === "question")) wires.push([c, p, "up", q]); else up.forEach(p => wires.push([c, p, "up"])); }
@@ -364,7 +366,7 @@ function cards(plane) {
     const its = [...runs.values()].filter(r => r.gapAt === g && r.b - r.a > 2).sort((x, y) => x.a - y.a);
     for (let n = 0, moved = true; moved && n < 30; n++) { moved = false; for (let k = 0; k < its.length; k++) { let best = 0, to = k, sum = 0; for (let j = k - 1; j >= 0; j--) { sum += costs(its[k], its[j]) - costs(its[j], its[k]); if (sum < best) { best = sum; to = j; } } sum = 0; for (let j = k + 1; j < its.length; j++) { sum += costs(its[j], its[k]) - costs(its[k], its[j]); if (sum < best) { best = sum; to = j; } } if (to !== k) { its.splice(to, 0, its.splice(k, 1)[0]); moved = true; } } }
     its.forEach((r, k) => { r.n = Math.max(0, ...its.slice(0, k).filter(o => o.a < r.b + 4 && r.a < o.b + 4).map(o => o.n + 1)); });
-    const wide = Math.max(0, ...its.map(r => r.n)), step = Math.min(14, 34 / Math.max(1, wide)); its.forEach(r => lane.set(r.key, (r.n - wide / 2) * step));
+    const wide = Math.max(0, ...its.map(r => r.n)), step = Math.min(14, 30 / Math.max(1, wide)); its.forEach(r => lane.set(r.key, (r.n - wide / 2) * step));
   }
   const pt = (u, v) => flat ? `${u} ${v}` : `${v + 16} ${deep - u}`;
   for (const w of wires.sort((x, y) => lit(x) - lit(y))) {
@@ -456,7 +458,7 @@ function time(plane, box) {
   const groups = [...LINES.map((l, n) => ({n, name: l.name, of: l.people})), {n: null, name: T.closest, of: CORE}, {n: null, name: T.apart, of: Object.keys(P).filter(i => !GEN.has(i))}];
   for (const g of groups.filter(g => F.line === "" || String(g.n) === F.line)) {
     const its = g.of.filter(i => some.has(i)).sort((a, b) => guess(a) - guess(b)); if (!its.length) continue;
-    const part = el("section", "grp", el("h2", "bname" + (g.n == null ? "" : " l" + g.n % 5), el("span", "dot"), g.name)); plane.append(part);
+    const part = el("section", "grp", el("h2", "bname" + (g.n == null ? "" : " l" + g.n % 5), g.n == null ? null : el("span", "dot"), g.name)); plane.append(part);
     for (const i of its) {
       const b = year(P[i].born), d = year(P[i].died), start = guess(i), end = P[i].living ? NOW : d || Math.min(start + (b ? 45 : 30), NOW);
       const line = el("i", (unsure(i) ? "q " : "") + (P[i].living ? "alive" : !b ? "guess" : d ? "end" : "fade")), tx = el("span", "tx", face(i), el("span", "", el("b", "", full(i)), el("small", "", years_(i))), marks(i));
@@ -494,9 +496,10 @@ function starts() { /* only when someone else was chosen as the start: the way b
   return root === ME ? null : btn("act", () => { root = ME; open.clear(); F.line = ""; zoom = null; hide(true); draw_(); }, icon("back"), T.home(P[ME].name.split(" ")[0]));
 }
 const VIEW = {
+  history() { chronicle(); },
   tree() {
     const everyone = Object.keys(P), gens = everyone.map(i => GEN.get(i)).filter(n => n != null), [count, how] = T.intro(full(root), everyone.length, Math.max(...gens) - Math.min(...gens) + 1);
-    main.append(el("p", "intro", el("b", "", count), " " + how, ...(DATA.memories_to ? [" ", btn("lk in", () => share(), T.sharehow)] : [])));
+    main.append(el("p", "intro", el("b", "", count), " " + how, ...(DATA.memories_to ? [" ", btn("lk in", () => share(), T.sharehow)] : []), contact()));
     const look = el("select", "look", ...["side", "down", "circle", "time"].map(k => { const o = el("option", "", T[k]); o.value = k; return o; })); look.value = layout; look.setAttribute("aria-label", T.view); look.onchange = () => { layout = look.value; zoom = null; draw_(); };
     main.append(el("div", "bar", starts(), seg([["direct", T.direct], ["all", T.all]], scope, k => { scope = k; zoom = null; draw_(); }), filterButton(), (() => { const s = seg(["side", "down", "circle", "time"].map(k => [k, T[k], k]), layout, k => { layout = k; zoom = null; draw_(); }); s.classList.add("push", "quiet"); return s; })(), look),
       el("div", "strip", legend(), layout === "time" ? el("div", "key", ...[["alive", T.alive], ["", T.ended], ["fade", T.fade], ["guess", T.guess], ["ring", T.wedding]].map(([c, t]) => el("span", "", el("i", c), t))) : marks_()));
@@ -530,7 +533,7 @@ function numbers() {
     const old1 = [...up_].filter(i => year(P[i].born)).sort((x, y) => year(P[x].born) - year(P[y].born))[0], first = old1 ? rough(P[old1].born) + year(P[old1].born) : "", a = DATA.start, back = new Map([[ME, 0]]); for (const [i, n] of back) parents(i).forEach(j => { if (!back.has(j)) back.set(j, n + 1); });
     const now = {people: everyone.length, dated: everyone.filter(i => year(P[i].born) || year(P[i].died)).length, parents: everyone.filter(i => parents(i).length > 1).length, weddings: EVENTS.filter(e => e.type === "marriage" && year(e.when) && e.people.every(i => everyone.includes(i))).length, ancestors: up_.size, back: Math.max(...back.values()), earliest: first, records: Object.keys(DOC).length};
     const row = (...c) => el("tr", "", ...c.map((x, n) => el(n ? "td" : "th", "", ...[x].flat())));
-    s.append(el("div", "since", el("h3", "big", T.start_), el("p", "note", T.startsub(a.date)), el("table", "ba", el("thead", "", row("", T.then, T.since)), el("tbody", "", ...Object.keys(now).filter(k => a[k] != null).map(k => row([T.st[k], a.notes && a.notes[k] ? el("small", "", a.notes[k]) : ""], ...[a[k], now[k]].map(v => { const m = /^(about|близько) (.+)$/.exec(v); return m ? [el("span", "about", m[1] + " "), m[2]] : String(v); })))))));
+    s.append(el("div", "since", el("h3", "big", T.start_), el("p", "note", T.startsub(a.date)), el("table", "ba", el("thead", "", row("", T.then, T.since, T.added)), el("tbody", "", ...Object.keys(now).filter(k => a[k] != null).map(k => row([T.st[k], a.notes && a.notes[k] ? el("small", "", a.notes[k]) : ""], ...[a[k], now[k]].map(v => { const m = /^(about|близько) (.+)$/.exec(v); return m ? [el("span", "about", m[1] + " "), m[2]] : String(v); }), typeof now[k] === "number" ? (now[k] > a[k] ? "+" + (now[k] - a[k]) : "0") : year(a[k]) > year(now[k]) ? T.earlier(year(a[k]) - year(now[k])) : ""))))));
   }
   };
   const gone = everyone.filter(i => P[i].died), lacks = (k, of, test) => [T.gap[k], of.filter(test), of.length];
@@ -559,35 +562,86 @@ function numbers() {
     after.length > 2 && (b => { b.append(el("small", "sub", T.namesake), el("b", "", T.people_(after.length)), T.namesakesub); return b; })(pickers("after", after)),
     wday && dated_.length > 9 && wday[1].length > 2 && el("div", "", el("small", "sub", T.wedday), el("b", "", wday[0]), T.weddaysub(wday[1].length, dated_.length)),
     oldest && tell(T.firstpaper, String(oldest.y), DOC[oldest.k].title, () => record(oldest.k)), papers && papers.n > 2 && tell(T.mostpapers, T.nrec(papers.n), full(papers.i), () => show(papers.i))].filter(Boolean);
-  if (facts.length) { const d = el("div", "", el("h3", "big", T.notable), el("div", "facts", ...facts)); if (chosen_) d.append(el("div", "pick", links(chosen_))); s.append(d); }
-  if ((DATA.history || []).length) s.append(el("h3", "big", T.history), el("p", "note", T.historysub), el("div", "who_", ...[...new Set(DATA.history.flatMap(h => (h.lives || []).map(x => LINE.get(x.people[0]))))].filter(k => k != null && LINES[k]).sort().map(k => el("span", "l" + k % 5, el("span", "dot"), LINES[k].name))), history_(all));
-  search();
-  const bars = (key, title, sub, groups, label) => part(key, title, sub, (d, b) => { const most = Math.max(...groups.map(g => g[1].length)); d.append(el("div", "cols", ...groups.map(([k, who], n) => { const c = b(k, who), i = el("i"), e = el("em", "", who.length ? String(who.length) : ""); i.style.height = who.length ? who.length / most * 84 + "%" : "0"; if (!who.length) { i.style.minHeight = 0; c.disabled = true; } e.style.bottom = who.length / most * 84 + "%"; c.append(i, e, el("span", "", label(k, n))); c.setAttribute("aria-label", `${k}: ${who.length}`); return c; }))); });
-  if (born.length) { const by = innerWidth < 700 && year(P[born[born.length - 1]].born) - year(P[born[0]].born) > 120 ? 20 : 10, dec = i => Math.floor(year(P[i].born) / by) * by, a = dec(born[0]), z = dec(born[born.length - 1]), g = []; for (let y = a; y <= z; y += by) g.push([y, born.filter(i => dec(i) === y)]); const each = g.length > (innerWidth < 700 ? 8 : 16) ? 50 : 10; s.append(bars("b", T.births, T.birthsub(born.length, by), g, k => k % (g.length > 8 && innerWidth < 700 ? 50 : each) ? "" : k)); }
-  if (lives.length) { const g = []; for (let y = 0; y <= Math.floor(lived(lives[0]).n / 10) * 10; y += 10) g.push([y, lives.filter(i => Math.floor(lived(i).n / 10) * 10 === y)]); s.append(bars("l", T.ages, T.agesub(lives.length), g, k => k)); }
-  const rows = (key, title, sub, list, text) => part(key, title, sub, (d, b) => { const most = Math.max(...list.map(g => g[2] || g[1].length)); d.append(...list.map(([k, who, of]) => { const c = b(k, who), i = el("i"); i.style.width = who.length / (of || most) * 100 + "%"; c.className = "hb"; c.append(el("span", "", k), el("span", "", i), el("em", "", text(who, of))); return c; })); });
+  /* a small card beside the pointer or the focused bar. It repeats what the table and the labels already say */
+  const tip = el("div", "tip"); tip.hidden = true; tip.setAttribute("aria-hidden", "true");
+  const tipped = (n, head, rows) => {
+    const on = () => { tip.replaceChildren(el("b", "", head), ...rows.map(([cls, name, v]) => el("div", cls || "", cls ? el("span", "dot") : null, el("strong", "", String(v)), name))); tip.hidden = false; const r = n.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + "px"; const m = n.querySelector(".stack"), y = (m ? m.getBoundingClientRect().top : r.top) - h - 26; tip.style.top = Math.max(64, y) + "px"; };
+    n.onpointerenter = n.onfocus = on; n.onpointerleave = n.onblur = () => { tip.hidden = true; }; return n;
+  };
+  main.onscroll = () => { tip.hidden = true; };
+  /* columns on one scale: quiet lines carry the values, only the highest column is labelled. series splits a column by family */
+  const columns = (key, title, sub, groups, label, span_, series) => part(key, title, sub, (d, b) => {
+    const most = Math.max(...groups.map(g => g[1].length)), step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(n => most / n <= 4) || 1000, top_ = Math.ceil(most / step) * step, split = who => series.map(([cls, name, has]) => [cls, name, who.filter(has).length]).filter(x => x[2]), peak = groups.findIndex(g => g[1].length === most);
+    if (series.length > 1) d.append(el("div", "who_", ...series.map(([cls, name]) => el("span", cls, el("span", "dot"), name))));
+    const lines = []; for (let v = 0; v <= top_; v += step) { const t = el("div", "tick", el("span", "", String(v))); t.style.bottom = v / top_ * 100 + "%"; lines.push(t); }
+    d.append(el("div", "plot", ...lines, el("div", "cols", ...groups.map(([k, who], n) => {
+      const c = b(k, who), m = el("span", "stack", ...split(who).map(([cls, , v]) => { const i = el("i", cls); i.style.flexGrow = v; return i; })); m.style.height = who.length / top_ * 100 + "%"; if (!who.length) c.disabled = true;
+      c.append(m, n === peak ? el("em", "", String(most)) : "", el("span", "x", String(label(k, n)))); if (n === peak) c.querySelector("em").style.bottom = most / top_ * 100 + "%";
+      c.setAttribute("aria-label", [`${span_(k)}: ${T.people_(who.length)}`, ...(series.length > 1 ? split(who).map(x => `${x[1]}: ${x[2]}`) : [])].join(". ")); if (who.length) tipped(c, span_(k), series.length > 1 ? [["", T.people_(who.length).replace(/^\d+ /, ""), who.length], ...split(who)] : [["", T.people_(who.length).replace(/^\d+ /, ""), who.length]]); return c;
+    }))));
+    d.append(el("details", "fold", el("summary", "", T.astable), el("div", "wide_", el("table", "data", el("thead", "", el("tr", "", el("td", ""), ...(series.length > 1 ? series.map(x => el("th", "", x[1])) : []), el("th", "", T.total))), el("tbody", "", ...groups.filter(g => g[1].length).map(([k, who]) => el("tr", "", el("th", "", span_(k)), ...(series.length > 1 ? series.map(x => el("td", "", String(who.filter(x[2]).length || ""))) : []), el("td", "", String(who.length)))))))));
+  });
+  /* rows: a length to compare, its number at the tip. With a whole (of) the track shows how much is still missing */
+  const rows = (key, title, sub, list) => part(key, title, sub, (d, b) => { const most = Math.max(...list.map(g => g[2] || g[1].length)); d.append(...list.map(([k, who, of]) => { const c = b(k, who), i = el("i"); i.style.width = of ? who.length / of * 100 + "%" : `calc((100% - 34px)*${who.length / most})`; c.className = "hb" + (of ? " of" : ""); c.append(el("span", "", k), el("span", "bar_", i, of ? null : el("em", "", String(who.length)))); if (of) c.append(el("em", "", T.outof(who.length, of))); return c; })); });
+  if (born.length) {
+    const by = innerWidth < 700 && year(P[born[born.length - 1]].born) - year(P[born[0]].born) > 120 ? 20 : 10, dec = i => Math.floor(year(P[i].born) / by) * by, a = dec(born[0]), z = dec(born[born.length - 1]), g = []; for (let y = a; y <= z; y += by) g.push([y, born.filter(i => dec(i) === y)]); const each = g.length > (innerWidth < 700 ? 8 : 16) ? 50 : 10;
+    const fams_ = LINES.map((l, n) => ["l" + n % 5, l.name, i => LINE.get(i) === n]).filter(x => born.some(x[2])), rest = i => LINE.get(i) == null, series = fams_.length > 1 ? [...fams_, ...(born.some(rest) ? [["lrest", T.closest, rest]] : [])] : [["", "", () => true]];
+    s.append(columns("b", T.births, T.birthsub(born.length, by), g, k => k % (g.length > 8 && innerWidth < 700 ? 50 : each) ? "" : k, k => `${k}–${k + by - 1}`, series));
+  }
   const names = sex => { const m = new Map(); all.filter(i => P[i].sex === sex && P[i].name !== "Living person").forEach(i => { const n = P[i].name.split(" ")[0]; m.set(n, [...(m.get(n) || []), i]); }); return [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], L)).filter(n => n[1].length > 1).slice(0, 8); };
   const gaps = [lacks("born", everyone, i => !year(P[i].born)), lacks("died", gone, i => !year(P[i].died)), lacks("alive", everyone, i => !P[i].died && !P[i].living), lacks("parents", everyone, i => !parents(i).length), lacks("one", everyone, i => parents(i).length === 1), lacks("docs", gone, i => !(P[i].docs || []).length), lacks("surname", everyone, i => !/\s/.test(P[i].name))].filter(g => g[1].length);
-  s.append(el("div", "two", ...[["F", T.women], ["M", T.men]].filter(([x]) => names(x).length).map(([x, t]) => rows(x, t, "", names(x), w => String(w.length)))));
+  const called = el("div", "two names_", ...[["F", T.women], ["M", T.men]].filter(([x]) => names(x).length).map(([x, t]) => rows(x, t, "", names(x))));
   const lineage = []; let gen_ = [root], n = 1; while ((gen_ = uniq(gen_.flatMap(i => accepted(i)))).length && n < 12) lineage.push([T.gen(n), gen_, 2 ** n++]);
-  if (lineage.length) s.append(rows("g", T.gens, T.genssub, lineage, (w, of) => `${w.length}/${of}`));
-  if (gaps.length) s.append(rows("m", T.gaps, T.gapsub(everyone.length, gone.length), gaps, (w, of) => `${w.length}/${of}`));
+  if (lineage.length) s.append(rows("g", T.gens, T.genssub, lineage));
+  if (lives.length) { const g = []; for (let y = 0; y <= Math.floor(lived(lives[0]).n / 10) * 10; y += 10) g.push([y, lives.filter(i => Math.floor(lived(i).n / 10) * 10 === y)]); s.append(columns("l", T.ages, T.agesub(lives.length), g, k => k, k => T.agerange(k, k + 9), [["", "", () => true]])); }
+  if (facts.length) { const d = el("div", "", el("h3", "big", T.notable), el("div", "facts", ...facts)); if (chosen_) d.append(el("div", "pick", links(chosen_))); s.append(d); }
+  search();
+  if (gaps.length) s.append(rows("m", T.gaps, T.gapsub(everyone.length, gone.length), gaps.sort((a, b) => b[1].length / b[2] - a[1].length / a[2])));
+  if (called.childElementCount) s.append(called);
+  s.append(tip);
   const by_ = key => s.querySelector(`[data-part="${key}"]`);
-  const stops = [s.querySelector(".facts"), s.querySelector(".past"), s.querySelector(".since"), by_("b"), s.querySelector(".two:not(.halves,.lead_)"), by_("m")].map((n, k) => n && [T.stops[k], n]).filter(Boolean);
+  const stops = [by_("b"), by_("g"), s.querySelector(".facts"), s.querySelector(".since"), by_("m"), s.querySelector(".names_")].map((n, k) => n && [T.stops[k], n]).filter(Boolean);
   if (stops.length > 3) s.querySelector("h2").after(el("div", "stops", ...stops.map(([t, n]) => btn("", () => { let h = n; while (h && !(h.matches("h3") || h.querySelector("h3"))) h = h.previousElementSibling || h.parentElement; h = h.matches("h3") ? h : h.querySelector("h3"); main.scrollTop += h.getBoundingClientRect().top - main.getBoundingClientRect().top - 62; }, t))));
   /* what belongs together stands side by side where there is room */
   const beside_ = (cls, a, b) => { if (!a || !b) return; const w = el("div", "two " + cls); a.before(w); w.append(a, b); };
-  beside_("halves", s.querySelector(".since"), by_("g")); beside_("lead_", by_("b"), by_("l"));
+  beside_("halves", by_("g"), by_("l")); beside_("halves", s.querySelector(".since"), by_("m"));
 }
 
 /* What happened around them. The event has its own source, and a person stands beside it only because a record or a relative says so */
 const lastSeen = i => P[i].living ? NOW : Math.max(year(P[i].died) || 0, year(P[i].born) || 0, ...children(i).filter(c => accepted(c).includes(i)).map(c => (year(P[c].born) || 0) - 1), ...EVENTS.filter(e => e.people.includes(i) && e.type !== "burial").map(e => year(e.when) || 0));
-function history_(all) {
-  const seen = new Map(all.filter(i => year(P[i].born)).map(i => [i, [year(P[i].born), lastSeen(i)]]));
-  return el("ol", "past", ...DATA.history.flatMap(h => {
-    const [a, b = a] = String(h.when).match(/\d{4}/g).map(Number), n = [...seen.values()].filter(([x, y]) => x <= b && y >= a).length;
+/* history has its own page. Every view is made from the file, so a new story, event or fact is there after the next build */
+let hist = "time", thing = null;
+const openTale = z => dialog("story", el("h2", "", z.title), z.when ? el("p", "sub", z.when) : null, ...tale(z));
+const span_ = t => { const y = String(t).match(/\d{4}/g).map(Number); return [y[0], y[1] || y[0]]; };
+function chronicle() {
+  const told = STORIES.filter(z => z.told_by), kept = STORIES.filter(z => !z.told_by), facts = DATA.facts || [], dated = STORIES.filter(z => z.when), s = el("section", "page", el("h2", "", T.history)); main.append(s);
+  const views = [["time", (DATA.history || []).length + dated.length], ["told", told.length], ["kept", kept.length], ["facts", facts.length]].filter(x => x[1]).map(x => x[0]); if (!views.includes(hist)) hist = views[0];
+  s.append(seg(views.map(k => [k, k === "told" && DATA.memories_title || T.hist[k]]), hist, v => { hist = v; thing = null; keep(); }));
+  /* a story is a card: when, its name, the words people repeat, and who it is about */
+  const card = z => { const t = [z.text].flat(), said = t.find(x => x.startsWith("> ")), first = said ? said.slice(2) : (t[0].match(/^.+?[.!?](?=\s|$)/) || [t[0]])[0]; return btn("", () => openTale(z), el("small", "sub", [z.when, ...z.people.slice(0, 2).map(full)].filter(Boolean).join(", ")), el("b", "", z.title), el("span", said ? "said" : "", first)); };
+  if (hist === "time") s.append(el("p", "note", T.historysub), lines_(), past_(dated));
+  if (hist === "told") {
+    const things = new Map(); told.forEach(z => (z.things || []).forEach(x => things.set(x, [...(things.get(x) || []), z]))); if (!things.has(thing)) thing = null;
+    s.append(el("p", "note", T.told_n(told.length)));
+    if (things.size) s.append(el("div", "things", ...[[null, told], ...things].map(([x, a]) => press(btn("", () => { thing = x; keep(); }, x || T.all_, a.length > 1 ? el("small", "", String(a.length)) : null), thing === x))));
+    s.append(el("div", "cards", ...(thing ? things.get(thing) : told).map(card)));
+  }
+  if (hist === "kept") s.append(el("p", "note", T.kept_n(kept.length)), el("div", "cards", ...kept.map(card)));
+  if (hist === "facts") s.append(el("p", "note", T.facts_n), el("div", "known", ...facts.map(f => { const x = el("a", "", f.source.title); x.href = f.source.url; x.target = "_blank"; x.rel = "noopener"; return el("div", "", el("small", "sub", [f.when, f.place].filter(Boolean).join(", ")), el("h3", "", f.title), el("p", "", f.text), el("p", "src", x)); })));
+}
+const lines_ = () => el("div", "who_", ...[...new Set((DATA.history || []).flatMap(h => (h.lives || []).map(x => LINE.get(x.people[0]))))].filter(k => k != null && LINES[k]).sort().map(k => el("span", "l" + k % 5, el("span", "dot"), LINES[k].name)));
+/* the events of the time in order. A story with a year stands inside its event, or on its own line between two events */
+function past_(dated) {
+  const all = [...GEN.keys()].filter(i => !unsure(i)), seen = new Map(all.filter(i => year(P[i].born)).map(i => [i, [year(P[i].born), lastSeen(i)]])), left = new Set(dated);
+  const rows = (DATA.history || []).map(h => { const [a, b] = span_(h.when), own = dated.filter(z => left.has(z) && span_(z.when)[0] >= a && span_(z.when)[0] <= b); own.forEach(z => left.delete(z)); return {h, a, b, own}; });
+  left.forEach(z => rows.push({z, a: span_(z.when)[0]})); rows.sort((x, y) => x.a - y.a || !!x.z - !!y.z);
+  const open_ = z => btn("lk tale_", () => openTale(z), z.title);
+  return el("ol", "past", ...rows.flatMap(({h, z, a, b, own}) => {
+    if (z) return [el("li", "ours", el("time", "", z.when), el("div", "", open_(z), el("p", "sub", z.people.slice(0, 2).map(full).join(", "))))];
+    const n = [...seen.values()].filter(([x, y]) => x <= b && y >= a).length;
     return [h.part ? el("li", "era", h.part) : null, el("li", "", el("time", "", h.when), el("div", "", el("h4", "", h.title), el("p", "sub", h.text ? h.text + " " : "", n ? T.alive_(n) + " " : "", (() => { const x = el("a", "", T.source); x.href = h.source.url; x.target = "_blank"; x.rel = "noopener"; x.title = h.source.title; return x; })()),
-      ...(h.lives || []).map(x => { const k = LINE.get(x.people[0]), line = el("div", "fate" + (k == null ? "" : " l" + k % 5), el("span", "dot"), el("div", "", el("p", "", x.level ? mark(x.level) : null, ...bold(x.text, spelled(x.people, new Set(x.people)))), el("p", "sub", ...x.people.slice(0, 1).map(i => btn("lk in", () => show(i), full(i))), ...(x.docs || []).slice(0, 1).flatMap(k => [", ", btn("lk in", () => record(k), T.record_)]), x.told_by ? ". " + x.told_by : ""))); return line; })))].filter(Boolean);
+      ...(h.lives || []).map(x => { const k = LINE.get(x.people[0]), line = el("div", "fate" + (k == null ? "" : " l" + k % 5), el("span", "dot"), el("div", "", el("p", "", x.level ? mark(x.level) : null, ...bold(x.text, spelled(x.people, new Set(x.people)))), el("p", "sub", ...x.people.slice(0, 1).map(i => btn("lk in", () => show(i), full(i))), ...(x.docs || []).slice(0, 1).flatMap(k => [", ", btn("lk in", () => record(k), T.record_)]), x.told_by ? ". " + x.told_by : ""))); return line; }),
+      own.length ? el("p", "own", ...own.flatMap((z, n) => [n ? ", " : "", open_(z)])) : null))].filter(Boolean);
   }));
 }
 
@@ -713,6 +767,8 @@ big.onclick = e => { if (e.target === big) big.close(); };
 function record(k) { const z = DOC[k]; dialog("", el("h2", "", z.title), z.image ? (b => name_(b, T.bigger))(btn("shot", e => e.currentTarget.classList.toggle("wide"), picture(z))) : null, z.text ? el("p", "", z.text) : null, ...Object.entries(z.translation || {}).map(([k, t]) => el("div", "", el("h3", "", Object.keys(z.translation).length > 1 || k !== L.slice(0, 2) ? `${T.translation}: ${spoken(k)}` : T.translation), readable(t, z))), z.transcript ? (d => { d.open = !Object.keys(z.translation || {}).length; return d; })(el("details", "", el("summary", "", T.original + (z.language ? ` (${spoken(z.language)})` : "")), readable(z.transcript, z))) : null, el("p", "sub code", z.code), source(z)); }
 /* a shared page cannot save what visitors write, so a memory is written here, copied, and sent to whoever keeps the tree */
 const drafts = new Map();
+/* how to reach whoever keeps the tree */
+const contact = () => { const c = DATA.contact || {}, out = [["mailto:" + c.email, T.mail, c.email], ["https://www.instagram.com/" + c.instagram + "/", "Instagram", c.instagram]].filter(x => x[2]).map(([href, name, said]) => { const a = el("a", "", name); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.title = said; return a; }); return out.length ? el("span", "reach", T.write_ + ": ", ...out.flatMap((a, n) => n ? [", ", a] : [a])) : null; };
 function share(i) {
   const who = DATA.memories_to, text = el("textarea", "memo"), said = el("p", "src"), key = i || ""; said.setAttribute("role", "status"); text.rows = 10; text.setAttribute("aria-label", T.yourtext);
   text.value = drafts.get(key) || T.form(i ? [full(i), dates(i)].filter(Boolean).join(", ") : ""); text.oninput = () => { drafts.set(key, text.value); said.textContent = ""; };
@@ -720,7 +776,7 @@ function share(i) {
     let ok = false; try { await navigator.clipboard.writeText(text.value); ok = true; } catch (e) { text.focus(); text.select(); try { ok = document.execCommand("copy"); } catch (e) {} }
     said.textContent = ok ? T.copied : T.nocopy;
   }, T.copy);
-  dialog("story", el("h2", "", i ? T.memoryof(full(i)) : T.sharehow), el("p", "", T.steps(who)[0]), text, el("div", "send", copy, said), el("p", "", T.steps(who)[1]), el("p", "src", T.sharenote(who)));
+  dialog("story", el("h2", "", i ? T.memoryof(full(i)) : T.sharehow), el("p", "", T.steps(who)[0]), text, el("div", "send", copy, said), el("p", "", T.steps(who)[1]), contact() && el("p", "", contact()), el("p", "src", T.sharenote(who)));
 }
 /* ---------- one day in the family: when, where, who was there, what the weather was ---------- */
 const guests = e => (e.present || []).map(g => [g.id ? btn("lk in", () => { big.close(); show(g.id); }, full(g.id)) : g.name, g.role ? ` (${g.role})` : ""]);
@@ -819,7 +875,7 @@ let wait; addEventListener("resize", () => { under(); clearTimeout(wait); wait =
 
 /* ---------- header ---------- */
 document.querySelector("h1").textContent = DATA.title;
-document.querySelector("header nav").append(...["tree", "numbers", "check", ...(MAP.places.length || PERIOD.length ? ["places"] : [])].map(v => { const b = btn("", () => { view = v; zoom = null; picked = null; main.scrollTop_ = 0; hide(true); draw_(); main.scrollTop = 0; go(v, null); }, T[v]); b.dataset.v = v; return b; }));
+document.querySelector("header nav").append(...["tree", "numbers", ...(STORIES.length || (DATA.history || []).length || (DATA.facts || []).length ? ["history"] : []), "check", ...(MAP.places.length || PERIOD.length ? ["places"] : [])].map(v => { const b = btn("", () => { view = v; zoom = null; picked = null; main.scrollTop_ = 0; hide(true); draw_(); main.scrollTop = 0; go(v, null); }, T[v]); b.dataset.v = v; return b; }));
 find.placeholder = T.find; find.setAttribute("aria-label", T.find);
 find.oninput = find.onfocus = () => {
   const w = find.value.trim().toLowerCase(); hits.hidden = !w; if (!w) return;

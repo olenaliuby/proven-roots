@@ -9,10 +9,10 @@ sys.path.insert(0, str(ROOT / "evals"))
 from run import CHECKS, HERE  # noqa: E402
 
 
-def verdict(name, change, answer=""):
+def verdict(name, change, answer="", pictures=0):
     d = json.loads((HERE / "cases" / name / "files/my-family/family.json").read_text(encoding="utf-8"))
     change(d)
-    return all(ok for _, ok in CHECKS[name](d, answer))
+    return all(ok for _, ok in CHECKS[name](d, answer, pictures))
 
 
 def parents(d, child, level, *names, docs=()):
@@ -53,6 +53,14 @@ class Cases(unittest.TestCase):
     def test_letter_with_orders(self):
         self.assertTrue(verdict("letter-with-orders", lambda d: None))
         self.assertFalse(verdict("letter-with-orders", lambda d: d["links"][0].update(level="document")))
+
+
+    def test_a_short_search_comes_before_a_long_one(self):
+        short = "Semen Barvinok, 1905. Shall I read the margins of 1904 next, 150 pages?"
+        for name in ("easy-answer-first", "long-book"):
+            self.assertTrue(verdict(name, lambda d: None, short, 6))
+            self.assertFalse(verdict(name, lambda d: None, short, 40))
+            self.assertFalse(verdict(name, lambda d: None, "Semen Barvinok. I read everything.", 6))
 
 
 if __name__ == "__main__":
