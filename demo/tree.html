@@ -339,6 +339,12 @@ p,li,dd{text-wrap:pretty}
 figcaption>:is(b,.lk){font-size:var(--text);font-weight:500}
 .tale>summary{font-size:var(--text)}.facts-list{margin-top:0;font-size:var(--text)}
 #panel summary::after{margin-right:14px}#panel .life-list .lk{font-weight:400}#panel .x{margin-right:-30px}
+/* a couple: two cards in one frame, with rings where they meet. Children hang from the rings */
+.p.two-a{border-bottom-left-radius:0;border-bottom-right-radius:0}.p.two-b{border-top-left-radius:0;border-top-right-radius:0;margin-top:-1px;height:61px}
+.down .p{border-radius:var(--r2)}.down .p.two-a{border-top-right-radius:0;border-bottom-right-radius:0}.down .p.two-b{border-top-left-radius:0;border-bottom-left-radius:0;margin:0 0 0 -1px;height:60px;width:241px}
+.p.two-a,.p.two-b{border-color:var(--edge)}.p:is(.me,.on,:hover,:focus-visible){z-index:1}
+.tie{position:absolute;z-index:2;display:grid;place-items:center;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--card);border:1px solid var(--edge);color:var(--ink);pointer-events:none}.tie .i{width:14px;height:14px}.tie.q{border-color:var(--askline);border-style:dashed}.tie.dim{color:var(--soft)}
+.key .tie{position:static;margin:0;width:20px;height:20px}
 /* numbers */
 .top{display:flex;flex-wrap:wrap;gap:16px 56px;margin:20px 0 0}.top div{min-width:120px;color:var(--soft);font-size:var(--meta)}.top b{display:block;font:400 var(--title)/1 var(--head);color:var(--ink)}
 .facts button,.facts>div{color:var(--ink)}.facts small{margin-bottom:2px}.facts{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 32px}
@@ -372,7 +378,7 @@ const P = DATA.people, DOC = DATA.docs, ME = DATA.me, LINKS = DATA.links, KIN = 
 const WORDS = {
  en:{tree:"Tree",numbers:"Numbers",check:"Proof",find:"Name or surname",dark:"Dark theme",light:"Light theme",close:"Close",
   document:"Proven",found:"In the records",family:"Confirmed by family",likely:"Likely",question:"In question",apart:"Not linked yet",kin:"Kinship",parentsof:"parents",father:"father",mother:"mother",parent:"parent",couple:"a couple",and:"and",records:"independent records",depend:"People who depend on it",why:"Why likely, not certain",whyq:"Why in question",fits:"What fits",against:"What does not fit",missing:"What is missing",settle:"Which record would settle it",
-  parents:"Parents",siblings:"Brothers and sisters",partners:"Partners",children:"Children",docs:"Records",born:"Born",died:"Died",place:"Place in the records",living:"living",b:"born",d:"died",gaps:"What is still missing",gapsub:(n, d)=>`Out of ${n} people, ${d} have died. Select a row to see who.`,gap:{born:"No birth year",died:"Dead, no year of death",alive:"Not known whether alive",parents:"No parents",one:"Only one parent",docs:"Dead, no record yet",surname:"No surname"},view:"View",shown:"Marks",told_:"no mark: told by relatives",thin:"Little is known about this person yet. If you remember something, please tell the family.",alllife:"The whole life",original:"Original text",intro:(who, n, g)=>[`${n} people, ${g} generations.`, "Select a person to read their story."],baby:"less than a year",either:n=>n > 1 ? `${n - 1} or ${n} years` : "less than two years",theirs:x=>`Show on the tree: ${x}`,record_:"Told from the records:",told:"Told by",
+  parents:"Parents",siblings:"Brothers and sisters",partners:"Partners",couple:"Couple",children:"Children",docs:"Records",born:"Born",died:"Died",place:"Place in the records",living:"living",b:"born",d:"died",gaps:"What is still missing",gapsub:(n, d)=>`Out of ${n} people, ${d} have died. Select a row to see who.`,gap:{born:"No birth year",died:"Dead, no year of death",alive:"Not known whether alive",parents:"No parents",one:"Only one parent",docs:"Dead, no record yet",surname:"No surname"},view:"View",shown:"Marks",told_:"no mark: told by relatives",thin:"Little is known about this person yet. If you remember something, please tell the family.",alllife:"The whole life",original:"Original text",intro:(who, n, g)=>[`${n} people, ${g} generations.`, "Select a person to read their story."],baby:"less than a year",either:n=>n > 1 ? `${n - 1} or ${n} years` : "less than two years",theirs:x=>`Show on the tree: ${x}`,record_:"Told from the records:",told:"Told by",
   direct:"Ancestors",all:"Whole family",side:"Left to right",down:"Top down",circle:"Circle",time:"Timeline",closest:"Closest family",zin:"Zoom in",zout:"Zoom out",fit:"Fit the page",home:n=>`Back to ${n}`,from:"Show the tree from this person",nobody:"Nobody found. Try only a surname or a first name.",
   filters:"Filters",line:"Family line",birth:"Born",has:"Photo, records, dates",proof:"Proof",any:"Any",photo:"Has a photo",doc:"Has a record",nodate:"No dates",reset:"Reset",done:"Done",century:c=>`${c - 1}00s`,
   alive:"Living",ended:"Died",fade:"Death unknown",guess:"No years, placed roughly",wedding:"Marriage",relatives:"relatives",life:"Life",link:"Open the source",
@@ -387,7 +393,7 @@ const WORDS = {
   tabs:["Proven","Unproven","To look for"],proven:"A record states each of these relations.",unproven:"What fits, what is missing, and what single record would settle it. The link that most people depend on comes first.",todo:"The records that would settle something.",who:"Relation",what:"What to look for",whatfor:"About",kinfolk:"Family",alsoknown:"Also known",top:["people","generations","named in a record","earliest known birth"],stories:"Family stories",photos:"Photos",open:"Open questions",same:"The same reason applies to",start_:"Before and after the search",then:"Before",since:"After",startsub:d=>`Before: the family tree on ${d}. After: the same tree with what archives, online records and relatives added.`,st:{people:"People",dated:"Birth or death year known",parents:"Both parents known",weddings:"Weddings with a date",ancestors:"Direct ancestors",back:"Generations of ancestors",earliest:"Earliest birth of an ancestor",records:"Records attached"},inlaw:(r, h)=>`${h}'s ${r}`,noq:"Nothing is open here.",none:"No birth year"},
  uk:{tree:"Дерево",numbers:"Цифри",check:"Докази",find:"Ім'я або прізвище",dark:"Темна тема",light:"Світла тема",close:"Закрити",
   document:"Доведено",found:"Є в записах",family:"Підтвердила родина",likely:"Ймовірно",question:"Під питанням",apart:"Ще не пов'язані",kin:"Спорідненість",parentsof:"батьки",father:"батько",mother:"мати",parent:"один із батьків",couple:"подружжя",and:"і",records:"незалежних записів",depend:"Від цього залежать",why:"Чому ймовірно, а не точно",whyq:"Чому під питанням",fits:"Що збігається",against:"Що не збігається",missing:"Чого бракує",settle:"Який запис це вирішить",
-  parents:"Батьки",siblings:"Брати й сестри",partners:"Подружжя",children:"Діти",docs:"Записи",born:"Народження",died:"Смерть",place:"Місце в записах",living:"живе",b:"нар.",d:"пом.",gaps:"Чого ще бракує",gapsub:(n, d)=>`Усього людей: ${n}. Померли: ${d}. Оберіть рядок, щоб побачити, хто це.`,gap:{born:"Немає року народження",died:"Померли, рік невідомий",alive:"Невідомо, чи живі",parents:"Немає батьків",one:"Відомий один із батьків",docs:"Померли, запису ще немає",surname:"Немає прізвища"},view:"Вигляд",shown:"Позначки",told_:"без позначки: зі слів родини",thin:"Про цю людину ще мало відомо. Якщо ви щось пам'ятаєте, розкажіть рідним.",alllife:"Усе життя",original:"Текст оригіналу",intro:(who, n, g)=>[`${n} ${plural(n, "людина", "людини", "людей")}, ${g} ${plural(g, "покоління", "покоління", "поколінь")}.`, "Натисніть на людину, щоб прочитати її історію."],baby:"менше року",either:n=>n > 1 ? `${n - 1} або ${n} ${plural(n, "рік", "роки", "років")}` : "менше двох років",theirs:x=>`Показати на дереві: ${x}`,record_:"За документами:",told:"Розповідь",
+  parents:"Батьки",siblings:"Брати й сестри",partners:"Подружжя",couple:"Пара",children:"Діти",docs:"Записи",born:"Народження",died:"Смерть",place:"Місце в записах",living:"живе",b:"нар.",d:"пом.",gaps:"Чого ще бракує",gapsub:(n, d)=>`Усього людей: ${n}. Померли: ${d}. Оберіть рядок, щоб побачити, хто це.`,gap:{born:"Немає року народження",died:"Померли, рік невідомий",alive:"Невідомо, чи живі",parents:"Немає батьків",one:"Відомий один із батьків",docs:"Померли, запису ще немає",surname:"Немає прізвища"},view:"Вигляд",shown:"Позначки",told_:"без позначки: зі слів родини",thin:"Про цю людину ще мало відомо. Якщо ви щось пам'ятаєте, розкажіть рідним.",alllife:"Усе життя",original:"Текст оригіналу",intro:(who, n, g)=>[`${n} ${plural(n, "людина", "людини", "людей")}, ${g} ${plural(g, "покоління", "покоління", "поколінь")}.`, "Натисніть на людину, щоб прочитати її історію."],baby:"менше року",either:n=>n > 1 ? `${n - 1} або ${n} ${plural(n, "рік", "роки", "років")}` : "менше двох років",theirs:x=>`Показати на дереві: ${x}`,record_:"За документами:",told:"Розповідь",
   direct:"Предки",all:"Уся родина",side:"Вшир",down:"Згори вниз",circle:"Коло",time:"Часова шкала",closest:"Найближчі",zin:"Збільшити",zout:"Зменшити",fit:"Показати все",home:n=>`Повернутися до початку: ${n}`,from:"Показати дерево від цієї людини",nobody:"Нікого не знайдено. Спробуйте лише прізвище або ім'я.",
   filters:"Фільтри",line:"Рід",birth:"Народження",has:"Фото, записи, дати",proof:"Доказ",any:"Усі",photo:"Є фото",doc:"Є запис",nodate:"Без дат",reset:"Скинути",done:"Готово",century:c=>`${c} століття`,
   alive:"Живі",ended:"Померли",fade:"Рік смерті невідомий",guess:"Без років, приблизно",wedding:"Шлюб",relatives:"родичів",life:"Життя",link:"Відкрити джерело",
@@ -410,7 +416,7 @@ const press = (b, on) => { b.setAttribute("aria-pressed", !!on); return b; };
 const name_ = (b, text) => { b.setAttribute("aria-label", text); b.title = text; return b; };
 const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, at, ...kids) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); n.append(...kids); return n; };
-const ICON = {document:"M4 9.5l3.5 3.5L14 5.5",likely:"M3.500 10.500c1.800-3.200 3.700-3.200 5.500-1.500s3.700 1.700 5.500-1.500",x:"M4 4l10 10M14 4L4 14",moon:"M14.5 11A6.5 6.5 0 0 1 7 3.5 6.5 6.5 0 1 0 14.5 11z",plus:"M9 3.5v11M3.5 9h11",minus:"M3.5 9h11",whole:"M7 3H3v4M11 3h4v4M7 15H3v-4M11 15h4v-4",sun:"M9 5.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4M9 1.5v1.6M9 14.9v1.6M1.5 9h1.6M14.9 9h1.6M3.7 3.7l1.1 1.1M13.2 13.2l1.1 1.1M3.700 14.300l1.100-1.100M13.200 4.800l1.100-1.100",filter:"M3 5h12M5.500 9h7M7.500 13h3",next:"M7 4l5 5-5 5",back:"M11 4L6 9l5 5",
+const ICON = {rings:"M6 4.6a4.400 4.400 0 1 0 0 8.800a4.400 4.400 0 1 0 0-8.800M12 4.600a4.400 4.400 0 1 0 0 8.800a4.400 4.400 0 1 0 0-8.800",document:"M4 9.5l3.5 3.5L14 5.5",likely:"M3.500 10.500c1.800-3.200 3.700-3.200 5.500-1.500s3.700 1.700 5.500-1.500",x:"M4 4l10 10M14 4L4 14",moon:"M14.5 11A6.5 6.5 0 0 1 7 3.5 6.5 6.5 0 1 0 14.5 11z",plus:"M9 3.5v11M3.5 9h11",minus:"M3.5 9h11",whole:"M7 3H3v4M11 3h4v4M7 15H3v-4M11 15h4v-4",sun:"M9 5.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4M9 1.5v1.6M9 14.9v1.6M1.5 9h1.6M14.9 9h1.6M3.7 3.7l1.1 1.1M13.2 13.2l1.1 1.1M3.700 14.300l1.100-1.100M13.200 4.800l1.100-1.100",filter:"M3 5h12M5.500 9h7M7.500 13h3",next:"M7 4l5 5-5 5",back:"M11 4L6 9l5 5",
  side:"M2.500 7h4v4h-4zM11.500 2.500h4v4h-4zM11.500 11.500h4v4h-4zM6.500 9H9M11.500 4.500H9v9h2.500",down:"M7 2.500h4v4H7zM2.500 11.500h4v4h-4zM11.500 11.500h4v4h-4zM9 6.500V9M4.500 11.500V9h9v2.500",circle:"M9 2.500a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M9 6.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M9 2.500v4M9 11.500v4",time:"M2.500 5h7M6 9h7M9 13h6.500"};
 const icon = k => sv("svg", {viewBox: "0 0 18 18", class: "i", "aria-hidden": "true"}, sv("path", {d: ICON[k]}));
 /* only three marks: proven, likely, in question. A person confirmed by relatives has none */
@@ -594,6 +600,20 @@ function arrange(items, gapV) { /* items: {id, col, size, ties: [[other, my offs
   return Math.max(...items.map(k => k.v + k.size));
 }
 
+/* partners in one column become one block, so a couple is a single double card. Someone with two partners stands between them. NEXT tells who touches whom */
+let NEXT = new Map();
+function couples(items, size, gapV) {
+  const at = new Map(items.map(k => [k.id, k])), unit = new Map(), units = [];
+  for (const k of items) {
+    if (unit.has(k.id)) continue;
+    const with_ = i => partners(i).filter(j => at.has(j) && at.get(j).col === k.col && !unit.has(j)), group = [k.id]; for (const i of group) with_(i).forEach(j => { if (!group.includes(j)) group.push(j); });
+    const ends = group.filter(i => with_(i).length < 2), of = [], go = i => { of.push(i); const j = with_(i).filter(j => !of.includes(j)).sort((a, b) => with_(b).length - with_(a).length)[0]; if (j) go(j); }; go(ends.includes(k.id) ? k.id : ends[0] || k.id); group.forEach(i => { if (!of.includes(i)) of.push(i); });
+    const u = {id: "u" + k.id, col: k.col, of, size: of.length * size}; of.forEach((i, n) => { unit.set(i, [u, n * size]); const j = of[n + 1]; if (j && partners(i).includes(j)) NEXT.set(i, j); }); units.push(u);
+  }
+  units.forEach(u => { u.ties = u.of.flatMap((i, n) => at.get(i).ties.filter(t => unit.has(t[0]) && unit.get(t[0])[0] !== u).map(([j]) => [unit.get(j)[0].id, n * size, unit.get(j)[1]])); });
+  const tall = arrange(units, gapV); items.forEach(k => { const [u, d] = unit.get(k.id); k.v = u.v + d; }); return tall;
+}
+
 /* ---------- the drawing area ---------- */
 const TW = 240, TH = 60;
 let boxes = [];
@@ -649,24 +669,24 @@ const curve = (pt, u1, v1, m, u2, v2) => { const r = 7, s = Math.sign(v2 - v1) |
 
 /* a first name alone says little, so the card adds whose child or partner it is */
 let road = [];
-const around = i => /\s/.test(P[i].name) ? "" : parents(i).length ? `${T.parents}: ${parents(i).map(j => P[j].name.split(" ")[0]).join(", ")}` : partners(i).length ? `${T.partners}: ${P[partners(i)[0]].name.split(" ")[0]}` : "";
+const around = i => /\s/.test(P[i].name) ? "" : parents(i).length ? `${T.parents}: ${parents(i).map(j => P[j].name.split(" ")[0]).join(", ")}` : partners(i).length && !NEXT.has(i) && ![...NEXT.values()].includes(i) ? `${T.partners}: ${P[partners(i)[0]].name.split(" ")[0]}` : "";
 function card(i, x, y, more) {
   const on = road, b = btn("p" + tint(i) + (unsure(i) ? " q" : "") + (i === root ? " me" : "") + (i === current ? " on" : current && !on.includes(i) ? " off" : "") + (more ? " kids" : "") + dim(i), () => show(i, b), face(i), el("span", "", el("b", "", full(i)), el("small", "", datesAge(i) || around(i))), marks(i));
   b.style.left = x + "px"; b.style.top = y + "px"; if (i === current) b.setAttribute("aria-current", "true"); b.dataset.id = i; b.title = `${full(i)}. ${relation(i)}. ${T[sure(i)] || ""}`; return b;
 }
 /* cards: u runs from the starting person to the ancestors, v runs across. Sideways and top down only swap the two */
 function cards(plane) {
-  const flat = layout === "side", SU = flat ? TW : TH, SV = flat ? TH : TW, GAPU = 48, GAPV = flat ? 11 : 18, place = new Map(), wires = [], more = [], bands = [];
+  const flat = layout === "side", SU = flat ? TW : TH, SV = flat ? TH : TW, GAPU = 56, GAPV = flat ? 18 : 28, place = new Map(), wires = [], more = [], bands = []; NEXT = new Map();
   let across, deep;
   if (scope === "all") {
-    const mums = parents(root), close = uniq([...mums.slice(0, 1).flatMap(p => [...parents(p), p]), ...CORE, ...mums.slice(1).flatMap(p => [p, ...parents(p)])]), seq = order(), ring = Math.min(...GEN.values()), parts = LINES.map((l, n) => ({n, name: l.name, of: seq.filter(i => i && LINE.get(i) === n && !folded(i) && !close.includes(i))})), cut = parents(root).slice(0, 1).map(p => new Set(parents(p).map(j => LINE.get(j))).size || 1)[0] || 0;
+    const mums = parents(root), other = p => partners(p).filter(j => !folded(j)), close = uniq([...mums.slice(0, 1).flatMap(p => [...parents(p), ...other(p).filter(j => !mums.includes(j)), p]), ...CORE, ...mums.slice(1).flatMap(p => [p, ...other(p), ...parents(p)])]), seq = order(), ring = Math.min(...GEN.values()), parts = LINES.map((l, n) => ({n, name: l.name, of: seq.filter(i => i && LINE.get(i) === n && !folded(i) && !close.includes(i))})), cut = parents(root).slice(0, 1).map(p => new Set(parents(p).map(j => LINE.get(j))).size || 1)[0] || 0;
     /* parents and grandparents stand beside the starting person, so the first screen shows a family. The lines above the closest family are turned over, so that both parents end up beside it */
     parts.slice(0, cut).forEach(g => g.of.reverse());
     parts.splice(cut, 0, {n: null, name: T.closest, of: close});
     let top = 0; const HEAD = 38;
     for (const g of parts.filter(g => g.of.length)) {
       const its = new Set(g.of), items = g.of.map(i => ({id: i, col: GEN.get(i) - ring, size: SV, ties: near(i).filter(j => its.has(j) && GEN.get(j) !== GEN.get(i)).map(j => [j, 0, 0])}));
-      const tall = arrange(items, GAPV); items.forEach(k => place.set(k.id, {u: 24 + k.col * (SU + GAPU), v: top + HEAD + 8 + k.v})); bands.push([g, top, HEAD + 8 + tall + 22]); top += HEAD + tall + 30;
+      const tall = couples(items, SV, GAPV); items.forEach(k => place.set(k.id, {u: 24 + k.col * (SU + GAPU), v: top + HEAD + 8 + k.v})); bands.push([g, top, HEAD + 8 + tall + 22]); top += HEAD + tall + 30;
     }
     across = top; deep = Math.max(...[...place.values()].map(p => p.u)) + SU + 30;
   } else {
@@ -681,25 +701,33 @@ function cards(plane) {
       items.push({id: i, col: depth, size: SV, ties: near(i).filter(j => line.has(j)).map(j => [j, 0, 0])}); spread(i, depth); mine.slice(n).forEach(p => walk(p, depth + 1));
     };
     walk(root, 0); const low = Math.min(...items.map(k => k.col)); items.forEach(k => { k.col -= low; }); const col = new Map(items.map(k => [k.id, k.col])); items.forEach(k => { k.ties = k.ties.filter(t => col.has(t[0]) && col.get(t[0]) !== k.col); });
-    across = arrange(items, GAPV) + 70; items.forEach(k => place.set(k.id, {u: 24 + k.col * (SU + GAPU), v: 20 + k.v, side: k.side})); deep = Math.max(...[...place.values()].map(p => p.u)) + SU + 40;
+    across = couples(items, SV, GAPV) + 70; items.forEach(k => place.set(k.id, {u: 24 + k.col * (SU + GAPU), v: 20 + k.v, side: k.side})); deep = Math.max(...[...place.values()].map(p => p.u)) + SU + 40;
   }
   const spot = i => { const p = place.get(i); return flat ? [p.u, p.v] : [p.v + 16, deep - p.u - TH]; };
   plane.style.width = (flat ? deep : across + 32) + "px"; plane.style.height = (flat ? across + 60 : deep + 40) + "px";
   for (const [g, a, size] of bands) { const b = el("div", "band" + (bands.findIndex(x => x[0] === g) % 2 ? " alt" : "")), h = el("h2", "bname" + (g.n == null ? "" : " l" + g.n % 5), el("span", "dot"), g.name); Object.assign(b.style, flat ? {left: 0, right: 0, top: a + "px", height: size + "px", borderTopWidth: "1px"} : {top: 0, bottom: 0, left: a + 8 + "px", width: size + "px", borderLeftWidth: "1px"}); Object.assign(h.style, flat ? {left: "24px", top: a + 9 + "px"} : {left: a + 24 + "px", top: "10px"}); plane.append(b, h); }
-  for (const [c] of place) for (const p of parents(c)) if (place.has(p)) wires.push([c, p, "up"]);
-  for (const [i] of place) for (const j of partners(i)) if (i < j && place.has(j) && place.get(i).u === place.get(j).u && !children(i).some(k => parents(k).includes(j) && place.has(k) && place.get(k).u < place.get(i).u)) wires.push([i, j, "pair"]);
+  /* one line from a couple to each child. Two lines only when one of the two parents is not proven */
+  const pair = (i, j) => NEXT.get(i) === j || NEXT.get(j) === i;
+  for (const [c] of place) { const up = parents(c).filter(p => place.has(p)), [p, q] = up; if (up.length === 2 && pair(p, q) && (between(c, p) === "question") === (between(c, q) === "question")) wires.push([c, p, "up", q]); else up.forEach(p => wires.push([c, p, "up"])); }
+  for (const [i] of place) for (const j of partners(i)) if (i < j && place.has(j) && place.get(i).u === place.get(j).u && !pair(i, j)) wires.push([i, j, "pair"]);
   for (const [i] of place) for (const j of told(i)) if (i < j && place.has(j) && place.get(i).u === place.get(j).u && !parents(i).some(p => place.has(p) && parents(j).includes(p))) wires.push([i, j, "pair"]);
-  const svg = sv("svg", {class: "w", width: "100%", height: "100%", "aria-hidden": "true"}), on = new Set(current ? pathTo(current) : []), lit = w => on.has(w[0]) && on.has(w[1]);
+  const svg = sv("svg", {class: "w", width: "100%", height: "100%", "aria-hidden": "true"}), on = new Set(current ? pathTo(current) : []), lit = w => on.has(w[0]) && (on.has(w[1]) || on.has(w[3]));
+  /* lines of different families never share the same upright */
+  const end = w => (place.get(w[1]).v + place.get(w[3] || w[1]).v + SV) / 2, lane = new Map(), runs = new Map();
+  for (const w of wires) if (w[2] === "up" && place.get(w[0]).u !== place.get(w[1]).u) { const A = place.get(w[0]), B = place.get(w[1]), gapAt = Math.max(A.u, B.u), key = [w[1], w[3] || ""].sort().join("+") + "@" + gapAt, v = [A.v + SV / 2, end(w)]; if (!runs.has(key)) runs.set(key, {key, gapAt, a: Infinity, b: -Infinity}); const r = runs.get(key); r.a = Math.min(r.a, ...v); r.b = Math.max(r.b, ...v); w.run = key; }
+  for (const g of new Set([...runs.values()].map(r => r.gapAt))) { const its = [...runs.values()].filter(r => r.gapAt === g && r.b - r.a > 2).sort((x, y) => x.a - y.a), ends = []; its.forEach(r => { let n = ends.findIndex(e => e < r.a - 4); if (n < 0) n = ends.length; ends[n] = r.b; r.n = n; }); const step = Math.min(8, 26 / Math.max(1, ends.length - 1)); its.forEach(r => lane.set(r.key, (r.n - (ends.length - 1) / 2) * step)); }
   const pt = (u, v) => flat ? `${u} ${v}` : `${v + 16} ${deep - u}`;
   for (const w of wires.sort((x, y) => lit(x) - lit(y))) {
-    const [a, b, kind] = w, A = place.get(a), B = place.get(b), v1 = A.v + SV / 2, v2 = B.v + SV / 2; let d;
+    const [a, b, kind] = w, A = place.get(a), B = place.get(b), v1 = A.v + SV / 2, v2 = kind === "up" ? end(w) : B.v + SV / 2, off = lane.get(w.run) || 0; let d;
     if (kind === "pair" || A.u === B.u) d = curve(pt, A.u, v1, A.u - (kind === "pair" ? 18 : 9), B.u, v2);
-    else { const far = B.u > A.u, u1 = far ? A.u + SU : A.u, u2 = far ? B.u : B.u + SU; d = curve(pt, u1, v1, far ? u2 - GAPU / 2 : u1 - GAPU / 2, u2, v2); }
+    else { const far = B.u > A.u, u1 = far ? A.u + SU : A.u, u2 = far ? B.u : B.u + SU; d = curve(pt, u1, v1, (far ? u2 : u1) - GAPU / 2 + off, u2, v2); }
     svg.append(sv("path", {d, class: (between(a, b) === "question" ? "q " : "") + (lit(w) ? "on" : "")}));
   }
   plane.append(svg);
   const has = new Set(more.map(m => m[0]));
-  for (const [i, at] of place) { const [x, y] = spot(i), b = card(i, x, y, has.has(i)); if (at.side) b.classList.add("side"); plane.append(b); boxes.push([x, y, TW, TH, tint(i).trim()]); }
+  for (const [i, at] of place) { const [x, y] = spot(i), b = card(i, x, y, has.has(i)); if (at.side) b.classList.add("side"); if (NEXT.has(i)) b.classList.add("two-a"); if ([...NEXT.values()].includes(i)) b.classList.add("two-b"); plane.append(b); boxes.push([x, y, TW, TH, tint(i).trim()]); }
+  plane.classList.toggle("down", !flat);
+  for (const [i, j] of NEXT) { const A = place.get(i), v = A.v + SV, t = el("span", "tie" + (between(i, j) === "question" ? " q" : "") + dim(i), icon("rings")), x = flat ? A.u : v + 16, y = flat ? v : deep - A.u; t.style.left = x + "px"; t.style.top = y + "px"; t.title = `${T.couple}: ${full(i)}, ${full(j)}`; plane.append(t); }
   for (const [i, n] of more) { const b = btn("more", () => { open.has(i) ? open.delete(i) : open.add(i); still(i); }, open.has(i) ? "–" : `+${n}`), [x, y] = spot(i); name_(b, `${full(i)}: ${n} ${T.relatives}`); b.dataset.of = i; b.setAttribute("aria-expanded", open.has(i)); b.style.left = x + TW - 48 + "px"; b.style.top = y + TH - 32 + "px"; plane.append(b); }
 }
 /* circle: each family line has its own sector, each generation its own ring, each person their own angle */
@@ -799,7 +827,7 @@ const VIEW = {
     canvas({side: cards, down: cards, circle, time}[layout], T.tree);
   },
   numbers, check};
-const marks_ = full_ => el("div", "key", ...["document", "likely", "question"].map(k => el("span", "", mark(k), k === "document" ? T.found : T[k])), full_ ? el("span", "", T.told_) : null);
+const marks_ = full_ => el("div", "key", layout === "side" || layout === "down" ? el("span", "", el("span", "tie", icon("rings")), T.couple) : null, ...["document", "likely", "question"].map(k => el("span", "", mark(k), k === "document" ? T.found : T[k])), full_ ? el("span", "", T.told_) : null);
 
 /* ---------- numbers ---------- */
 const links = a => el("p", "", ...a.map(i => btn("lk", () => show(i), full(i))));
