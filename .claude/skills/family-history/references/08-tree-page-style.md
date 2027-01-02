@@ -91,6 +91,10 @@ Pressing something must not move anything else. The panel opens under the header
 
 One grid holds every page: four columns with a `--gap` of 48px, and two on a tablet. Halves take two columns each, a wide chart takes three, and a phone has one. New blocks start on one of these lines. Everything pressed in a row is 44px tall.
 
+Lines between cards cross as little as the layout allows. Where two families still cross, the line that goes sideways is broken for a moment, so a crossing never looks like a join. The gold path is never broken.
+
+While a mark, century or proof filter is on, people who match get a dark frame, and everyone else loses theirs: cards, couple frames, rings and lines all fade together. A slightly lighter card is not enough to find twelve people among hundreds.
+
 Eight named sizes, and no others. Text: `--small` 13 (years, counts, marks), `--meta` 14 (buttons, notes, sources), `--text` 16 (everything that is read), `--lead` 18 (a person's summary, questions). Headings: `--item` 24 (a year in the timeline, an answer on the phone), `--sect` 30, `--sheet` 38 (a record or story), `--title` 52. The headings get smaller on the phone, the text does not. Only the tree seen from afar has its own sizes, because it is drawn scaled. Use the name, never a number. If a name does not fit, make the card wider, not the text smaller.
 
 ## Layout
