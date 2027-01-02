@@ -85,6 +85,10 @@ Black is a finished life and green runs to today. A bar fades out when the year 
 
 Pressing something must not move anything else. The panel opens under the header and over the page, the path to a person lies on top of the drawing, the filter count sits on the corner of its button, and a chosen button changes colour but not weight. Pictures keep their place while they load. To check, note where every control is, press each one, and compare.
 
+## Type sizes
+
+Eight named sizes, and no others. Text: `--small` 13 (years, counts, marks), `--meta` 14 (buttons, notes, sources), `--text` 16 (everything that is read), `--lead` 18 (a person's summary, questions). Headings: `--item` 24 (a year in the timeline, an answer on the phone), `--sect` 30, `--sheet` 38 (a record or story), `--title` 52. The headings get smaller on the phone, the text does not. Only the tree seen from afar has its own sizes, because it is drawn scaled. Use the name, never a number. If a name does not fit, make the card wider, not the text smaller.
+
 ## Layout
 
 Every page starts on the line of the header. What belongs together stands side by side on a wide screen: before and after the search with the ancestors found, births with lifespans, women's names with men's. On a phone they follow each other. A new page or list opens at its top. With a person open, the controls under the panel are hidden instead of cut in half.
