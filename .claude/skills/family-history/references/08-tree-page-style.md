@@ -53,7 +53,7 @@ For another alphabet, check that both fonts contain it, or replace them.
 - One line runs from the rings to each child. Two lines appear only when one of the two parents is not proven.
 - Lines of different families never share the same upright.
 - Lines leave the middle of a card, turn once with a small curve, and enter the middle of the next.
-- Two separate facts, each with its own mark. A tick means that a record names the person. A wave or a question mark tells how sure the kinship is. Someone can have both. A person known only from relatives has none. Colour is never the only sign.
+- Two separate facts, each with its own mark. A written sheet means that a record names the person. A wave or a question mark tells how sure the kinship is. Someone can have both. A person known only from relatives has none. The same sheet crossed out stands beside them when relatives confirmed the parents of someone found in the records, or `told_by` names who confirmed it, and no record names either parent yet. Colour is never the only sign. All marks share one 16px box, one line weight and one grey, and only the question mark is amber. The legend is also a filter: pressing a mark leaves its people lit, dims the rest and shows how many there are.
 - Under the name are the years and the age at death. "~" means that a date is not exact.
 - "+4" on a card means four relatives are folded there. One press opens them in place.
 - Flat paper and white cards. Shadows only on things that lie above the page: search results, filters, a record.
@@ -88,6 +88,8 @@ Black is a finished life and green runs to today. A bar fades out when the year 
 Pressing something must not move anything else. The panel opens under the header and over the page, the path to a person lies on top of the drawing, the filter count sits on the corner of its button, and a chosen button changes colour but not weight. Pictures keep their place while they load. To check, note where every control is, press each one, and compare.
 
 ## Type sizes
+
+One grid holds every page: four columns with a `--gap` of 48px, and two on a tablet. Halves take two columns each, a wide chart takes three, and a phone has one. New blocks start on one of these lines. Everything pressed in a row is 44px tall.
 
 Eight named sizes, and no others. Text: `--small` 13 (years, counts, marks), `--meta` 14 (buttons, notes, sources), `--text` 16 (everything that is read), `--lead` 18 (a person's summary, questions). Headings: `--item` 24 (a year in the timeline, an answer on the phone), `--sect` 30, `--sheet` 38 (a record or story), `--title` 52. The headings get smaller on the phone, the text does not. Only the tree seen from afar has its own sizes, because it is drawn scaled. Use the name, never a number. If a name does not fit, make the card wider, not the text smaller.
 

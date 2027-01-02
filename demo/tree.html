@@ -34,6 +34,7 @@
   --mono: "JetBrains Mono",ui-monospace,Menlo,monospace;
   --item: 24px;
   --sheet: 38px;
+  --gap: 48px;
   --small: 13px;
   --meta: 14px;
   --text: 16px;
@@ -370,20 +371,8 @@ main.full { overflow: hidden; }
   object-fit: cover;
   background: var(--track);
 }
-.mk {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  flex: none;
-  border-radius: 3px;
-  font: 500 var(--small)/1 var(--mono);
-}
-.mk .i {
-  width: 15px;
-  height: 15px;
-  stroke-width: 2;
-}
+.mk { display: grid; place-items: center; width: 16px; height: 16px; flex: none; color: var(--soft); }
+.mk .i, .key .tie .i { width: 16px; height: 16px; stroke-width: 1.6; }
 .p>.mk { position: absolute; }
 .p.me { border-color: var(--ink); }
 .p.on {
@@ -957,13 +946,8 @@ nav button[aria-current=page]::before {
 }
 .p:has(>.mk)>span:not(.mk) { padding-right: 14px; }
 .p:has(.av)::before { display: none; }
-.mk.likely { border: 0; color: var(--edge); }
-.mk.document { color: var(--soft); }
-.mk.question {
-  background: #fdf0cc;
-  color: #7a5200;
-  border: 1px solid var(--askline);
-}
+
+.mk.question { color: var(--ask); }
 .p.q { border-style: solid; border-color: var(--askline); }
 .p.on .mk { color: inherit; }
 .p.on small { color: inherit; }
@@ -1063,13 +1047,10 @@ blockquote {
   display: flex;
   gap: 3px;
 }
-.mks .mk {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-}
+
 .p:has(>.mks)>span:not(.mks) { padding-right: 16px; }
 .p:has(>.mks .mk+.mk)>span:not(.mks) { padding-right: 34px; }
+.p:has(>.mks .mk+.mk+.mk)>span:not(.mks) { padding-right: 52px; }
 .intro {
   flex: none;
   margin: 0;
@@ -1108,10 +1089,17 @@ blockquote {
 #fil select { font-size: var(--text); }
 #fil .key {
   display: grid;
-  gap: 8px;
+  gap: 0;
   margin: 16px 0 0;
   white-space: normal;
 }
+.key .fam { gap: 7px; }
+.key .fam:not([aria-pressed=true]) { color: inherit; }
+.key .fam[aria-pressed=true] :is(.mk,.tie) { color: inherit; }
+#fil:popover-open { display: grid; grid-template-columns: 1fr 1fr; align-items: end; column-gap: 12px; max-height: calc(100dvh - 24px); overflow-y: auto; }
+#fil>div { grid-column: 1/-1; }
+#fil .key .fam { justify-self: start; margin-left: -9px; }
+#fil .key>span { padding-left: 23px; }
 @media (min-width:1000px) {
   body.o #stage { margin-right: 460px; }
   body.o #mini { display: none; }
@@ -1287,7 +1275,7 @@ p, li, dd { text-wrap: pretty; }
 }
 .seg.quiet button { padding: 0 12px; }
 .seg.quiet button[aria-pressed=true] { background: var(--track); color: var(--ink); }
-.key { gap: 4px 16px; font-size: var(--small); }
+.key { gap: 4px 16px; font-size: var(--meta); }
 .p b, .life b {
   font-size: var(--text);
   font-weight: 500;
@@ -1406,12 +1394,7 @@ figcaption>:is(b,.lk) { font-size: var(--text); font-weight: 500; }
 .tie .i { width: 14px; height: 14px; }
 .tie.q { border-color: var(--askline); border-style: dashed; }
 .tie.dim { color: var(--soft); }
-.key .tie {
-  position: static;
-  margin: 0;
-  width: 20px;
-  height: 20px;
-}
+.key .tie { position: static; margin: 0; width: 16px; height: 16px; border: 0; background: none; color: var(--soft); }
 
 /* many people at once. From afar a card is its first name on the colour of its line, and further away only the colour */
 .mid .p, .far .p { background: color-mix(in srgb,var(--c,var(--edge)) 14%,var(--card)); }
@@ -1535,10 +1518,13 @@ nav button[aria-current=page],
   border-bottom: 1px solid var(--rule);
 }
 #stage:has(.path) .axis { top: 54px; }
-.strip { padding-bottom: 10px; flex-wrap: nowrap; }
+.strip { padding-bottom: 10px; flex-wrap: wrap; justify-content: space-between; }
+.strip .key { margin: 0; gap: 0; flex: 1 0 100%; }
+.strip .key>span { min-height: 34px; margin: 0 16px 0 9px; }
 .fams {
   flex-wrap: nowrap;
   min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -1561,6 +1547,8 @@ main:not(.full), #panel { scrollbar-gutter: stable; }
   border-radius: 0;
 }
 .rel button:last-child { border-bottom: 0; }
+/* names stand on one line, with a portrait or without */
+:is(.rel:has(.av),.rel:has(.av)+.fold .rel) button:not(:has(.av)) { padding-left: 44px; }
 .rel button:hover b { text-decoration: underline; text-underline-offset: 4px; }
 
 /* numbers */
@@ -1581,7 +1569,6 @@ main:not(.full), #panel { scrollbar-gutter: stable; }
   color: var(--ink);
 }
 .facts small { margin-bottom: 2px; }
-.facts { grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 0 32px; }
 .ba td { white-space: nowrap; }
 .ba :is(th,td)+td, .ba :is(th,td)+th { padding-left: 18px; }
 .ba .about { font-size: var(--meta); font-weight: 400; }
@@ -1771,14 +1758,33 @@ td .lk { font-weight: 400; }
 .two>div { min-width: 0; }
 .two .hb { grid-template-columns: 116px 1fr 48px; }
 .halves .hb { grid-template-columns: minmax(0,176px) 1fr 52px; }
+/* one grid for every page: four columns with the same gap, two of them on a tablet. Halves take two columns each, a wide chart takes three */
+:is(.top,.facts,.tri) { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); column-gap: var(--gap); }
+.two, .where { column-gap: var(--gap); }
 @media (min-width:1100px) {
-  .lead_ { grid-template-columns: 2.2fr 1fr; }
+  .lead_ { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .lead_>:first-child { grid-column: span 3; }
 }
 @media (max-width:1099px) {
+  :is(.top,.facts,.tri) { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .halves, .lead_ { display: block; }
 }
+@media (max-width:700px) { .tri { grid-template-columns: 1fr; } }
+@media (min-width:701px) {
+  .grpd table { table-layout: fixed; }
+  .grpd :is(th,td) { width: 50%; }
+  .grpd :is(th,td)+:is(th,td) { padding-left: calc(var(--gap)/2); }
+  /* label, number and words each keep their own line across the row, even when a label takes two */
+  .facts button, .facts>div { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-self: stretch; align-items: start; }
+  .facts small:first-child { align-self: end; }
+}
+/* everything you press in a row is 44px tall; the switch keeps its frame inside that */
+.seg:not(.quiet) { height: 44px; }
+.seg:not(.quiet) button { position: relative; height: 38px; min-height: 0; }
+.seg:not(.quiet) button::after { content: ""; position: absolute; inset: -3px 0; }
+#q, #fil select { height: 44px; }
 @media (min-width:1000px) {
-  body.o .bar .push, body.o .key { visibility: hidden; }
+  body.o .bar .push { visibility: hidden; }
 }
 
 /* much to read: short lines first, the rest on a press */
@@ -1906,7 +1912,7 @@ td .lk { font-weight: 400; }
 }
 
 /* ---------- places ---------- */
-.where { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 24px 48px; align-items: start; }
+.where { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); row-gap: 24px; align-items: start; }
 .where h3 { margin: 0 0 8px; }
 .where .seg { margin-bottom: 12px; }
 .map { position: relative; border: 1px solid var(--rule); border-radius: var(--r2); overflow: hidden; background: var(--card); }
@@ -1952,7 +1958,7 @@ const P = DATA.people, DOC = DATA.docs, ME = DATA.me, LINKS = DATA.links, KIN = 
 const WORDS = {
  en:{tree:"Tree",numbers:"Numbers",check:"Proof",places:"Places",wherefrom:"Where the family comes from",oldmap:"Old map",todaymap:"Today's map",pickplace:"Select a place to see who lived there and how it looked.",
   here:(a, b) => [a ? `Born here: ${a}` : "", b ? `${a ? "named" : "Named"} in records from here: ${b}` : ""].filter(Boolean).join(", "),everyone:n=>`All ${n} people`,onmap:"On the map",theirtime:"How people lived then",notours:"These are not our relatives. They are real photographs from the same region and the same years.",photoby:"Photograph",fromsource:"Where the picture comes from",find:"Name or surname",dark:"Dark theme",light:"Light theme",close:"Close",
-  document:"Proven",found:"In the records",family:"Confirmed by family",likely:"Likely",question:"In question",apart:"Not linked yet",kin:"Kinship",parentsof:"parents",father:"father",mother:"mother",parent:"parent",couple:"a couple",and:"and",records:"independent records",depend:"People who depend on it",why:"Why likely, not certain",whyq:"Why in question",fits:"What fits",against:"What does not fit",missing:"What is missing",settle:"Which record would settle it",
+  document:"Proven",found:"In the records",nodoc:"Parents not documented",nodoc_:"Parents confirmed by family, no document names them yet",family:"Confirmed by family",likely:"Likely",question:"In question",apart:"Not linked yet",kin:"Kinship",parentsof:"parents",father:"father",mother:"mother",parent:"parent",couple:"a couple",and:"and",records:"independent records",depend:"People who depend on it",why:"Why likely, not certain",whyq:"Why in question",fits:"What fits",against:"What does not fit",missing:"What is missing",settle:"Which record would settle it",
   parents:"Parents",siblings:"Brothers and sisters",partners:"Partners",couple:"Couple",approx:d=>`roughly ${d}s`,approxwhy:t=>`Born ${t}. Worked out from the years of relatives, not from a record.`,children:"Children",docs:"Records",born:"Born",died:"Died",place:"Place in the records",living:"living",b:"born",d:"died",gaps:"What is still missing",gapsub:(n, d)=>`Out of ${n} people, ${d} have died. Select a row to see who.`,gap:{born:"No birth year",died:"Dead, no year of death",alive:"Not known whether alive",parents:"No parents",one:"Only one parent",docs:"Dead, no record yet",surname:"No surname"},view:"View",shown:"Marks",told_:"no mark: told by relatives",thin:"Little is known about this person yet. If you remember something, please tell the family.",alllife:"The whole life",original:"Original text",intro:(who, n, g)=>[`${n} people, ${g} generations.`, "Select a person to read their story."],baby:"less than a year",either:n=>n > 1 ? `${n - 1} or ${n} years` : "less than two years",record_:"Told from the records:",told:"Told by",
   direct:"Ancestors",all:"Whole family",side:"Left to right",down:"Top down",circle:"Circle",time:"Timeline",closest:"Closest family",zin:"Zoom in",zout:"Zoom out",fit:"Fit the page",home:n=>`Back to ${n}`,from:"Show the tree from this person",nobody:"Nobody found. Try only a surname or a first name.",
   filters:"Filters",line:"Family line",birth:"Born",has:"Photo, records, dates",proof:"Proof",any:"Any",photo:"Has a photo",doc:"Has a record",nodate:"No dates",reset:"Reset",done:"Done",century:c=>`${c - 1}00s`,
@@ -1968,7 +1974,7 @@ const WORDS = {
   tabs:["Proven","Unproven","To look for"],proven:"A record states each of these relations.",unproven:"What fits, what is missing, and what single record would settle it. The link that most people depend on comes first.",todo:"The records that would settle something.",who:"Relation",what:"What to look for",whatfor:"About",kinfolk:"Family",alsoknown:"Also known",top:["people","generations","named in a record","earliest known birth"],stories:"Family stories",photos:"Photos",open:"Open questions",same:"The same reason applies to",start_:"Before and after the search",then:"Before",since:"After",startsub:d=>`Before: the family tree on ${d}. After: the same tree with what archives, online records and relatives added.`,st:{people:"People",dated:"Birth or death year known",parents:"Both parents known",weddings:"Weddings with a date",ancestors:"Direct ancestors",back:"Generations of ancestors",earliest:"Earliest birth of an ancestor",records:"Records attached"},inlaw:(r, h)=>`${h}'s ${r}`,noq:"Nothing is open here.",none:"No birth year"},
  uk:{tree:"Дерево",numbers:"Цифри",check:"Докази",places:"Місця",wherefrom:"Звідки родина",oldmap:"Стара карта",todaymap:"Сучасна карта",pickplace:"Виберіть місце, щоб побачити, хто там жив і який воно мало вигляд.",
   here:(a, b) => [a ? `Народилися тут: ${a}` : "", b ? `${a ? "у" : "У"} записах звідси: ${b}` : ""].filter(Boolean).join(", "),everyone:n=>`Усі люди: ${n}`,onmap:"На карті",theirtime:"Як тоді жили",notours:"Це не наші родичі. Це справжні світлини з тих самих країв і тих самих років.",photoby:"Світлина",fromsource:"Звідки зображення",find:"Ім'я або прізвище",dark:"Темна тема",light:"Світла тема",close:"Закрити",
-  document:"Доведено",found:"Є в записах",family:"Підтвердила родина",likely:"Ймовірно",question:"Під питанням",apart:"Ще не пов'язані",kin:"Спорідненість",parentsof:"батьки",father:"батько",mother:"мати",parent:"один із батьків",couple:"подружжя",and:"і",records:"незалежних записів",depend:"Від цього залежать",why:"Чому ймовірно, а не точно",whyq:"Чому під питанням",fits:"Що збігається",against:"Що не збігається",missing:"Чого бракує",settle:"Який запис це вирішить",
+  document:"Доведено",found:"Є в записах",nodoc:"Батьки без документа",nodoc_:"Батьків підтвердила родина, документа ще немає",family:"Підтвердила родина",likely:"Ймовірно",question:"Під питанням",apart:"Ще не пов'язані",kin:"Спорідненість",parentsof:"батьки",father:"батько",mother:"мати",parent:"один із батьків",couple:"подружжя",and:"і",records:"незалежних записів",depend:"Від цього залежать",why:"Чому ймовірно, а не точно",whyq:"Чому під питанням",fits:"Що збігається",against:"Що не збігається",missing:"Чого бракує",settle:"Який запис це вирішить",
   parents:"Батьки",siblings:"Брати й сестри",partners:"Подружжя",couple:"Пара",approx:d=>`приблизно ${d}-ті`,approxwhy:t=>`Народження: ${t}. Пораховано за роками рідних, документа немає.`,children:"Діти",docs:"Записи",born:"Народження",died:"Смерть",place:"Місце в записах",living:"живе",b:"нар.",d:"пом.",gaps:"Чого ще бракує",gapsub:(n, d)=>`Усього людей: ${n}. Померли: ${d}. Оберіть рядок, щоб побачити, хто це.`,gap:{born:"Немає року народження",died:"Померли, рік невідомий",alive:"Невідомо, чи живі",parents:"Немає батьків",one:"Відомий один із батьків",docs:"Померли, запису ще немає",surname:"Немає прізвища"},view:"Вигляд",shown:"Позначки",told_:"без позначки: зі слів родини",thin:"Про цю людину ще мало відомо. Якщо ви щось пам'ятаєте, розкажіть рідним.",alllife:"Усе життя",original:"Текст оригіналу",intro:(who, n, g)=>[`${n} ${plural(n, "людина", "людини", "людей")}, ${g} ${plural(g, "покоління", "покоління", "поколінь")}.`, "Натисніть на людину, щоб прочитати її історію."],baby:"менше року",either:n=>n > 1 ? `${n - 1} або ${n} ${plural(n, "рік", "роки", "років")}` : "менше двох років",record_:"За документами:",told:"Розповідь",
   direct:"Предки",all:"Уся родина",side:"Вшир",down:"Згори вниз",circle:"Коло",time:"Часова шкала",closest:"Найближчі",zin:"Збільшити",zout:"Зменшити",fit:"Показати все",home:n=>`Повернутися до початку: ${n}`,from:"Показати дерево від цієї людини",nobody:"Нікого не знайдено. Спробуйте лише прізвище або ім'я.",
   filters:"Фільтри",line:"Рід",birth:"Народження",has:"Фото, записи, дати",proof:"Доказ",any:"Усі",photo:"Є фото",doc:"Є запис",nodate:"Без дат",reset:"Скинути",done:"Готово",century:c=>`${c} століття`,
@@ -1992,12 +1998,14 @@ const press = (b, on) => { b.setAttribute("aria-pressed", !!on); return b; };
 const name_ = (b, text) => { b.setAttribute("aria-label", text); b.title = text; return b; };
 const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, at, ...kids) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); n.append(...kids); return n; };
-const ICON = {rings:"M6 4.6a4.400 4.400 0 1 0 0 8.800a4.400 4.400 0 1 0 0-8.800M12 4.600a4.400 4.400 0 1 0 0 8.800a4.400 4.400 0 1 0 0-8.800",document:"M4 9.5l3.5 3.5L14 5.5",likely:"M3.500 10.500c1.800-3.200 3.700-3.200 5.500-1.500s3.700 1.700 5.500-1.500",x:"M4 4l10 10M14 4L4 14",moon:"M14.5 11A6.5 6.5 0 0 1 7 3.5 6.5 6.5 0 1 0 14.5 11z",plus:"M9 3.5v11M3.5 9h11",minus:"M3.5 9h11",whole:"M7 3H3v4M11 3h4v4M7 15H3v-4M11 15h4v-4",sun:"M9 5.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4M9 1.5v1.6M9 14.9v1.6M1.5 9h1.6M14.9 9h1.6M3.7 3.7l1.1 1.1M13.2 13.2l1.1 1.1M3.700 14.300l1.100-1.100M13.200 4.800l1.100-1.100",filter:"M3 5h12M5.500 9h7M7.500 13h3",next:"M7 4l5 5-5 5",back:"M11 4L6 9l5 5",
+const ICON = {rings:"M6 4.6a4.400 4.400 0 1 0 0 8.800a4.400 4.400 0 1 0 0-8.800M12 4.600a4.400 4.400 0 1 0 0 8.800a4.400 4.400 0 1 0 0-8.800",document:"M4.500 2.500h6l3 3v10h-9zM7 8.500h4M7 11.500h4",nodoc:"M4.500 11.500v-9h6l3 3v1M13.500 10v5.500h-5.500M3 15.500L15 4.500",question:"M6 6.500a3 3 0 1 1 4.600 2.500c-1.100.700-1.600 1.300-1.600 2.500M9 14.700v.1",likely:"M3.500 10.500c1.800-3.200 3.700-3.200 5.500-1.500s3.700 1.700 5.500-1.500",x:"M4 4l10 10M14 4L4 14",moon:"M14.5 11A6.5 6.5 0 0 1 7 3.5 6.5 6.5 0 1 0 14.5 11z",plus:"M9 3.5v11M3.5 9h11",minus:"M3.5 9h11",whole:"M7 3H3v4M11 3h4v4M7 15H3v-4M11 15h4v-4",sun:"M9 5.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4M9 1.5v1.6M9 14.9v1.6M1.5 9h1.6M14.9 9h1.6M3.7 3.7l1.1 1.1M13.2 13.2l1.1 1.1M3.700 14.300l1.100-1.100M13.200 4.800l1.100-1.100",filter:"M3 5h12M5.500 9h7M7.500 13h3",next:"M7 4l5 5-5 5",back:"M11 4L6 9l5 5",
  side:"M2.500 7h4v4h-4zM11.500 2.500h4v4h-4zM11.500 11.500h4v4h-4zM6.500 9H9M11.500 4.500H9v9h2.500",down:"M7 2.500h4v4H7zM2.500 11.500h4v4h-4zM11.500 11.500h4v4h-4zM9 6.500V9M4.500 11.500V9h9v2.500",circle:"M9 2.500a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M9 6.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M9 2.500v4M9 11.500v4",time:"M2.500 5h7M6 9h7M9 13h6.500"};
 const icon = k => sv("svg", {viewBox: "0 0 18 18", class: "i", "aria-hidden": "true"}, sv("path", {d: ICON[k]}));
 /* only three marks: proven, likely, in question. A person confirmed by relatives has none */
-const mark = k => { if (!["document", "likely", "question"].includes(k)) return null; const m = el("span", "mk " + k, k === "question" ? "?" : icon(k)); m.title = k === "document" ? T.found : T[k]; return m; };
-const marks = i => { const a = [(P[i].docs || []).length ? mark("document") : null, ["likely", "question"].includes(sure(i)) ? mark(sure(i)) : null].filter(Boolean); return a.length ? el("span", "mks", ...a) : null; };
+const mark = k => { if (!["document", "nodoc", "likely", "question"].includes(k)) return null; const m = el("span", "mk " + k, icon(k)); m.title = k === "document" ? T.found : k === "nodoc" ? T.nodoc_ : T[k]; return m; };
+/* somebody the records or a relative's word stand behind, whose parents no record names */
+const noDoc = i => !(up[i] || []).some(l => l.level === "document") && (up[i] || []).some(l => l.level === "family" && (l.told_by || (P[i].docs || []).length));
+const marks = i => { const a = [(P[i].docs || []).length ? mark("document") : null, noDoc(i) ? mark("nodoc") : null, ["likely", "question"].includes(sure(i)) ? mark(sure(i)) : null].filter(Boolean); return a.length ? el("span", "mks", ...a) : null; };
 const face = i => { if (!P[i].photo) return null; const m = el("img", "av"); m.src = P[i].photo; m.alt = ""; return m; };
 
 /* ---------- dates and ages ---------- */
@@ -2092,7 +2100,7 @@ const none = () => ({line: "", birth: "", has: "", proof: ""}); let F = none();
 const main = document.querySelector("main"), panel = document.getElementById("panel"), find = document.getElementById("q"), hits = document.getElementById("hits"), fil = document.getElementById("fil"), big = document.getElementById("big");
 const filtering = () => Object.values(F).filter(Boolean).length;
 const pass = i => (F.line === "" || String(LINE.get(i)) === F.line) && (!F.birth || Math.ceil(year(P[i].born) / 100) === +F.birth) && (!F.proof || sure(i) === F.proof)
-  && (!F.has || F.has === "photo" && P[i].photo || F.has === "doc" && (P[i].docs || []).length || F.has === "nodate" && !year(P[i].born));
+  && (!F.has || F.has === "photo" && P[i].photo || F.has === "doc" && (P[i].docs || []).length || F.has === "nodate" && !year(P[i].born) || F.has === "nodoc" && noDoc(i) || F.has === "couple" && (pair[i] || []).length);
 const dim = i => filtering() && !pass(i) ? " dim" : "";
 
 /* path from the starting person, through any relationship */
@@ -2249,7 +2257,7 @@ let road = [];
 const around = i => /\s/.test(P[i].name) ? "" : parents(i).length ? `${T.parents}: ${parents(i).map(j => P[j].name.split(" ")[0]).join(", ")}` : partners(i).length && !NEXT.has(i) && ![...NEXT.values()].includes(i) ? `${T.partners}: ${P[partners(i)[0]].name.split(" ")[0]}` : "";
 function card(i, x, y, more) {
   const on = road, b = btn("p" + tint(i) + (unsure(i) ? " q" : "") + (i === root ? " me" : "") + (i === current ? " on" : current && !on.includes(i) ? " off" : "") + (more ? " kids" : "") + dim(i), () => show(i, b), face(i), el("span", "", el("b", "", full(i)), el("small", "", datesAge(i) || rough_(i) || around(i))), marks(i));
-  b.querySelector("b").dataset.first = P[i].name.trim().split(/[\s,]+/)[0]; b.style.left = x + "px"; b.style.top = y + "px"; if (i === current) b.setAttribute("aria-current", "true"); b.dataset.id = i; b.title = `${full(i)}. ${relation(i)}. ${T[sure(i)] || ""}`; return b;
+  b.querySelector("b").dataset.first = P[i].name.trim().split(/[\s,]+/)[0]; b.style.left = x + "px"; b.style.top = y + "px"; if (i === current) b.setAttribute("aria-current", "true"); b.dataset.id = i; b.title = `${full(i)}. ${relation(i)}. ${T[sure(i)] || ""}${noDoc(i) ? `. ${T.nodoc_}` : ""}`; return b;
 }
 /* cards: u runs from the starting person to the ancestors, v runs across. Sideways and top down only swap the two */
 function cards(plane) {
@@ -2405,7 +2413,7 @@ const place_ = b => { const r = b.getBoundingClientRect(); fil.style.left = Math
 function fillFilters() {
   const ages = uniq(Object.keys(P).map(i => Math.ceil(year(P[i].born) / 100)).filter(Boolean)).sort();
   const pick = (k, label, opts) => { const s = el("select", "", ...[["", T.any], ...opts].map(([v, t]) => { const o = el("option", "", t); o.value = v; return o; })); s.value = F[k]; s.onchange = () => { F[k] = s.value; keep(); }; return el("label", "", label, s); };
-  fil.replaceChildren(pick("line", T.line, LINES.map((l, n) => [String(n), l.name])), pick("birth", T.birth, ages.map(c => [String(c), T.century(c)])), pick("has", T.has, [["photo", T.photo], ["doc", T.doc], ["nodate", T.nodate]]), pick("proof", T.proof, ["family", "likely", "question"].map(k => [k, T[k]])),
+  fil.replaceChildren(pick("line", T.line, LINES.map((l, n) => [String(n), l.name])), pick("birth", T.birth, ages.map(c => [String(c), T.century(c)])), pick("has", T.has, [["photo", T.photo], ["doc", T.doc], ["nodate", T.nodate], ["couple", T.couple], ...(Object.keys(P).some(noDoc) ? [["nodoc", T.nodoc]] : [])]), pick("proof", T.proof, ["family", "likely", "question"].map(k => [k, T[k]])),
     marks_(true), el("div", "", btn("act", () => { F = none(); fillFilters(); keep(); }, T.reset), btn("act go", () => fil.hidePopover(), T.done)));
 }
 fil.addEventListener("toggle", e => { if (e.newState === "open") fillFilters(); });
@@ -2422,7 +2430,19 @@ const VIEW = {
     canvas({side: cards, down: cards, circle, time}[layout], T.tree);
   },
   numbers, check, places: places_};
-const marks_ = full_ => el("div", "key", layout === "side" || layout === "down" ? el("span", "", el("span", "tie", icon("rings")), T.couple) : null, ...["document", "likely", "question"].map(k => el("span", "", mark(k), k === "document" ? T.found : T[k])), full_ ? el("span", "", T.told_) : null);
+/* the legend is also a filter: each mark leaves its own people lit */
+const MARKS = {couple: ["has", "couple"], document: ["has", "doc"], nodoc: ["has", "nodoc"], likely: ["proof", "likely"], question: ["proof", "question"]};
+const marked = k => Object.keys(P).filter(i => k === "couple" ? (pair[i] || []).length : k === "document" ? (P[i].docs || []).length : k === "nodoc" ? noDoc(i) : sure(i) === k).length;
+function light(k, full_) {
+  const [f, v] = MARKS[k]; F[f] = F[f] === v ? "" : v; keep(); if (full_) fillFilters();
+  (full_ ? fil : main).querySelector(`.key [data-mark=${k}]`)?.focus({preventScroll: true});
+  const box = document.getElementById("tree"), lit = [...document.querySelectorAll("#plane .p:not(.dim)")]; if (!F[f] || !box || !lit.length) return;
+  /* nobody lit in sight: go to the nearest one */
+  const b = box.getBoundingClientRect(), far = c => { const r = c.getBoundingClientRect(); return Math.hypot((r.left + r.right - b.left - b.right) / b.width, (r.top + r.bottom - b.top - b.bottom) / b.height); }, near = lit.reduce((a, c) => far(c) < far(a) ? c : a);
+  centre(near.dataset.id, true);
+}
+const marks_ = full_ => el("div", "key", ...Object.keys(MARKS).filter(k => marked(k) && (k !== "couple" || layout === "side" || layout === "down")).map(k => {
+  const b = press(btn("fam", () => light(k, full_), k === "couple" ? el("span", "tie", icon("rings")) : mark(k), k === "document" ? T.found : T[k], el("span", "sub", String(marked(k)))), F[MARKS[k][0]] === MARKS[k][1]); b.dataset.mark = k; return b; }), full_ ? el("span", "", T.told_) : null);
 
 /* ---------- numbers ---------- */
 const links = a => el("p", "", ...a.map(i => btn("lk", () => show(i), full(i))));
@@ -2691,7 +2711,7 @@ function show(i, from, quiet) {
   if (rough_(i)) panel.append(el("p", "sub", T.approxwhy(rough_(i))));
   if (sum) panel.append(el("p", "sum", sum.replace(/(\d) (?=\p{L})/gu, "$1\u00a0") + "."));
   if (p.note) panel.append(el("p", "bio", p.note));
-  panel.append(el("div", "trust", i === ME ? "" : el("div", "lvl", mark(sure(i)), `${T.kin}: ${T[sure(i)].toLowerCase()}`), d.length ? el("div", "lvl", mark("document"), `${T.docs}: ${d.length}`) : "", p.place ? el("div", "lvl", `${T.place}: ${p.place}`) : "", ...(a => a.length ? [el("div", "lvl", T.onmap + ": ", ...a.flatMap((z, n) => [n ? ", " : "", btn("lk in", () => { spot = z.name; oldmap = !!(MAP.sheet && MAP.sheet.pins[z.name]); view = "places"; hide(true); draw_(); main.scrollTop = 0; go(view, null); }, z.name)]))] : [])(MAP.places.filter(z => [from_.get(z.name).born, from_.get(z.name).named].flat().includes(i)).slice(0, 3))));
+  panel.append(el("div", "trust", i === ME ? "" : el("div", "lvl", mark(sure(i)), `${T.kin}: ${T[sure(i)].toLowerCase()}`), noDoc(i) ? el("div", "lvl", mark("nodoc"), T.nodoc_) : "", d.length ? el("div", "lvl", mark("document"), `${T.docs}: ${d.length}`) : "", p.place ? el("div", "lvl", `${T.place}: ${p.place}`) : "", ...(a => a.length ? [el("div", "lvl", T.onmap + ": ", ...a.flatMap((z, n) => [n ? ", " : "", btn("lk in", () => { spot = z.name; oldmap = !!(MAP.sheet && MAP.sheet.pins[z.name]); view = "places"; hide(true); draw_(); main.scrollTop = 0; go(view, null); }, z.name)]))] : [])(MAP.places.filter(z => [from_.get(z.name).born, from_.get(z.name).named].flat().includes(i)).slice(0, 3))));
   const tales = STORIES.filter(z => z.people.includes(i)); if (tales.length) panel.append(el("h3", "", T.stories), ...tales.map((z, n) => { const d = el("details", "tale", el("summary", "", z.title), ...tale(z, i)); d.open = !n; return d; }));
   if (!d.length && !tales.length && !p.note && !p.facts && !sum) panel.append(el("p", "src", T.thin));
   if (DATA.memories_to) panel.append(el("p", ""), btn("act", () => share(i), icon("plus"), T.share));
