@@ -76,7 +76,7 @@ def verdict(book):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 2 or sys.argv[1] in ("-h", "--help"):
         raise SystemExit(__doc__)
     with open(sys.argv[1], encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
