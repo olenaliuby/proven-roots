@@ -107,6 +107,12 @@ One grid holds every page: four columns with a `--gap` of 48px, and two on a tab
 
 Every page starts on the line of the header. What belongs together stands side by side on a wide screen: before and after the search with the ancestors found, births with lifespans, women's names with men's. On a phone they follow each other. A new page or list opens at its top. With a person open, the controls under the panel are hidden instead of cut in half.
 
+## Blood relatives
+
+The tree shows husbands and wives, because they complete a family. The map and the history are about descent, so they count and name only blood relatives: ancestors, their brothers and sisters, and everyone born to them. A place known only through someone who married in is not on the map. People who are not joined to the tree yet stay, since they may turn out to be relatives.
+
+The button for ancestors carries their number, and the line above the tree says it in words: how many people had to live for this person to be born, and how many of them are still in question.
+
 ## Many people at once
 
 Hundreds of people cannot all be shown in full. Show less about each one as the view gets wider, never fewer people.
