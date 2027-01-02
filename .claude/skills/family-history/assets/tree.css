@@ -24,6 +24,7 @@
   --mono: "JetBrains Mono",ui-monospace,Menlo,monospace;
   --item: 24px;
   --sheet: 38px;
+  --gap: 48px;
   --small: 13px;
   --meta: 14px;
   --text: 16px;
@@ -1264,7 +1265,7 @@ p, li, dd { text-wrap: pretty; }
 }
 .seg.quiet button { padding: 0 12px; }
 .seg.quiet button[aria-pressed=true] { background: var(--track); color: var(--ink); }
-.key { gap: 4px 16px; font-size: var(--small); }
+.key { gap: 4px 16px; font-size: var(--meta); }
 .p b, .life b {
   font-size: var(--text);
   font-weight: 500;
@@ -1508,7 +1509,8 @@ nav button[aria-current=page],
 }
 #stage:has(.path) .axis { top: 54px; }
 .strip { padding-bottom: 10px; flex-wrap: wrap; justify-content: space-between; }
-.strip .key { margin: 0; gap: 0; }
+.strip .key { margin: 0; gap: 0; flex: 1 0 100%; }
+.strip .key>span { min-height: 34px; margin: 0 16px 0 9px; }
 .fams {
   flex-wrap: nowrap;
   min-width: 0;
@@ -1535,6 +1537,8 @@ main:not(.full), #panel { scrollbar-gutter: stable; }
   border-radius: 0;
 }
 .rel button:last-child { border-bottom: 0; }
+/* names stand on one line, with a portrait or without */
+:is(.rel:has(.av),.rel:has(.av)+.fold .rel) button:not(:has(.av)) { padding-left: 44px; }
 .rel button:hover b { text-decoration: underline; text-underline-offset: 4px; }
 
 /* numbers */
@@ -1555,7 +1559,6 @@ main:not(.full), #panel { scrollbar-gutter: stable; }
   color: var(--ink);
 }
 .facts small { margin-bottom: 2px; }
-.facts { grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 0 32px; }
 .ba td { white-space: nowrap; }
 .ba :is(th,td)+td, .ba :is(th,td)+th { padding-left: 18px; }
 .ba .about { font-size: var(--meta); font-weight: 400; }
@@ -1745,14 +1748,33 @@ td .lk { font-weight: 400; }
 .two>div { min-width: 0; }
 .two .hb { grid-template-columns: 116px 1fr 48px; }
 .halves .hb { grid-template-columns: minmax(0,176px) 1fr 52px; }
+/* one grid for every page: four columns with the same gap, two of them on a tablet. Halves take two columns each, a wide chart takes three */
+:is(.top,.facts,.tri) { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); column-gap: var(--gap); }
+.two, .where { column-gap: var(--gap); }
 @media (min-width:1100px) {
-  .lead_ { grid-template-columns: 2.2fr 1fr; }
+  .lead_ { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .lead_>:first-child { grid-column: span 3; }
 }
 @media (max-width:1099px) {
+  :is(.top,.facts,.tri) { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .halves, .lead_ { display: block; }
 }
+@media (max-width:700px) { .tri { grid-template-columns: 1fr; } }
+@media (min-width:701px) {
+  .grpd table { table-layout: fixed; }
+  .grpd :is(th,td) { width: 50%; }
+  .grpd :is(th,td)+:is(th,td) { padding-left: calc(var(--gap)/2); }
+  /* label, number and words each keep their own line across the row, even when a label takes two */
+  .facts button, .facts>div { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-self: stretch; align-items: start; }
+  .facts small:first-child { align-self: end; }
+}
+/* everything you press in a row is 44px tall; the switch keeps its frame inside that */
+.seg:not(.quiet) { height: 44px; }
+.seg:not(.quiet) button { position: relative; height: 38px; min-height: 0; }
+.seg:not(.quiet) button::after { content: ""; position: absolute; inset: -3px 0; }
+#q, #fil select { height: 44px; }
 @media (min-width:1000px) {
-  body.o .bar .push, body.o .key { visibility: hidden; }
+  body.o .bar .push { visibility: hidden; }
 }
 
 /* much to read: short lines first, the rest on a press */
@@ -1880,7 +1902,7 @@ td .lk { font-weight: 400; }
 }
 
 /* ---------- places ---------- */
-.where { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 24px 48px; align-items: start; }
+.where { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); row-gap: 24px; align-items: start; }
 .where h3 { margin: 0 0 8px; }
 .where .seg { margin-bottom: 12px; }
 .map { position: relative; border: 1px solid var(--rule); border-radius: var(--r2); overflow: hidden; background: var(--card); }

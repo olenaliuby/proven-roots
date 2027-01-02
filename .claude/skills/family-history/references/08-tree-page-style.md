@@ -89,6 +89,8 @@ Pressing something must not move anything else. The panel opens under the header
 
 ## Type sizes
 
+One grid holds every page: four columns with a `--gap` of 48px, and two on a tablet. Halves take two columns each, a wide chart takes three, and a phone has one. New blocks start on one of these lines. Everything pressed in a row is 44px tall.
+
 Eight named sizes, and no others. Text: `--small` 13 (years, counts, marks), `--meta` 14 (buttons, notes, sources), `--text` 16 (everything that is read), `--lead` 18 (a person's summary, questions). Headings: `--item` 24 (a year in the timeline, an answer on the phone), `--sect` 30, `--sheet` 38 (a record or story), `--title` 52. The headings get smaller on the phone, the text does not. Only the tree seen from afar has its own sizes, because it is drawn scaled. Use the name, never a number. If a name does not fit, make the card wider, not the text smaller.
 
 ## Layout
