@@ -13,6 +13,8 @@ Newer registers are in regional state archives and at the civil registry. The ge
 |---|---|
 | [Belarus, Minsk Church Books](https://www.familysearch.org/en/search/collection/4158550), [Belarus, Grodno Church Books](https://www.familysearch.org/search/collection/4166194) | FamilySearch collections from the two archives |
 | [Radzima.net](https://www.radzima.net/) | Which parish served a village, and what survives |
+| [Genmetrika](https://www.genmetrika.eu/) | Scans of Lithuanian registers, made by volunteers |
+| [ePaveldas](https://www.epaveldas.lt/) | The Lithuanian digital heritage portal: registers, books, newspapers |
 | [EAIS](https://eais.archyvai.lt/) | Lithuanian archive catalogue with scans |
 
 ## Traps

@@ -14,6 +14,7 @@ Start with the province (guberniya) your village belonged to, then open the arch
 | Katerynoslav | Dnipro | Zaporizhzhia |
 | Eastern Galicia (Austria) | Central State Historical Archive in Lviv (ЦДІАЛ) | Ternopil, Ivano-Frankivsk; AGAD in Warsaw |
 | Northern Bukovina (Austria) | Chernivtsi | |
+| Transcarpathia (Hungary) | [State Archive of Zakarpattia region](https://dazo.gov.ua/) | [Its own guide](hungary-slovakia-czechia.md) |
 
 **Losses and access.** The archive in Kamianets-Podilskyi burned in April 2003, and many files on Podolia were destroyed or damaged. Archives in or near occupied territory may not be able to answer. Ask before you plan on them.
 
@@ -37,10 +38,17 @@ A code reads: archive, фонд (collection), опис (inventory), справа
 | [Duck Archive Inspector](https://inspector.duckarchive.com) | Files by place, church and year, and where a copy is online |
 | [genealogia.com.ua](https://genealogia.com.ua) | A catalogue that leads to scanned files in shared folders |
 | [UaRoots](https://uaroots.com.ua/) | Files, places and machine-read mentions of names |
+| [Database of residents, 1650–1920](https://pra.in.ua/en) | People born in Ukraine, collected from old records, with the source of each entry |
+| FamilySearch collections: [Lviv, 1786–1937](https://www.familysearch.org/en/search/collection/4426190), [Odesa, 1780–1898](https://www.familysearch.org/en/search/collection/3754709), [Zaporizhzhia, 1774–1935](https://familysearch.org/search/collection/4135959) | Church books from three state archives |
 | [Nyshporka](https://github.com/SERGIUSH-UA/nyshporka) | A tool that reads handwritten Cyrillic files and searches Ukrainian catalogues |
 | "Зведений каталог метричних книг" | Printed volumes by archive: which years survive for which church. Often online as PDF on the archive's site |
 | Archive sites: [state archives](https://archives.gov.ua/ua/), [ЦДІАК](https://cdiak.archives.gov.ua/), [ЦДІАЛ](https://tsdial.archives.gov.ua/) | Inventories and lists of digital copies. They may refuse automated visits |
 | [Open List](https://ua.openlist.wiki/), regional volumes of "Реабілітовані історією", Books of Memory | Birthplace, arrest, military service |
+| [Rehabilitated by History](https://www.reabit.org.ua/) | The regional volumes on people repressed by the Soviet state |
+| [Electronic archive of the liberation movement](https://avr.org.ua/) | Documents of the Ukrainian underground and of the Soviet security services |
+| [Libraria](https://libraria.ua/) | Old Ukrainian newspapers, searched as text |
+
+Regional archives to know: [Vinnytsia](https://davio.gov.ua/), [Khmelnytskyi](https://dahmo.gov.ua/), [Odesa](https://archive.od.gov.ua/), [Kharkiv](https://archives.kh.gov.ua/), [Cherkasy](https://ck.archives.gov.ua/), [Ternopil](https://archives.te.gov.ua/). On their sites look for inventories (описи) and for a list of digital copies: a file that is not online may already be scanned.
 
 Repression files are in the archives of the Security Service (СБУ) and in regional state archives. Relatives can ask for them.
 

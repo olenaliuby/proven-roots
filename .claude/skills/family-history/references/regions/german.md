@@ -8,6 +8,9 @@ First find the colony and the faith: Lutheran, Reformed, Catholic or Mennonite. 
 | [Odessa Digital Library](https://odessa3.org/) | Transcribed records, mostly for the Black Sea region, with the St Petersburg index |
 | [SGGEE](https://www.sggee.org/) | Volhynia, Kyiv and Podolia: databases and parish histories. Part is for members |
 | [Black Sea German Research](https://www.blackseagr.org/) | Church records, village lists, family files |
+| [Archion](https://www.archion.de/en/) | Protestant church books from Germany. Paid |
+| [GRanDMA OnLine](https://www.grandmaonline.org/) | Mennonite families from Prussia and Russia. Paid |
+| [Hamburg passenger lists, 1850–1934](https://www.ancestry.com/search/collections/1068/) | Departures, with the last place of residence. Paid, often free in libraries |
 
 Several volumes are missing from the duplicates, above all from the early 1880s. The parish's own copy, when it survives, is in the state archive of the region.
 

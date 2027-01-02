@@ -7,6 +7,11 @@ Look for the town where the community was registered. A family could live in one
 | Source | What it gives |
 |---|---|
 | [JewishGen](https://www.jewishgen.org) | Indexes by town, a gazetteer of communities, research groups by country. Free sign-in |
+| [JewishGen communities](https://www.jewishgen.org/Communities/) | Old and new names of a town, its district by year, and towns nearby |
+| [JRI-Poland](https://jri-poland.org/) | Indexes of Jewish records from Poland within its changing borders |
+| [Gesher Galicia](https://www.geshergalicia.org/) | Galicia: records, maps and [inventories](https://www.geshergalicia.org/inventory/) of what survives |
+| [LitvakSIG](https://www.litvaksig.org/) | Lithuania |
+| [SubCarpathia civil registration](https://jewishgen.org/databases/Hungary/SubCarpathia.htm) | Index of civil records from Transcarpathia |
 | [Routes to Roots Foundation](https://www.rtrfoundation.org/) | Which archives hold books for a town in Ukraine, Belarus, Moldova, Poland and Lithuania |
 | [Wikisource, Jewish shtetl](https://uk.wikisource.org/wiki/Архів:Єврейське_містечко) | Scans of Jewish registers and censuses from Ukrainian archives, by town |
 | [Yad Vashem names](https://collections.yadvashem.org/en/names) | Pages of Testimony, often written by relatives |

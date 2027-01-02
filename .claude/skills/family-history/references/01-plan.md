@@ -10,10 +10,12 @@ Each stage ends with something you can check. Do not start the next one until it
 
 - Call the oldest relatives. Ask open questions and record the call if they agree. [Questions to ask](06-asking-people-and-archives.md).
 - Photograph both sides of every document and photo.
-- Export your online tree as GEDCOM, if you have one.
+- Export your online tree as GEDCOM, if you have one. If you have none, tell Claude the names you know: that is enough to start.
 - Write down nicknames, maiden names, trades, neighbours, who moved where, who died young.
 
 > Read everything in my-family/. Make a table of people: name, spellings, dates, places, parents, partner, and where each fact comes from. Mark facts that come only from memory. Then list contradictions and the ten questions that would help most, and who could answer them.
+
+> I have no GEDCOM file. Ask me about my family one generation at a time, starting with me. Write down what I know and what I do not, and show me the tree when we reach my great-grandparents.
 
 **You have finished when** every known person is in `family.json` and every fact has a source, even if the source is "grandmother, by phone".
 
