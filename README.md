@@ -8,26 +8,32 @@ You bring names, stories and old papers. Claude searches catalogues, reads handw
 
 We worked this method out on a real family, in church and civil records of the 18th to 20th centuries. That family is not here: every person, village and archive code in the examples is invented.
 
-## Start here
+## Start small
 
-**Give Claude this link and it sets itself up.** In [Claude Code](https://code.claude.com/docs/en/overview), in the terminal or the desktop app, paste:
+Three small steps. Each one is worth having even if you stop there. You do not need to know how to program.
 
-> Help me research my family history using https://github.com/olenaliuby/proven-roots. Copy it into a new folder on my computer, read its CLAUDE.md, and start with me from the beginning.
+**1. Today, ten minutes: see your first tree.** Open [Claude Code](https://code.claude.com/docs/en/overview), in the terminal or the desktop app, and paste:
 
-Claude copies the folder, makes a private place for your material, asks a few questions about who you know, and starts stage 1. You do not need to know how to program.
+> Help me start my family tree using https://github.com/olenaliuby/proven-roots. Copy it into a new folder on my computer and read its CLAUDE.md. I have ten minutes: ask me only about my parents and grandparents, then show me the tree.
 
-Then:
+Names are enough. Skip what you do not know.
 
-1. Put what you have in the `my-family/` folder: photos of documents, notes from relatives, an export from another site. Git ignores that folder, so none of it reaches GitHub.
-2. Follow [the plan][] one stage at a time. To move on, say "next stage".
+**2. This week, one call.** Relatives are the only source that can disappear, so they come before any archive. Paste:
 
-### No GEDCOM file? Start from what you remember
+> I can call one older relative this week. Give me five questions to ask, based on what is missing in my tree.
 
-A GEDCOM is the file that MyHeritage, Ancestry and similar sites export. You need one only if you already have a tree there. Otherwise paste this:
+**3. When you find one old paper.** A birth certificate, a letter, the back of a photo. Take a picture of it and paste:
 
-> I have no GEDCOM file. Ask me about my family one generation at a time, starting with me. Write down what I know and what I do not, and show me the tree when we reach my great-grandparents.
+> Here is a photo of an old family paper. Read it, translate it, and add what it proves to my tree.
 
-Five names are enough for a first tree. A photo of a tree drawn on paper works too. Gaps are fine: they become the questions for your relatives. When you want a GEDCOM for another program, Claude can make one from your tree.
+That is a real beginning: a tree, a memory and a first proof. Everything below is for when you want more.
+
+## When you want more
+
+Say "what is the next small step?" and Claude picks one. Or follow [the plan][] one stage at a time.
+
+- **You have a tree on MyHeritage, Ancestry or another site?** Export it as a GEDCOM file, put it in `my-family/inbox/`, and say "import my tree". If you have none, you do not need one. A photo of a tree drawn on paper works too.
+- **Where your files are.** Everything you add stays in the `my-family/` folder on your computer. Git ignores it, so none of it reaches GitHub.
 
 ### Already have a project folder?
 
@@ -73,6 +79,8 @@ npx skills add olenaliuby/proven-roots
 
 **The same name is not the same person.** Match date, place and parents before merging anyone.
 
+**Clerks made mistakes.** One record that disagrees with four others may simply be wrong. Keep both versions, weigh the rest, and do not split one person into two over a single slip.
+
 ## Reading a whole book in a few minutes
 
 In many registers the clerk wrote each surname sideways in the margin. Cut out only the margins, turn them, stack them, and a year of baptisms fits on one sheet. You then open only the pages that matter.
@@ -93,7 +101,9 @@ Show ancestors only or the whole family, and look at them four ways: sideways, t
 
 Selecting a person tells their life in order: how old they were when they married, where, who was there, what the weather was if a source says so, and how long they lived. Every record comes with its picture, a full transcript and a translation, into Ukrainian by default.
 
-**Numbers** counts births, lives, names and ancestors found. It compares what you started with and what you have now, and shows who still lacks a birth year, parents or a record. **Proof** lists what is proven, what is not, and what to look for next. Light and dark themes are included. The look and the reasons behind it are in [Tree page style][].
+**Numbers** counts births, lives, names and ancestors found. It compares what you started with and what you have now, and shows who still lacks a birth year, parents or a record. **Proof** lists what is proven, what is not, and what to look for next. **Places** puts the family on a map, on an old one too if you have it, and shows how people of that region dressed, lived and worked, in real photographs with their sources. Light and dark themes are included. The look and the reasons behind it are in [Tree page style][].
+
+![The Places page: a map with pins, the people of one village, and old photographs](.claude/skills/family-history/references/images/demo-places.png)
 
 To make yours, tell Claude: "Build the tree page." It keeps your family in `my-family/family.json` and writes `my-family/tree.html`.
 
@@ -132,7 +142,7 @@ Any of them can leave out living people.
 
 ## Licence
 
-Text, code and images are under the [MIT licence](LICENSE). The illustrations were drawn with code; their sources are in `assets/src/`. The tools and archives we mention have their own licences and terms.
+Text, code and images are under the [MIT licence](LICENSE). The illustrations were drawn with code; their sources are in `assets/src/`. The old photographs in `demo/period/` are in the public domain: the author and source stand under each one in the demo. The tools and archives we mention have their own licences and terms.
 
 [the plan]: .claude/skills/family-history/references/01-plan.md
 [Reading old books]: .claude/skills/family-history/references/05-reading-old-books.md

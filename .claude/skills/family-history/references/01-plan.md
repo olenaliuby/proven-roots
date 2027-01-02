@@ -1,6 +1,20 @@
 # The plan
 
-Eight stages. The first two need no archive at all, and they decide how well the rest goes.
+## First, three small steps
+
+Do these before you read the rest. Each takes minutes, and each leaves you with something.
+
+1. **Today:** name your parents and grandparents, and look at the tree. Names are enough.
+2. **This week:** call one older relative with five questions.
+3. **When you find it:** photograph one old paper and let Claude read it.
+
+> What is the next small step for my tree? Give me one, not a list.
+
+When these feel easy, go on.
+
+## The eight stages
+
+The first two need no archive at all, and they decide how well the rest goes.
 
 Each stage ends with something you can check. Do not start the next one until it exists.
 
@@ -99,10 +113,3 @@ You read, sign, send and pay. [Letter templates](../assets/).
 
 > We have a reply from the archive in my-family/letters/. Read it, compare it with our open questions, update family.json and the log, and tell me what changed.
 
-## If you have only one evening
-
-1. Call the oldest relative.
-2. Photograph the documents at home.
-3. Run stage 1 and read the list of questions.
-
-That is worth more than a night of searching by surname.

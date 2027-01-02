@@ -102,6 +102,75 @@
       "items": {
         "$ref": "#/$defs/history"
       }
+    },
+    "map": {
+      "type": "object",
+      "required": [
+        "places"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/place"
+          }
+        },
+        "outline": {
+          "type": "string"
+        },
+        "sheet": {
+          "type": "object",
+          "required": [
+            "title",
+            "image",
+            "source",
+            "pins"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "image": {
+              "type": "string"
+            },
+            "source": {
+              "type": "object",
+              "required": [
+                "title",
+                "url"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            },
+            "pins": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "period": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/period"
+      }
     }
   },
   "$defs": {
@@ -688,6 +757,104 @@
                   "question"
                 ]
               }
+            }
+          }
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "required": [
+        "name",
+        "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "called": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "period": {
+      "type": "object",
+      "required": [
+        "title",
+        "image",
+        "when",
+        "credit",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string"
+        },
+        "where": {
+          "type": "string"
+        },
+        "topic": {
+          "type": "string"
+        },
+        "place": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "credit": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "title",
+            "url"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
             }
           }
         }

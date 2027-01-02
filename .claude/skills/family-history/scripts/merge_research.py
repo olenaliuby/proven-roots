@@ -12,7 +12,7 @@ from pathlib import Path
 
 from family import before
 
-LISTS = ("links", "events", "stories", "photos", "siblings", "questions", "history")
+LISTS = ("links", "events", "stories", "photos", "siblings", "questions", "history", "period")
 OWN = {"people", "left_out", "places", "notes_read", *LISTS, "docs"}
 
 

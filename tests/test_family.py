@@ -118,6 +118,33 @@ class Page(unittest.TestCase):
         f["stories"][0]["told_by"] = "Aunt"
         self.assertEqual(check(f, ROOT)[0], [])
 
+    def test_map_and_pictures_need_a_source_and_a_place(self):
+        f = family(child("me", "dad"), docs={"d": {"title": "d", "code": "c"}})
+        f["map"] = {"places": [{"name": "Village", "at": [49, 26], "people": ["nobody"], "docs": ["lost"]}],
+                    "sheet": {"title": "Old map", "image": "none.jpg", "source": {"title": "s", "url": "x"}, "pins": {"Elsewhere": [1, 2]}}}
+        f["period"] = [{"title": "Plough", "image": "none.jpg", "when": "1924", "credit": "c", "place": "Nowhere", "source": {"title": "s", "url": "https://x"}}]
+        said = "\n".join(check(f, ROOT)[0])
+        for part in ("nobody is called nobody", "document lost", "pin for Elsewhere", "image none.jpg not found", "Old map: the source needs a link", "Nowhere is not among"):
+            self.assertIn(part, said)
+
+    def test_hidden_people_leave_the_map(self):
+        f = family(child("me", "dad"), docs={"d": {"title": "d", "code": "c"}}, me={"died": None, "living": True, "born": "1990"})
+        f["map"] = {"places": [{"name": "Village", "at": [49, 26], "people": ["me", "dad"]}]}
+        for k in ("events", "siblings", "stories", "photos", "history", "period"):
+            f.setdefault(k, [])
+        hide_living(f)
+        self.assertEqual(f["map"]["places"][0]["people"], ["dad"])
+
+    def test_outline_drops_points_but_keeps_the_shape(self):
+        from outline import outline
+        ring = [[x / 10, 0] for x in range(101)] + [[10, 10], [5, 9], [2, 12], [0, 10], [0, 0]]
+        land = {"features": [{"properties": {"ADMIN": "Here"}, "geometry": {"type": "Polygon", "coordinates": [ring]}}]}
+        river = {"features": [{"geometry": {"type": "LineString", "coordinates": [[-5, 5], [1, 5], [4, 6], [6, 5], [20, 5]]}}]}
+        o = outline(land, river, "Here")
+        self.assertLess(len(o["land"][0]), 10)
+        self.assertIn([2, 12], o["land"][0])
+        self.assertEqual(o["water"], [[[1, 5], [4, 6], [6, 5]]])
+
     def test_demo_is_valid(self):
         self.assertEqual(check(load(ROOT / "demo/family.json"), ROOT / "demo"), ([], []))
 

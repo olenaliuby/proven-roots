@@ -118,8 +118,28 @@ What a relative told, or what several records say when read side by side.
 | `inlaws` | `false` leaves the parents and wider family of people who married in off the page. Spouses, their children and the whole side of your own partner stay. Nothing is removed from the files or the GEDCOM export. |
 | `memories_to` | Who collects memories. Adds a button to every person that helps a visitor write one down and copy it into a message. A shared page cannot save it itself. |
 | `history` | Events of their time for the timeline on the Numbers page: `{"when": "1941–1945", "title": "...", "text": "...", "source": {"title": "...", "url": "https://..."}, "lives": [{"people": ["petro"], "text": "Petro left for the front.", "docs": ["..."], "told_by": "...", "level": "question"}]}`. The event needs a link to its source. Each line about a person needs a record or a teller. `level` marks what is not proven. How many people were alive is counted, never typed. `part` on the first event of a period puts a heading above it, such as "Modern history". Bring the timeline up to the present year, and check in a dated source whether something still goes on |
+| `map` | Where people come from, for the Places page. See below. |
+| `period` | Real pictures of the region and the time. See below. |
 | `siblings` | Groups of brothers and sisters whose parents are not known: `{"people": [...], "level": "family", "told_by": "..."}` |
 | `photos` | `{"title": "...", "image": "photos/wedding.jpg", "people": [...]}` |
 | `lines` | Your own name for a family line, by its eldest person: `{"ivan": "Barvinok, Dub"}` |
 | `start` | What you had before the search: `{"date": "1 March 2026", "people": 12, "dated": 9, "parents": 7, "weddings": 1, "ancestors": 6, "back": 3, "earliest": 1930, "records": 0, "notes": {"people": "..."}}`. Numbers shows it beside the tree now. With a GEDCOM file, write only `date` and `records`: the merge counts the rest from the file. |
 | `against` | On a link: what speaks against it |
+
+## Places and pictures of the time
+
+```json
+"map": {
+  "outline": "ukraine",
+  "places": [{"name": "Vymyslivka", "at": [49.31, 26.12], "called": ["Vymysl"], "text": "One or two facts about it."}],
+  "sheet": {"title": "Military map, 1880s", "image": "photos/map.jpg", "source": {"title": "Wikimedia Commons", "url": "https://..."}, "pins": {"Vymyslivka": [25.4, 87.5]}}
+},
+"period": [{"title": "Farmer at the plough", "image": "photos/plough.jpg", "when": "1924", "where": "another village", "topic": "Work",
+  "credit": "Author, museum and number", "license": "Public domain", "source": {"title": "Where it was published", "url": "https://..."}}]
+```
+
+- **People find their place by themselves.** Someone stands at a place when `born_at`, `died_at`, `place`, an event or the code of a record contains its name. `called` lists other spellings, or the part of the word that never changes. Add `docs` when records from a parish are about people of another village, and `people` for anyone left over.
+- `at` is latitude and longitude. Many villages share a name: check the district. If you are not sure which one it is, leave it off the map and say so.
+- `outline` is a country from `assets/outlines/`. Make another with `python3 SKILL/scripts/outline.py Poland`. The borders are today's.
+- `sheet` is an old map, cut to the part with your villages. A pin is the distance from the left and from the top, in percent.
+- `period` pictures are grouped by `topic`. With `place` instead, a picture is shown beside that place. `credit`, `source` and `when` are required. These people are not your relatives, and the page says so.

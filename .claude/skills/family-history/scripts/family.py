@@ -15,7 +15,7 @@ OPEN = {"question", "likely"}
 
 def load(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    for key, empty in (("people", {}), ("links", []), ("docs", {}), ("questions", []), ("events", []), ("siblings", []), ("stories", []), ("photos", []), ("history", [])):
+    for key, empty in (("people", {}), ("links", []), ("docs", {}), ("questions", []), ("events", []), ("siblings", []), ("stories", []), ("photos", []), ("history", []), ("period", [])):
         data.setdefault(key, empty)
     return data
 
@@ -131,6 +131,8 @@ def hide_living(data):
         h["lives"] = [x for x in h.get("lives", []) if not hidden & set(x["people"])]
         for x in h["lives"]:  # who told it may be alive
             x.pop("told_by", None)
+    for z in data.get("map", {}).get("places", []):
+        z["people"] = [i for i in z.get("people", []) if i not in hidden]
     # a story or a photo with nobody named may show someone alive, so it goes too
     for kind in ("stories", "photos"):
         data[kind] = [x for x in data.get(kind, []) if x.get("people") and not hidden & set(x["people"])]
@@ -198,6 +200,8 @@ def without_inlaws(data):
         for x in h.get("lives", []):
             x["people"] = [j for j in x["people"] if j not in hidden]
         h["lives"] = [x for x in h.get("lives", []) if x["people"]]
+    for z in data.get("map", {}).get("places", []):
+        z["people"] = [j for j in z.get("people", []) if j not in hidden]
     names = [data["people"].pop(i)["name"] for i in list(data["people"]) if i in hidden]
     used = {d for x in [*data["people"].values(), *data["links"], *data["events"], *data["questions"], *data["siblings"], *data["stories"], *(x for h in data.get("history", []) for x in h.get("lives", []))] for d in x.get("docs", [])}
     for k in [k for k in data["docs"] if k not in used and names]:

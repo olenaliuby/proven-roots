@@ -81,10 +81,16 @@ for doc in data["docs"].values():
 for photo in data["photos"]:
     measure(photo)
     photo["image"] = (beside if a.link_images else inside)(photo["image"], 1400)
+sheet = data.get("map", {}).get("sheet")
+for picture_ in [*data["period"], *([sheet] if sheet else [])]:
+    measure(picture_)
+    picture_["image"] = (beside if a.link_images else inside)(picture_["image"], 2000 if picture_ is sheet else 1100)
 for person in data["people"].values():
     if person.get("photo"):
         person["photo"] = inside(person["photo"], 480)
 assets = Path(__file__).resolve().parent.parent / "assets"
+if isinstance(data.get("map", {}).get("outline"), str):  # the name of a country made with outline.py
+    data["map"]["outline"] = json.loads((assets / "outlines" / (data["map"]["outline"] + ".json")).read_text(encoding="utf-8"))
 page, css, js = ((assets / f"tree.{kind}").read_text(encoding="utf-8") for kind in ("html", "css", "js"))
 page = page.replace("/*CSS*/", css).replace("/*JS*/", js)
 payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")

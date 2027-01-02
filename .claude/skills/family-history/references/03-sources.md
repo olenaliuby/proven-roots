@@ -62,6 +62,20 @@ A map of the right year settles which village is meant, which district it was in
 | [Mapywig](https://mapywig.org/) | Polish military maps, mostly 1919–1939, including today's western Ukraine, Belarus and Lithuania |
 | [Maps of Poland and Central Europe](http://igrek.amzp.pl/) | A large index of scanned maps, by place |
 | [David Rumsey Collection](https://www.davidrumsey.com/) | Maps and atlases of the world |
+| [Three-verst military maps](https://commons.wikimedia.org/wiki/Category:Shubert%27s_maps_of_Podolia_Governorate) | 19th-century survey of the Russian Empire, here for Podolia. Every village is on it, with the number of houses |
+
+## Pictures of the time
+
+Clothes, houses, work and weddings of the region, for the Places page. Save the author, year, village, licence and link with every picture.
+
+| Where | What it has |
+|---|---|
+| [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Clothing_of_the_Podolians) | Old photographs and drawings with a stated licence. Search for the region, the nearest town and "postcards of" |
+| [Gallica](https://gallica.bnf.fr/) | National Library of France: portraits and travel albums of eastern Europe |
+| [Polona](https://polona.pl/) | National Library of Poland: postcards, albums and prints of the borderlands |
+| [Локальна історія](https://localhistory.org.ua/) | Ukrainian articles that publish museum photographs with their numbers |
+
+A work is usually free to use when its author has been dead for more than 70 years. Check the rule of your country before a page becomes public.
 
 ## War, arrest and famine
 

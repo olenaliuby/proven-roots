@@ -7,6 +7,8 @@ Things that went wrong, or nearly did.
 - **"It is not online" was often false.** A book missing from one catalogue was in a shared folder listed by another. Check at least three catalogues before writing that sentence.
 - **The village had other names.** Check spelling, renaming and neighbouring villages of the same name before concluding that a parish has no books.
 - **Finding one match is not reading the book.** The second person with the same name was a few pages later.
+- **A clerk's slip looked like a second man.** Two lists gave one father's name, four other records another. We nearly made two people of one. Ask first whether somebody simply made a mistake.
+- **Children without a surname hid in plain sight.** Their father had one. Fill it in from the father, and note where it came from.
 - **Wives vanished.** We recorded the husband from an old marriage and left out the bride. Add everyone a record names.
 - **Household lists were better than expected.** Where births were missing, they connected the generations.
 - **Zero from a broken search page is not zero.** One database returned an empty page for every query.

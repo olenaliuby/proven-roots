@@ -7,9 +7,9 @@
   "start": {"date": "1 March 2026", "people": 17, "dated": 15, "ancestors": 8, "earliest": 1905, "records": 0},
   "stories": [{"title": "The witness who became a godfather", "people": ["ivan", "maria", "hanna"], "text": ["Luka Klen stood as a witness when Ivan Barvinok married Maria Dub on 28 January 1896. Ivan was 22 and Maria 18.", "Three years later the same name returns. Luka Klen is the godfather of their daughter Hanna.", "No record says whether he was a relative or a neighbour."], "docs": ["marriage1896", "birth1899"]}],
   "people": {
-    "anna": {"name": "Anna Barvinok", "sex": "F", "born": "21 June 1988", "living": true},
+    "anna": {"name": "Anna Barvinok", "sex": "F", "born": "21 June 1988", "born_at": "Lviv", "living": true},
     "daniel": {"name": "Daniel Reed", "sex": "M", "born": "6 April 1986", "living": true},
-    "marko": {"name": "Marko Barvinok", "sex": "M", "born": "1991", "living": true},
+    "marko": {"name": "Marko Barvinok", "sex": "M", "born": "1991", "born_at": "Lviv", "living": true},
     "sofia": {"name": "Sofia Barvinok", "sex": "F", "born": "1983", "living": true, "note": "Half-sister of Anna and Marko."},
     "halyna": {"name": "Halyna Kravets", "sex": "F", "born": "1960", "living": true},
     "oleh": {"name": "Oleh Barvinok", "sex": "M", "born": "1958", "living": true},
@@ -44,7 +44,7 @@
     "nastia": {"name": "Anastasia Verba", "sex": "F", "born": "1985", "living": true},
     "thomas": {"name": "Thomas Reed", "sex": "M", "born": "1955", "living": true},
     "margaret": {"name": "Margaret Hill", "sex": "F", "born": "1958", "living": true},
-    "mila": {"name": "Mila Reed", "sex": "F", "born": "2018", "living": true}
+    "mila": {"name": "Mila Reed", "sex": "F", "born": "2018", "born_at": "Kyiv", "living": true}
   },
   "links": [
     {"child": "anna", "parents": ["oleh", "iryna"], "level": "family"},
@@ -96,5 +96,19 @@
     {"when": "1914–1918", "part": "The world wars", "title": "First World War", "source": {"title": "Wikipedia: World War I", "url": "https://en.wikipedia.org/wiki/World_War_I"}},
     {"when": "1941–1945", "title": "Second World War in Ukraine", "source": {"title": "Wikipedia: Eastern Front (World War II)", "url": "https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)"}, "lives": [{"people": ["petro"], "text": "Petro Barvinok left for the front in 1941.", "told_by": "Oleh Barvinok, from his father"}]},
     {"when": "1991", "part": "Modern history", "title": "Independence of Ukraine", "source": {"title": "Wikipedia: Declaration of Independence of Ukraine", "url": "https://en.wikipedia.org/wiki/Declaration_of_Independence_of_Ukraine"}}
+  ],
+  "map": {
+    "outline": "ukraine",
+    "places": [
+      {"name": "Vymyslivka", "at": [49.31, 26.12], "text": "An invented village, so the pin is invented too. The Barvinok family is in its records from 1896."},
+      {"name": "Lviv", "at": [49.8397, 24.0297]},
+      {"name": "Kyiv", "at": [50.45, 30.5241]}
+    ]
+  },
+  "period": [
+    {"title": "Young man in a winter cloak", "image": "period/young-man-1886.jpg", "when": "1886", "where": "Panivtsi, Podolia", "topic": "Clothes", "text": "Heavy felted cloak, sheepskin coat, lambskin hat and leather boots.", "credit": "Josef Kordysch, National Library of France", "license": "Public domain", "source": {"title": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Podolians._%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8F%D0%BD%D0%B8_1886.jpg"}},
+    {"title": "Woman with a spindle", "image": "period/woman-1886.jpg", "when": "1886", "where": "Podolia", "topic": "Clothes", "text": "Embroidered shirt, white apron, and a silk sash with tassels.", "credit": "Josef Kordysch, National Library of France", "license": "Public domain", "source": {"title": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Podolians.4_%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8F%D0%BD%D0%B8_1886.jpg"}},
+    {"title": "Painted oven", "image": "period/oven.jpg", "when": "early 20th century", "where": "Podolia", "topic": "Home", "credit": "author unknown", "license": "Public domain", "source": {"title": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Oven_in_Podolia_region,_Ukraine.jpg"}},
+    {"title": "The proposal", "image": "period/proposal-1875.jpg", "when": "1875", "where": "Podolia", "topic": "Wedding", "text": "The Polish word on the card means a proposal of marriage. Two young harvesters in summer clothes.", "credit": "Michał Greim", "license": "Public domain", "source": {"title": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:%C5%BBniwiarze_by_Michal_Greim.jpg"}}
   ]
 }
