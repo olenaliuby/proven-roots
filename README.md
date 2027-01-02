@@ -1,10 +1,10 @@
 # Proven roots
 
-A plan, from zero, for people who want to research their family history with Claude.
+A plan, from zero, for people who want to research their family history with Claude, Codex or another AI agent.
 
 ![A page of an old register turning into a family tree](assets/hero.png)
 
-You bring names, stories and old papers. Claude searches catalogues, reads handwritten books, writes down where each fact came from and draws the tree. You decide what is true.
+You bring names, stories and old papers. The agent, called Claude below, searches catalogues, reads handwritten books, writes down where each fact came from and draws the tree. You decide what is true.
 
 We worked this method out on a real family, in church and civil records of the 18th to 20th centuries. That family is not here: every person, village and archive code in the examples is invented.
 
@@ -12,11 +12,11 @@ We worked this method out on a real family, in church and civil records of the 1
 
 Three small steps. Each one is worth having even if you stop there. You do not need to know how to program.
 
-**1. Today, ten minutes: see your first tree.** Open [Claude Code](https://code.claude.com/docs/en/overview), in the terminal or the desktop app, and paste:
+**1. Today, ten minutes: see your first tree.** Open [Claude Code](https://code.claude.com/docs/en/overview) or [Codex](https://developers.openai.com/codex), in the terminal or the desktop app, and paste:
 
-> Help me start my family tree using https://github.com/olenaliuby/proven-roots. Copy it into a new folder on my computer and read its CLAUDE.md. I have ten minutes: ask me only about my parents and grandparents, then show me the tree.
+> Help me start my family tree using https://github.com/olenaliuby/proven-roots. Copy it into a new folder on my computer and read its AGENTS.md. I have ten minutes: ask me only about my parents and grandparents, then show me the tree.
 
-Names are enough. Skip what you do not know.
+Names are enough. Skip what you do not know. An ordinary chat window will not do: the agent has to keep files on your computer.
 
 **2. This week, one call.** Relatives are the only source that can disappear, so they come before any archive. Paste:
 
@@ -44,11 +44,13 @@ Install only the skill. In Claude Code:
 /plugin install proven-roots@proven-roots
 ```
 
-Or, for Codex and other agents that read skills:
+Or, for Codex, Gemini CLI, Cursor and other agents that read skills:
 
 ```bash
 npx skills add olenaliuby/proven-roots
 ```
+
+It needs Node 22 or later and asks which agent you use. Then say "help me start my family tree".
 
 ## The plan in one picture
 
@@ -112,7 +114,7 @@ To make yours, tell Claude: "Build the tree page." It keeps your family in `my-f
 | Say to Claude | You get |
 |---|---|
 | "Build the tree page" | One HTML file that opens without the internet |
-| "Make it an artifact" | The same page at a private claude.ai link |
+| "Make it an artifact" | The same page at a private claude.ai link. Only in Claude: elsewhere, send the file |
 | "Export a GEDCOM" | A file for MyHeritage, Ancestry, Gramps and other programs. Links in question go in as notes, never as parents |
 | "Put the findings into my original GEDCOM" | Your own file with everything still in it, plus the findings, photos and scans. It lists every line that changed |
 | "Put it in Obsidian" | A linked note for each person. What you write yourself is kept |
@@ -134,7 +136,8 @@ Any of them can leave out living people.
 | [07-lessons.md][] | Mistakes we made, so you can skip them |
 | [08-tree-page-style.md][] | Colours, type, layout and interaction rules |
 | [09-privacy.md][] | Living people, sharing, and what never to upload |
-| [SKILL.md][] | The rules Claude follows |
+| [SKILL.md][] | The rules the agent follows |
+| `AGENTS.md`, `CLAUDE.md`, `.agents/` | How each agent finds the skill |
 | `.claude/skills/family-history/` | The whole skill in one folder: instructions, scripts, letter templates, tree template |
 | `evals/`, `tests/` | [Trap cases](evals/README.md) that check whether Claude stays careful, and tests for every script |
 | `demo/` | An invented family with scans, proofs and a finished tree page |

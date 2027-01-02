@@ -193,7 +193,7 @@ def check(data, folder):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 2 or sys.argv[1] in ("-h", "--help"):
         raise SystemExit(__doc__)
     path = Path(sys.argv[1])
     family = load(path)

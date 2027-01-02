@@ -13,8 +13,6 @@ import json
 import re
 from pathlib import Path
 
-from PIL import Image, ImageOps
-
 from check_family import check
 from family import hide_living, independent, kinship, load, without_inlaws
 
@@ -45,6 +43,21 @@ if a.link_images:
 used = {}
 
 
+def opened(path):
+    """Only pictures need Pillow, so a first tree of names is built without installing anything."""
+    try:
+        from PIL import Image
+    except ImportError:
+        raise SystemExit(f"{path} is a picture, and pictures need Pillow. SKILL.md says how to install it.")
+    return Image.open(source.parent / path)
+
+
+def upright(path):
+    picture = opened(path)
+    from PIL import ImageOps
+    return ImageOps.exif_transpose(picture)
+
+
 def beside(path, size):
     """Write the picture into the folder and return its address from the page."""
     if path not in used:
@@ -52,7 +65,7 @@ def beside(path, size):
         while name in used.values():
             name = "x" + name
         used[path] = name
-        picture = Image.open(source.parent / path)
+        picture = opened(path)
         if picture.format == "JPEG" and max(picture.size) <= size * 1.15 and not picture.getexif():
             data_ = (source.parent / path).read_bytes()  # small enough, and with no camera or place data inside
         else:
@@ -62,7 +75,7 @@ def beside(path, size):
 
 
 def inside(path, size):
-    picture = ImageOps.exif_transpose(Image.open(source.parent / path)).convert("RGB")
+    picture = upright(path).convert("RGB")
     picture.thumbnail((size, size))
     buffer = io.BytesIO()
     picture.save(buffer, "JPEG", quality=80)
@@ -71,7 +84,7 @@ def inside(path, size):
 
 def measure(item):
     """The page keeps the place of a picture before it has loaded, so that the text under it does not jump."""
-    item["size"] = list(ImageOps.exif_transpose(Image.open(source.parent / item["image"])).size)
+    item["size"] = list(upright(item["image"]).size)
 
 
 for doc in data["docs"].values():
