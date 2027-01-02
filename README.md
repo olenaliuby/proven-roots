@@ -42,7 +42,7 @@ Everything below is for when you want more.
 
 Say "what is the next small step?" and Claude picks one. Or follow [the plan][] one stage at a time.
 
-- **You have a tree on MyHeritage, Ancestry or another site?** Export it as a GEDCOM file, the format every family tree site can save, put it in `my-family/inbox/`, and say "import my tree". If you have none, you do not need one. A photo of a tree drawn on paper works too.
+- **You have a tree on MyHeritage, Ancestry or another site?** Export it as a GEDCOM file, the format most family tree sites can save, put it in `my-family/inbox/`, and say "import my tree". If you have none, you do not need one. A photo of a tree drawn on paper works too.
 - **Where your files are.** Everything you add stays in the `my-family/` folder on your computer. Git ignores it, so none of it reaches GitHub.
 
 ### Already have a project folder?
