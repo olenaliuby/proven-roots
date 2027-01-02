@@ -948,7 +948,7 @@ nav button[aria-current=page]::before {
 .p:has(>.mk)>span:not(.mk) { padding-right: 14px; }
 .p:has(.av)::before { display: none; }
 .mk.likely { border: 0; color: var(--edge); }
-.mk.document { color: var(--soft); }
+:is(.mk.document,.mk.nodoc) { color: var(--soft); }
 .mk.question {
   background: #fdf0cc;
   color: #7a5200;
@@ -1060,6 +1060,7 @@ blockquote {
 }
 .p:has(>.mks)>span:not(.mks) { padding-right: 16px; }
 .p:has(>.mks .mk+.mk)>span:not(.mks) { padding-right: 34px; }
+.p:has(>.mks .mk+.mk+.mk)>span:not(.mks) { padding-right: 52px; }
 .intro {
   flex: none;
   margin: 0;
