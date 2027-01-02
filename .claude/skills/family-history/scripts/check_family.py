@@ -130,6 +130,20 @@ def check(data, folder):
             bad += [f"history {h['title']}: document {d} does not exist" for d in x.get("docs", []) if d not in docs]
             if not x["people"] or not x.get("docs") and not x.get("told_by"):
                 bad.append(f"history {h['title']}: \"{x['text'][:40]}\" names nobody or says nothing about how it is known")
+    map_ = data.get("map", {})
+    names = [z["name"] for z in map_.get("places", [])]
+    for z in map_.get("places", []):
+        bad += [f"map, {z['name']}: nobody is called {i}" for i in z.get("people", []) if i not in people]
+        bad += [f"map, {z['name']}: document {d} does not exist" for d in z.get("docs", []) if d not in docs]
+    sheet = [map_["sheet"]] if map_.get("sheet") else []
+    bad += [f"map, old sheet: a pin for {n}, which is not among the places" for s in sheet for n in s["pins"] if n not in names]
+    for z in [*data.get("period", []), *sheet]:
+        if not (folder / z["image"]).exists():
+            bad.append(f"{z['title']}: image {z['image']} not found")
+        if not z["source"].get("url", "").startswith("https://"):
+            bad.append(f"{z['title']}: the source needs a link")
+        if z.get("place") and z["place"] not in names:
+            bad.append(f"{z['title']}: {z['place']} is not among the places on the map")
     for kind in ("questions", "siblings", "stories"):
         for n, x in enumerate(data.get(kind, []), 1):
             bad += [f"{kind} {n}: document {d} does not exist" for d in x.get("docs", []) if d not in docs]

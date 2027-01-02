@@ -168,6 +168,7 @@ class Export(unittest.TestCase):
 
     def test_someone_not_linked_yet_does_not_stop_anything(self):
         data = json.loads(DEMO.read_text(encoding="utf-8"))
+        data.pop("period", None)  # the pictures stay with the demo
         data["people"]["stranger"] = {"name": "Unlinked Person", "died": "unknown"}
         for doc in data["docs"].values():
             doc.pop("image", None)

@@ -56,6 +56,14 @@ The last one is quick and strong. If a candidate was born 97 years before the fi
 
 Do not pick one quietly. Keep both, name both sources, and note why they might differ.
 
+**Start from human error.** A clerk copied last year's list, misheard a father's name or wrote the neighbour's. Whoever read the page later may have misread it. Relatives mix up brothers. So a single contradiction is not proof of two people, just as a single agreement is not proof of one.
+
+An example with invented names. Two lists call a man Danylo son of Ivan. Three censuses and his son's baptism call him son of Oleksii. House, wife, children and ages agree in all six. This is one man, and two lists copied one mistake. Follow Oleksii, and keep Ivan in the note with both codes.
+
+Split them only when something that cannot be a slip disagrees: two wives alive at once, children born too close together, a death before a later record, or both men in the same list.
+
+Other reasons for a difference:
+
 - A birth year changed on purpose, to join an army or avoid being taken for labour.
 - One name in several forms: church, state and home versions.
 - A widow recorded under her husband's surname.

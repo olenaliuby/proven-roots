@@ -154,6 +154,7 @@ def demo():
     shot(html[:end] + ';document.querySelectorAll(".zoom button")[2].click();' + html[end:], IMAGES / "demo-whole.png", 1440, 1000, raw="#side-all")
     shot(html, IMAGES / "demo-numbers.png", 1440, 1000, raw="#numbers")
     shot(html, IMAGES / "demo-questions.png", 1440, 1000, raw="#check")
+    shot(html, IMAGES / "demo-places.png", 1440, 1300, raw="#places")
 
 
 for job in sys.argv[1:] or ["records", "diagrams", "demo"]:

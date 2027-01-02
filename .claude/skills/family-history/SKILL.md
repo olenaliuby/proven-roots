@@ -41,6 +41,8 @@ Open only what the task needs. A narrow request, such as reading one page, needs
 **People**
 
 - Do not merge two people because their names match. Compare date, place and parents, and look for a rival with the same name.
+- People make mistakes: clerks, readers of old hands, relatives, you. A record that contradicts the others may be a slip, above all in a father's name, an age or a spelling. One contradiction neither splits a person in two nor rules a match out. Weigh the village, the wife, the children and the ages, keep both versions with their sources, and say which one you follow and why.
+- In Ukraine and most of its neighbours a child has the father's surname, and a woman takes her husband's when she marries. So a person without a surname gets the father's, in its feminine form where the language has one, and a daughter's maiden name is her father's. Write in `facts` that it was taken from the father until a record shows it. Exceptions: children born outside marriage often have the mother's surname, and before about 1800 many villagers had none that stayed the same.
 - Do not mix faiths: Orthodox, Roman Catholic, Greek Catholic, Jewish and Protestant records are separate books.
 - Tell lives, not only dates. For a wedding, a christening or another day, add an event: when, where, the ages the record gives, who was present and as what. Godparents and witnesses were usually relatives or neighbours, so they are clues as well.
 - Weather, prices or what happened in the village that day come from a source, and the source is written beside them. For a day since 1940 `python3 SKILL/scripts/weather.py DATE LAT LON` asks a weather archive. It sends the date and rough coordinates to a website, so ask first. Before 1940 use a journal or a newspaper of the time, or a memory, or leave it out. Never write what the weather "must have been".
@@ -67,17 +69,19 @@ Open only what the task needs. A narrow request, such as reading one page, needs
 
 ## First session
 
+Small first. Someone who sees five relatives on a page in ten minutes comes back; someone who gets a plan of eight stages does not.
+
 1. Run `python3 SKILL/scripts/new_project.py --language uk`, or `en`. These are the two languages of the tree page: for any other, use `en` and offer to translate the words at the top of the template. It creates `my-family/` with an empty family file, a search log and folders.
-2. Ask four things, no more, in one message:
-   - Who are you starting from? Yourself is fine.
-   - Which grandparents or great-grandparents can you name, and where did they live?
-   - Do you have a GEDCOM file, documents or notes? They go in `my-family/inbox/`.
-   - Is there an older relative you can call this week?
-3. **No GEDCOM? Start without one.** Never ask the user to make one or to sign up somewhere for it. Take whatever they have: names typed in the chat, a voice note, a photo of a paper tree, a list. Write the people straight into `family.json`, one generation at a time, starting with the user, and read the list back before you go on. A missing name or year is a question for a relative, not a reason to stop.
-4. If there is a GEDCOM file, import it: `python3 SKILL/scripts/gedcom_to_family.py my-family/inbox/FILE.ged my-family/gedcom.json --me "Name"`. Keep everything the search adds in `my-family/research.json`, and make `family.json` from the two with `merge_research.py`. Change `research.json`, never the other two. Read every note the merge names. See references/family-file.md.
-5. Put the first people and links in `my-family/family.json`, in the form shown in `references/family-file.md`. What relatives remember gets the level `family`.
-6. Build the tree at once: `python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html`. An early tree, even with five people, shows what is missing.
-7. End with who we know, what is contradictory, and up to ten questions for relatives, ordered by who might be able to answer.
+2. Ask one thing: their own name, and the names of their parents and grandparents, with a birth year or a village where they remember it. Say that gaps are fine. Do not ask about archives, files, faith or goals yet, and do not show the plan.
+3. Write these people into `my-family/family.json`, in the form shown in `references/family-file.md`, with the level `family`. Read the list back in one or two lines.
+4. Build the tree at once and show it: `python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html`.
+5. End with one next step, the smallest useful one, and nothing else. Usually it is a call to the oldest relative with up to five questions, or a photo of one paper. Ask whether they want to go on now or stop here.
+
+If they want more, take the next small step, one at a time: one more generation, one paper, one village on the map, then the stages in `references/01-plan.md`. Mention a stage only when they reach it. If they arrive with a clear task, a large tree or a folder of documents, skip the small steps and start there.
+
+**No GEDCOM? Start without one.** Never ask the user to make one or to sign up somewhere for it. Take whatever they have: names typed in the chat, a voice note, a photo of a paper tree, a list. A missing name or year is a question for a relative, not a reason to stop.
+
+**With a GEDCOM file,** import it: `python3 SKILL/scripts/gedcom_to_family.py my-family/inbox/FILE.ged my-family/gedcom.json --me "Name"`. Keep everything the search adds in `my-family/research.json`, and make `family.json` from the two with `merge_research.py`. Change `research.json`, never the other two. Read every note the merge names. See references/family-file.md.
 
 Do not search any archive in the first session unless the user asks.
 
@@ -129,7 +133,9 @@ Before each build, compare every name in the saved records with the tree, and ad
 
 The result is one self-contained file. It opens from disk and works as an artifact. Read `references/09-privacy.md` before sharing it, and use `--hide-living` for any page that people outside the family can open.
 
-The page has three parts. **Tree** shows ancestors only or the whole family, sideways, top down, as a circle or on a timeline. **Numbers** counts births, lives, names and ancestors found. **Proof** lists what is proven, what is not, and what to look for next. Selecting a person opens their life in order: ages, weddings, who was there, the records with transcripts and translations.
+The page has four parts. **Tree** shows ancestors only or the whole family, sideways, top down, as a circle or on a timeline. **Numbers** counts births, lives, names and ancestors found. **Proof** lists what is proven, what is not, and what to look for next. **Places** appears when the file has `map` or `period`: where people come from, on a map of today and on an old one, and real pictures of the region and the time. Selecting a person opens their life in order: ages, weddings, who was there, the records with transcripts and translations.
+
+Help people feel the time: when the villages are known, offer to add the map and ten to twenty period pictures of clothes, houses, work and weddings from the same region. Use real photographs and drawings only, never generated ones. Take them from a place that names the author, the year and the licence, and write all three down. Say plainly that the people in them are not relatives. Sources are in `references/03-sources.md`, the form in `references/family-file.md`.
 
 Portraits are optional: put them in `my-family/photos/` and add `"photo"` to the person. Never use a drawn or generated face for a real person.
 
