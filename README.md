@@ -103,6 +103,8 @@ Selecting a person tells their life in order: how old they were when they marrie
 
 **Numbers** counts births, lives, names and ancestors found. It compares what you started with and what you have now, and shows who still lacks a birth year, parents or a record. **Proof** lists what is proven, what is not, and what to look for next. **Places** puts the family on a map, on an old one too if you have it, and shows how people of that region dressed, lived and worked, in real photographs with their sources. Light and dark themes are included. The look and the reasons behind it are in [Tree page style][].
 
+![The Places page: a map with pins, the people of one village, and old photographs](.claude/skills/family-history/references/images/demo-places.png)
+
 To make yours, tell Claude: "Build the tree page." It keeps your family in `my-family/family.json` and writes `my-family/tree.html`.
 
 ## Take it anywhere
