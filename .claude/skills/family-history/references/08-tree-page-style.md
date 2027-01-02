@@ -89,7 +89,7 @@ Pressing something must not move anything else. The panel opens under the header
 
 ## Type sizes
 
-One grid holds every page: four columns with a `--gap` of 48px, and two on a tablet. Halves take two columns each, a wide chart takes three, and a phone has one. New blocks start on one of these lines. Everything pressed in a row is 44px tall.
+One grid holds every page: four columns with a `--gap` of 48px, and two on a tablet. Halves take two columns each, a wide chart takes three, and a phone has one. New blocks start on one of these lines. The tree keeps to it too: a card is one column wide and starts on the same lines, and the name of a group stands over its first card. Everything pressed in a row is 44px tall.
 
 Lines between cards cross as little as the layout allows. Where two families still cross, the line that goes sideways is broken for a moment, so a crossing never looks like a join. The gold path is never broken.
 
@@ -147,10 +147,21 @@ A life is told, not listed: "Married Maria Dub, aged 22, Sunday, in the parish c
 
 ![Numbers](images/demo-numbers.png)
 
-Counted from the family file, without people in question. The order is: how many people, generations and records, then the things people like to retell, then before and after the search, then the charts. What is still missing comes last. A name is counted only when it returns.
+Counted from the family file, without people in question. The order is: how many people, generations and records, then when people were born, which ancestors are found and how long people lived, then the things people like to retell, then before and after the search beside what is still missing, then the names. A name is counted only when it returns.
 
+- **Charts.** One scale for a chart, with quiet lines that carry the values, and a number only on the highest column. Columns are 24 pixels wide at most. Births are split by family line in the line's own colour, with a legend; every other chart has one neutral colour. A row that counts out of a whole shows the whole as a pale track. A card beside the pointer or the focused bar repeats the numbers, and a table under each column chart holds all of them, so nothing depends on colour or on hovering.
 - **Worth telling.** Each fact is worked out from the file: the longest life, the youngest mother, the widest gap between siblings, the most shared birthday, the usual day for a wedding. When one of the two dates is rough, it says "about". A fact that the family has too little data for is not shown. On a phone each fact is one row with its answer at the right.
-- **What the family lived through.** A timeline of history with our people beside it. The event has its own source. A person stands next to it only because a record or a relative says so, and a match by name alone keeps its question mark. The colour shows the family line. "At least 12 of our people were alive then" counts only people with a known birth and a later sign of life.
+
+## History
+
+![History](images/demo-history.png)
+
+A page of its own with up to four views. A view with nothing in it is not shown, and all of them are made from the family file, so a new story or fact appears after the next build.
+
+- **Through time.** The events of the time with our people beside them. The event has its own source. A person stands next to it only because a record or a relative says so, and a match by name alone keeps its question mark. The colour shows the family line. "At least 12 of our people were alive then" counts only people with a known birth and a later sign of life. A story with `when` stands inside the event of those years, or on its own line.
+- **Memories.** What relatives told, as cards with the words people repeat. The things in the stories, such as a violin or a pair of boots, are filters, from `things`.
+- **From the records.** Stories put together from records only, kept apart from what people remember.
+- **Good to know.** Short facts about the villages and the time, each with a link to its source.
 
 ## Proof
 
