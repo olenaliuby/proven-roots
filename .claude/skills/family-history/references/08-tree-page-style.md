@@ -79,7 +79,11 @@ In the circle the closest family fills the middle and is readable at once. Each 
 
 ![Timeline](images/demo-timeline.png)
 
-Black is a finished life and green runs to today. A bar fades out when the year of death is unknown. A ring marks a wedding. People without a single year are not given an invented place on the scale: they are counted under their line, and one press lists them, so nobody is lost.
+Black is a finished life and green runs to today. A bar fades out when the year of death is unknown. A ring marks a wedding. Someone without any year stands where their relatives' years point, with a dotted bar and the decade, "roughly 1950s". The person's page says that it is an estimate and not from a record. Estimates are never counted in Numbers.
+
+## Nothing jumps
+
+Pressing something must not move anything else. The panel opens under the header and over the page, the path to a person lies on top of the drawing, the filter count sits on the corner of its button, and a chosen button changes colour but not weight. Pictures keep their place while they load. To check, note where every control is, press each one, and compare.
 
 ## Many people at once
 
@@ -93,6 +97,7 @@ Hundreds of people cannot all be shown in full. Show less about each one as the 
 
 - "Whole" fits the width, not the height. A tall family then scrolls instead of shrinking to a strip.
 - Empty stretches between branches are closed up.
+- Choosing a family in the legend shows that family and the closest people, at a readable size. The others return when it is pressed again, or when someone from another family is opened.
 - In the circle, up to 90 people keep their first names from afar. With more, people are dots and the families carry the names.
 - What cannot be read at the size it is drawn is hidden until you come closer.
 
@@ -127,6 +132,9 @@ A life is told, not listed: "Married Maria Dub, aged 22, Sunday, in the parish c
 ![Numbers](images/demo-numbers.png)
 
 Counted from the family file, without people in question. The order is: how many people, generations and records, then the things people like to retell, then before and after the search, then the charts. What is still missing comes last. A name is counted only when it returns.
+
+- **Worth telling.** Each fact is worked out from the file: the longest life, the youngest mother, the widest gap between siblings, the most shared birthday, the usual day for a wedding. When one of the two dates is rough, it says "about". A fact that the family has too little data for is not shown. On a phone each fact is one row with its answer at the right.
+- **What the family lived through.** A timeline of history with our people beside it. The event has its own source. A person stands next to it only because a record or a relative says so, and a match by name alone keeps its question mark. The colour shows the family line. "At least 12 of our people were alive then" counts only people with a known birth and a later sign of life.
 
 ## Proof
 

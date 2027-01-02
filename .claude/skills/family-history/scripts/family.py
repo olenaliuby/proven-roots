@@ -15,7 +15,7 @@ OPEN = {"question", "likely"}
 
 def load(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    for key, empty in (("people", {}), ("links", []), ("docs", {}), ("questions", []), ("events", []), ("siblings", []), ("stories", []), ("photos", [])):
+    for key, empty in (("people", {}), ("links", []), ("docs", {}), ("questions", []), ("events", []), ("siblings", []), ("stories", []), ("photos", []), ("history", [])):
         data.setdefault(key, empty)
     return data
 
@@ -127,10 +127,14 @@ def hide_living(data):
             for k in ("docs", "told_by"):
                 group.pop(k, None)
     data["questions"] = [q for q in data["questions"] if not hidden & set(q.get("people", []))]
+    for h in data.get("history", []):
+        h["lives"] = [x for x in h.get("lives", []) if not hidden & set(x["people"])]
+        for x in h["lives"]:  # who told it may be alive
+            x.pop("told_by", None)
     # a story or a photo with nobody named may show someone alive, so it goes too
     for kind in ("stories", "photos"):
         data[kind] = [x for x in data.get(kind, []) if x.get("people") and not hidden & set(x["people"])]
-    used = {d for x in [*data["people"].values(), *data["links"], *data["events"], *data["questions"], *data.get("siblings", []), *data.get("stories", [])] for d in x.get("docs", [])}
+    used = {d for x in [*data["people"].values(), *data["links"], *data["events"], *data["questions"], *data.get("siblings", []), *data.get("stories", []), *(x for h in data.get("history", []) for x in h.get("lives", []))] for d in x.get("docs", [])}
     data["docs"] = {k: v for k, v in data["docs"].items() if k in used}
     # the keys can be names too, so replace them everywhere
     key = {i: f"living-{n}" for n, i in enumerate(sorted(hidden), 1)}
@@ -190,8 +194,12 @@ def without_inlaws(data):
                 x["people"] = [j for j in x["people"] if j not in hidden]
                 x["gone"] = not x["people"] or kind == "siblings" and len(x["people"]) < 2
         data[kind] = [x for x in data.get(kind, []) if not x.pop("gone", False)]
+    for h in data.get("history", []):
+        for x in h.get("lives", []):
+            x["people"] = [j for j in x["people"] if j not in hidden]
+        h["lives"] = [x for x in h.get("lives", []) if x["people"]]
     names = [data["people"].pop(i)["name"] for i in list(data["people"]) if i in hidden]
-    used = {d for x in [*data["people"].values(), *data["links"], *data["events"], *data["questions"], *data["siblings"], *data["stories"]] for d in x.get("docs", [])}
+    used = {d for x in [*data["people"].values(), *data["links"], *data["events"], *data["questions"], *data["siblings"], *data["stories"], *(x for h in data.get("history", []) for x in h.get("lives", []))] for d in x.get("docs", [])}
     for k in [k for k in data["docs"] if k not in used and names]:
         del data["docs"][k]
     return names

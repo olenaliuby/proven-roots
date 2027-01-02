@@ -104,6 +104,17 @@ class Export(unittest.TestCase):
         self.assertTrue(any("second copy" in x for x in said))
         self.assertEqual({r for r, _, _ in missing(src, out)} - {"@X04@"}, {"@F1@", "@X03@"})  # the twin, and the nameless wife whose place in the family Olha takes
 
+    def test_reasons_and_questions_reach_the_gedcom(self):
+        from export import gedcom
+        data = {"title": "T", "language": "en", "docs": {}, "events": [], "people": {"1": {"name": "Hanna Test"}, "2": {"name": "Petro Test"}},
+                "links": [{"child": "1", "parents": ["2"], "level": "likely", "fits": ["The village is the same."], "against": ["The surname differs."], "settle": ["The birth record."]}],
+                "questions": [{"title": "Is this our Petro?", "people": ["2"], "fits": ["The age fits."]}],
+                "history": [{"when": "1914", "title": "The war", "source": {"title": "S", "url": "https://example.org"}, "lives": [{"people": ["2"], "text": "He came back.", "told_by": "Hanna", "level": "question"}]}]}
+        gedcom(data, self.dir / "r.ged")
+        text = (self.dir / "r.ged").read_text(encoding="utf-8")
+        for part in ("The village is the same.", "The surname differs.", "The birth record.", "Open question: Is this our Petro?", "The age fits.", "1914, The war: He came back.", "In question, not a fact."):
+            self.assertIn(part, text)
+
     def test_inlaws_leave_the_page_but_not_the_family(self):
         from family import without_inlaws
         kid = lambda c, *p: {"child": c, "parents": list(p), "level": "family"}

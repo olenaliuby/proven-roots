@@ -68,11 +68,18 @@ def inside(path, size):
     return "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode()
 
 
+def measure(item):
+    """The page keeps the place of a picture before it has loaded, so that the text under it does not jump."""
+    item["size"] = list(ImageOps.exif_transpose(Image.open(source.parent / item["image"])).size)
+
+
 for doc in data["docs"].values():
     doc.pop("page", None)  # the whole page stays on this computer
     if doc.get("image"):
+        measure(doc)
         doc["image"] = (beside if a.link_images else inside)(doc["image"], 1400)
 for photo in data["photos"]:
+    measure(photo)
     photo["image"] = (beside if a.link_images else inside)(photo["image"], 1400)
 for person in data["people"].values():
     if person.get("photo"):
