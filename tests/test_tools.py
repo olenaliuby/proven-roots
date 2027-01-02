@@ -55,6 +55,12 @@ class Tools(unittest.TestCase):
         self.assertIn("pictures need Pillow", pictures.stderr)
         self.assertNotIn("Traceback", pictures.stderr)
 
+    def test_agents_can_ask_the_checks_for_help(self):
+        for name in ("check_family", "coverage"):
+            r = subprocess.run([sys.executable, SCRIPTS / f"{name}.py", "--help"], capture_output=True, text=True)
+            self.assertIn(f"{name}.py my-family/", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+
     def test_every_agent_finds_the_same_skill(self):
         self.assertEqual((ROOT / ".agents/skills/family-history/SKILL.md").read_text(encoding="utf-8"), (ROOT / ".claude/skills/family-history/SKILL.md").read_text(encoding="utf-8"))
         self.run_("new_project")

@@ -50,7 +50,7 @@ Or, for Codex, Gemini CLI, Cursor and other agents that read skills:
 npx skills add olenaliuby/proven-roots
 ```
 
-It asks which agent you use. Then say "help me start my family tree".
+It needs Node 22 or later and asks which agent you use. Then say "help me start my family tree".
 
 ## The plan in one picture
 
