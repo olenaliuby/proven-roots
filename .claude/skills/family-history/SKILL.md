@@ -132,4 +132,6 @@ The page has three parts. **Tree** shows ancestors only or the whole family, sid
 
 Portraits are optional: put them in `my-family/photos/` and add `"photo"` to the person. Never use a drawn or generated face for a real person.
 
-Before you show it, open it at 1440 and at 390 pixels, in both themes, and click through every view. Nobody may disappear after a change: compare the number of people. Other rules for the page are in `references/08-tree-page-style.md`.
+A couple is one double card, and children hang from the couple. From afar a card shows less, but nobody is left out. Text has six sizes, each with one job: do not add another.
+
+Before you show it, open it at 1440 and at 390 pixels, in both themes, and click through every view, with the whole family and zoomed out as well. Nobody may disappear after a change: compare the number of people. Other rules for the page are in `references/08-tree-page-style.md`.

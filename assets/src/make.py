@@ -146,12 +146,12 @@ def demo():
     dark = html.replace('localStorage.getItem("theme") === "dark"', "true")
     shot(html, IMAGES / "demo-light.png", 1440, 900, raw="#ivan")
     shot(dark, IMAGES / "demo-dark.png", 1440, 900, raw="#ivan")
-    shot(html, IMAGES / "demo-circle.png", 1440, 1060, raw="#circle-all")
-    shot(dark, IMAGES / "demo-circle-dark.png", 1440, 1060, raw="#circle-all")
+    shot(html, IMAGES / "demo-circle.png", 1440, 1000, raw="#circle-all")
+    shot(dark, IMAGES / "demo-circle-dark.png", 1440, 1000, raw="#circle-all")
     shot(html, IMAGES / "demo-down.png", 1440, 900, raw="#down")
     shot(html, IMAGES / "demo-timeline.png", 1440, 1000, raw="#time-all")
-    shot(html, IMAGES / "demo-whole.png", 1440, 1000, raw="#side-all")
-    shot(html, IMAGES / "demo-families.png", 1440, 1000, raw="#families")
+    end = html.rindex("</script>")  # the whole family from afar: press the "whole" button
+    shot(html[:end] + ';document.querySelectorAll(".zoom button")[2].click();' + html[end:], IMAGES / "demo-whole.png", 1440, 1000, raw="#side-all")
     shot(html, IMAGES / "demo-numbers.png", 1440, 1000, raw="#numbers")
     shot(html, IMAGES / "demo-questions.png", 1440, 1000, raw="#check")
 

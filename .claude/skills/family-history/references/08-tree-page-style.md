@@ -27,23 +27,36 @@ Each family line is a small dot on the card, never a coloured edge.
 
 ## Type
 
-- **Alumni Sans**, light, for the title, names and headings, at 26 pixels or more. It is narrow, so long double surnames fit.
+- **Alumni Sans**, light, for the title and headings only, never below 24 pixels. It is narrow, so long double surnames fit.
 - **Onest** for everything else. It has Latin and Cyrillic.
-- **JetBrains Mono** for years and counts, so that dates line up.
-- 16 pixels for text, 12.5 for years. Cards open at full size: smaller text cannot be read on a phone.
+- Six sizes, each with one job. They are variables at the end of the styles in `assets/tree.html`. Do not add a seventh.
+
+| Variable | Size | Job |
+|---|---|---|
+| `--title` | 52, 42 on a phone | The name of the page or the person |
+| `--sect` | 30, 27 on a phone | A section |
+| `--lead` | 18 | The one paragraph to read first |
+| `--text` | 16 | Text, names, buttons |
+| `--meta` | 14, soft | Dates, places, sources, archive codes |
+| `--small` | 13, soft | The key and labels on charts |
+
+Ink is for what people came to read, soft grey for what supports it. When two things compete, make one quieter instead of making the other louder.
 
 For another alphabet, check that both fonts contain it, or replace them.
 
 ## Cards and lines
 
 - Sideways, you are on the left and your parents to the right. Top down, you are at the bottom. Names stay horizontal and readable.
+- A couple is one double card with rings where the two meet. Someone with two partners stands between them.
+- One line runs from the rings to each child. Two lines appear only when one of the two parents is not proven.
+- Lines of different families never share the same upright.
 - Lines leave the middle of a card, turn once with a small curve, and enter the middle of the next.
 - Two separate facts, each with its own mark. A tick means that a record names the person. A wave or a question mark tells how sure the kinship is. Someone can have both. A person known only from relatives has none. Colour is never the only sign.
 - Under the name are the years and the age at death. "~" means that a date is not exact.
 - "+4" on a card means four relatives are folded there. One press opens them in place.
 - Flat paper and white cards. Shadows only on things that lie above the page: search results, filters, a record.
 - The first screen says whose family it is and shows that person with their parents and grandparents.
-- The page opens close enough to read. Fitting the whole tree on the screen makes it unreadable. A small map in the corner shows where you are.
+- The page opens close enough to read. A small map in the corner shows where you are.
 
 ## Tree
 
@@ -62,11 +75,35 @@ With the whole family on the page, each line has its own band, so branches do no
 
 ![Circle](images/demo-circle.png)
 
-In the circle the starting person, brothers, sisters, partner and children are in the middle. Each grandparent has a sector, each generation a ring, and each person an angle of their own, so names do not collide. When there are many people the circle grows: text is never made smaller to fit.
+In the circle the closest family fills the middle and is readable at once. Each grandparent has a sector with its name around the edge, each generation a ring, and each person an angle of their own. Lines go straight out, along a ring, and out again, so they never cross the middle. A thick bar joins a couple. When there are many people the circle grows: text is never made smaller to fit.
 
 ![Timeline](images/demo-timeline.png)
 
-Black is a finished life and green runs to today. A bar fades out when the year of death is unknown. A ring marks a wedding. Someone without years is placed by their relatives and drawn dotted, so nobody is lost.
+Black is a finished life and green runs to today. A bar fades out when the year of death is unknown. A ring marks a wedding. Someone without any year stands where their relatives' years point, with a dotted bar and the decade, "roughly 1950s". The person's page says that it is an estimate and not from a record. Estimates are never counted in Numbers.
+
+## Nothing jumps
+
+Pressing something must not move anything else. The panel opens under the header and over the page, the path to a person lies on top of the drawing, the filter count sits on the corner of its button, and a chosen button changes colour but not weight. Pictures keep their place while they load. To check, note where every control is, press each one, and compare.
+
+## Layout
+
+Every page starts on the line of the header. What belongs together stands side by side on a wide screen: before and after the search with the ancestors found, births with lifespans, women's names with men's. On a phone they follow each other. A new page or list opens at its top. With a person open, the controls under the panel are hidden instead of cut in half.
+
+## Many people at once
+
+Hundreds of people cannot all be shown in full. Show less about each one as the view gets wider, never fewer people.
+
+| How close | A card shows |
+|---|---|
+| Close | Name, years, portrait, marks |
+| Further | The first name in large letters, on the colour of its line |
+| Far | Only the colour |
+
+- "Whole" fits the width, not the height. A tall family then scrolls instead of shrinking to a strip.
+- Empty stretches between branches are closed up.
+- Choosing a family in the legend shows that family and the closest people, at a readable size. The others return when it is pressed again, or when someone from another family is opened.
+- In the circle, up to 90 people keep their first names from afar. With more, people are dots and the families carry the names.
+- What cannot be read at the size it is drawn is hidden until you come closer.
 
 ## Family lines
 
@@ -76,15 +113,17 @@ Everyone belongs to the line of one grandparent, or to the partner's side. A lin
 
 Always in this order:
 
-1. Name, the spelling used in old records, a portrait if there is one
-2. What they are to you, their years, and one line: how long they lived, their age at the wedding, how many children
-3. How sure the kinship is, and how many records name them
-4. Family stories, the first one open
-5. Parents, partner, children
-6. The records: picture, code, translation, original text
+1. Name, a portrait if there is one, what they are to you, their years
+2. One line: how long they lived, their age at the wedding, how many children
+3. A short biography, in the largest text on the panel
+4. One quiet line: how sure the kinship is, and how many records name them
+5. Family stories, the first one open
+6. Family, as plain rows: parents, partner, children, brothers and sisters
 7. Their life in order, the first five events, the rest one press away
-8. Each unproven link on the way to this person: why, what fits, what is missing, what would settle it
-9. Brothers and sisters
+8. Other facts, then the records, then photos
+9. Each unproven link on the way to this person: why, what fits, what is missing, what would settle it
+
+In a record the picture and the translation come first. The archive code is under them.
 
 If almost nothing is known, the page says so and asks relatives to help.
 
@@ -96,13 +135,16 @@ A life is told, not listed: "Married Maria Dub, aged 22, Sunday, in the parish c
 
 ![Numbers](images/demo-numbers.png)
 
-Counted from the family file, without people in question. A few things people like to retell come first. A name is counted only when it returns.
+Counted from the family file, without people in question. The order is: how many people, generations and records, then the things people like to retell, then before and after the search, then the charts. What is still missing comes last. A name is counted only when it returns.
+
+- **Worth telling.** Each fact is worked out from the file: the longest life, the youngest mother, the widest gap between siblings, the most shared birthday, the usual day for a wedding. When one of the two dates is rough, it says "about". A fact that the family has too little data for is not shown. On a phone each fact is one row with its answer at the right.
+- **What the family lived through.** A timeline of history with our people beside it. The event has its own source. A person stands next to it only because a record or a relative says so, and a match by name alone keeps its question mark. The colour shows the family line. "At least 12 of our people were alive then" counts only people with a known birth and a later sign of life.
 
 ## Proof
 
 ![Proof](images/demo-questions.png)
 
-Three lists: proven, unproven, and what to look for. Each item is one line until it is opened. The unproven link that most people depend on comes first. Relatives often answer one within a day of seeing it. When a question is settled, remove it from here and record the decision.
+Three lists: proven, unproven, and what to look for. Each item is one line until it is opened. On a phone every list keeps its label, because the table heads are gone. The unproven link that most people depend on comes first. Relatives often answer one within a day of seeing it. When a question is settled, remove it from here and record the decision.
 
 ## What we removed
 
@@ -110,8 +152,19 @@ Fan charts with names squeezed into wedges, silhouettes instead of missing portr
 
 ## Changing the look
 
-Edit the variables at the top of `assets/tree.html`. To go further, ask:
+Edit the variables in `assets/tree.html`. To go further, ask:
 
 > Use the family-history skill. Keep the data and the rules, and change the look to [describe it]. Show me light and dark, at 1440 and 390 pixels.
 
+Before you show it, look at each page and ask what the eye meets first. If the answer is a label, a code or a button, the order is wrong. Then check:
+
+- the whole family, all four drawings, from afar and close, not only the first screen
+- who is a couple, without reading anything
+- a person with many stories and a person with almost nothing
+- the keyboard: arrows move between people, and closing a person returns to where you were
+
 A link can open one person or one view: `tree.html#ivan`, `tree.html#numbers`, `tree.html#check`, `tree.html#circle`, `tree.html#time-all` for a timeline of everyone.
+
+## Much to read
+
+Short lines first, the rest on a press, and nothing is dropped. A person with more than two records shows the first in full and the others as rows with a small picture. "Why likely" gives the reason in one sentence and opens into what speaks for and against. "What to look for" is a list of titles with the record to order. The Numbers page has a row of section names that stays at the top. The timeline is split into periods.

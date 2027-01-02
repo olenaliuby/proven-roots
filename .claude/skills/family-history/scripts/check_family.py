@@ -122,6 +122,14 @@ def check(data, folder):
                 bad.append(f"{who}: names no people")
             if x.get("image") and not (folder / x["image"]).exists():
                 bad.append(f"{who}: image {x['image']} not found")
+    for h in data.get("history", []):
+        if not h["source"].get("url", "").startswith("https://"):
+            bad.append(f"history {h['title']}: the source needs a link")
+        for x in h.get("lives", []):
+            bad += [f"history {h['title']}: nobody is called {i}" for i in x["people"] if i not in people]
+            bad += [f"history {h['title']}: document {d} does not exist" for d in x.get("docs", []) if d not in docs]
+            if not x["people"] or not x.get("docs") and not x.get("told_by"):
+                bad.append(f"history {h['title']}: \"{x['text'][:40]}\" names nobody or says nothing about how it is known")
     for kind in ("questions", "siblings", "stories"):
         for n, x in enumerate(data.get(kind, []), 1):
             bad += [f"{kind} {n}: document {d} does not exist" for d in x.get("docs", []) if d not in docs]

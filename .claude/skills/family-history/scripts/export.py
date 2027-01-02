@@ -149,14 +149,25 @@ def gedcom(data, out, proven=False, ids=None):
             put(2, "PLAC", e["place"])
         put(2, "NOTE", "\n".join(event_lines(e, WORDS["en"], people)))
         cite(2, e.get("docs", []))
+
+    def reasons(z):
+        """What speaks for it, what speaks against it, and what would settle it."""
+        return "".join(f"\n{WORDS['en'].get(k, k.capitalize())}: {' '.join(listed(z[k]))}" for k in ("why", "fits", "against", "missing", "settle") if z.get(k))
     good = {"document", "family"} | (set() if proven else {"likely"})
     families, notes = {}, {i: [] for i in people}
     for link in data["links"]:
         if link["level"] not in good:
-            told = f"{WORDS['en'][link['level']].capitalize()}, not a fact: {link_title(link, people)}." + "".join(
-                f"\n{WORDS['en'][k]}: {'; '.join(listed(link.get(k)))}" for k in ("why", "fits", "missing", "settle") if link.get(k))
+            told = f"{WORDS['en'][link['level']].capitalize()}, not a fact: {link_title(link, people)}." + reasons(link)
             for i in [link["child"]] if "child" in link else link["couple"]:
                 notes[i].append(told)
+    for q in data.get("questions", []):
+        for i in q["people"]:
+            notes[i].append(f"Open question: {q['title']}{reasons(q)}")
+    for h in data.get("history", []):
+        for x in h.get("lives", []):
+            for i in x["people"]:
+                told = "" if not x.get("level") else f"\n{WORDS['en'][x['level']].capitalize()}, not a fact."
+                notes[i].append(f"{h['when']}, {h['title']}: {x['text']}{told}" + (f"\n{x['told_by']}" if x.get("told_by") else ""))
     above = {}
     for link in data["links"]:
         if "child" in link and link["level"] in good:
@@ -247,7 +258,7 @@ def gedcom(data, out, proven=False, ids=None):
                 if e.get("over"):
                     put(1, "DIV", "Y")
         for link in f["links"] + [k for _, ks in f["children"] for k in ks]:
-            put(1, "NOTE", f"{link_title(link, people)}: {WORDS['en'][link['level']]}")
+            put(1, "NOTE", f"{link_title(link, people)}: {WORDS['en'][link['level']]}{reasons(link)}")
             cite(1, link.get("docs", []), 3 if link["level"] == "document" else 1)
     for i, d in docs.items():
         put(0, "SOUR", ref=sid[i])
@@ -261,6 +272,11 @@ def gedcom(data, out, proven=False, ids=None):
             put(1, "NOTE", f"Translation ({language}): {text}")
         if d.get("image"):
             picture(1, d["image"], d["title"])
+    for n, z in enumerate((z for z in data.get("photos", []) if not z["people"]), 1):  # a picture of nobody in particular still belongs to the file
+        put(0, "OBJE", ref=f"@{mark}M{n}@")
+        put(1, "FILE", z["image"])
+        put(2, "FORM", Path(z["image"]).suffix[1:].lower().replace("jpeg", "jpg"))
+        put(2, "TITL", z["title"])
     put(0, "TRLR")
     Path(out).write_text("\ufeff" + "\n".join(lines) + "\n", encoding="utf-8")
     left = sum(k["level"] not in good for k in data["links"])

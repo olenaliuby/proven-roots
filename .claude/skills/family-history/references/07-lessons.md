@@ -40,3 +40,10 @@ Things that went wrong, or nearly did.
 - **Working notes are not for relatives.** "One duplicate removed" says what you did, not who someone was. Keep it out of the page.
 - **Save the photos on the day of the export.** Photo links in a MyHeritage GEDCOM file stop working after about a week. The file alone does not keep the pictures.
 - **A line that is not GEDCOM is still data.** Notes can contain raw line breaks. Half of one note was skipped in silence because of that.
+- **Partners spaced like siblings are not seen as a couple.** Ours were two cards with the same gap as brothers and sisters. Put them in one frame and hang the children from it.
+- **Look at the whole family, not only the first screen.** Our page opened well, but the button that showed everyone drew an unreadable strip, the circle was a tangle and the timeline began with people who have no dates.
+- **Too many text sizes is the same as none.** With 21 sizes, most within two pixels of each other, nothing looked more important than anything else.
+- **Controls that jump make a page feel broken.** Opening a person once removed one line above the tree, and everything moved up under the reader's finger. Measure positions before and after each press: looking at still pictures does not show it.
+- **Check that the export holds everything, field by field.** Our GEDCOM file had every record and story, but not the arguments for and against a likely link, the open questions or some photo titles. Nobody noticed until each text on the page was looked up in the file.
+- **Put history next to people, not on them.** Living in a year of famine does not mean a story about it. Write what a record or a relative says, and leave the rest as a count.
+- **One class name, one thing.** The rings between partners took a name that the "why likely" section already had, and on 133 panels that text collapsed into a small circle. Before adding a class, search the page for its name. After any change, open every person, record and story by script at phone and computer width, and look for texts that overlap.

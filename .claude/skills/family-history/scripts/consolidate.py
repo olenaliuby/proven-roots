@@ -115,11 +115,17 @@ def add_person(old, fresh, said):
                 mine[0]["k"].append(new("NOTE", f"Earlier in this file: {a[0]['v']}"))
                 said.append(f"{bare(name['v'])}: {tag} {a[0]['v']} -> {b[0]['v']}")
                 a[0]["v"] = b[0]["v"]
+            elif b and part == "PLAC" and a[0]["v"] != b[0]["v"]:
+                mine[0]["k"].append(new("NOTE", f"Place on the family page: {b[0]['v']}"))
     for tag in ("SEX", "OCCU", "EDUC", "RESI"):
-        if not kids(old, tag):
-            old["k"] += kids(fresh, tag)
+        have = {k["v"] for k in kids(old, tag)}
+        old["k"] += [k for k in kids(fresh, tag) if not have or tag in ("OCCU", "EDUC") and k["v"] not in have]
     old["k"] += [k for k in fresh["k"] if k["t"] in ("CHR", "BURI", "EVEN", "NOTE", "SOUR")]
-    have = {Path(f["v"]).name for o in kids(old, "OBJE") for f in kids(o, "FILE")}
+    have = {Path(f["v"]).name: o for o in kids(old, "OBJE") for f in kids(o, "FILE")}
+    for o in kids(fresh, "OBJE"):  # a photo that is already there gets the title we gave it
+        mine, title = have.get(Path(kids(o, "FILE")[0]["v"]).name), kids(o, "TITL")
+        if mine and title and title[0]["v"] not in {k["v"] for k in kids(mine, "TITL")}:
+            mine["k"].append(new("NOTE", title[0]["v"]) if kids(mine, "TITL") else title[0])
     old["k"] += [o for o in kids(fresh, "OBJE") if Path(kids(o, "FILE")[0]["v"]).name not in have and (not have or kids(o, "TITL"))]  # the page's cropped portrait is not needed beside the photo itself
 
 
@@ -167,7 +173,7 @@ def consolidate(original, data, out, photos=None, images=None, same=()):
     for r in ours:
         if r["t"] == "INDI" and r["ref"] in at:
             add_person(at[r["ref"]], r, said)
-        elif r["t"] in ("INDI", "SOUR") and r["ref"]:
+        elif r["t"] in ("INDI", "SOUR", "OBJE") and r["ref"]:
             base.append(r)
     used, page = set(), set(ids.values())
     spouses = lambda f: {k["v"] for k in kids(f, "HUSB", "WIFE")}
@@ -222,9 +228,9 @@ def consolidate(original, data, out, photos=None, images=None, same=()):
     for r in (r for r in base if r["t"] == "INDI"):  # the links from people to families are written again from the families
         kept = [k for k in r["k"] if k["t"] not in ("FAMS", "FAMC")]
         r["k"] = kept + [new("FAMS", f["ref"]) for f in families if r["ref"] in spouses(f)] + [new("FAMC", f["ref"]) for f in families if r["ref"] in children(f)]
-    order = {"HEAD": 0, "SUBM": 1, "INDI": 2, "FAM": 3, "SOUR": 4}
-    base.sort(key=lambda r: order.get(r["t"], 5))
-    for f in (f for r in base for o in kids(r, "OBJE") for f in kids(o, "FILE")):
+    order = {"HEAD": 0, "SUBM": 1, "INDI": 2, "FAM": 3, "SOUR": 4, "OBJE": 5}
+    base.sort(key=lambda r: order.get(r["t"], 6))
+    for f in (f for r in base for o in [r, *kids(r, "OBJE")] if o["t"] == "OBJE" for f in kids(o, "FILE")):
         if images and (Path(images) / f["v"]).is_file():
             (out.parent / f["v"]).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(images) / f["v"], out.parent / f["v"])
@@ -267,7 +273,7 @@ if __name__ == "__main__":
     for ref, path, value in gone:
         print("GONE   ", ref, path, value[:100])
     made = read(a.out)
-    lost = {f["v"] for r in made for o in kids(r, "OBJE") for f in kids(o, "FILE") if not f["v"].startswith("http") and not (Path(a.out).parent / f["v"]).is_file()}
+    lost = {f["v"] for r in made for o in [r, *kids(r, "OBJE")] if o["t"] == "OBJE" for f in kids(o, "FILE") if not f["v"].startswith("http") and not (Path(a.out).parent / f["v"]).is_file()}
     for f in sorted(lost):
         print("NO FILE", f)
     print(f"{sum(r['t'] == 'INDI' for r in read(a.original))} -> {sum(r['t'] == 'INDI' for r in made)} people. Original lines not kept as they were: {len(gone)}")

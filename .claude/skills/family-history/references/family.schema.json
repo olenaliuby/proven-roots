@@ -96,6 +96,12 @@
     },
     "inlaws": {
       "type": "boolean"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/history"
+      }
     }
   },
   "$defs": {
@@ -607,6 +613,83 @@
         },
         "told_by": {
           "type": "string"
+        }
+      }
+    },
+    "history": {
+      "type": "object",
+      "required": [
+        "when",
+        "title",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "title",
+            "url"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          }
+        },
+        "lives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "people",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "people": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "text": {
+                "type": "string"
+              },
+              "docs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "told_by": {
+                "type": "string"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "likely",
+                  "question"
+                ]
+              }
+            }
+          }
         }
       }
     }
