@@ -146,7 +146,7 @@ Add `--hide-living` to any of them before it leaves the family. GEDCOM cannot sh
 
 People live in `my-family/family.json`; the look lives in `assets/tree.css`, the behaviour in `assets/tree.js` and the frame in `assets/tree.html`. The script puts the three into one page. Start from them, not from an empty file.
 
-**Keep the page and the facts apart.** `family.json` is the source. The page only draws it and holds no fact of its own, so never correct a name or a date in the HTML. For a page on the web add `--split`: `index.html` is the look, `tree-data.json` is the family, `photos/` has the pictures. After a new fact, build again and publish only the files that changed, usually `tree-data.json` and a picture. After a change of look, only `index.html`.
+**Keep the page and the facts apart.** `family.json` is the source. The page only draws it and holds no fact of its own, so never correct a name or a date in the HTML. For a page on the web add `--split`: `index.html` is the look, `tree-data.json` is the family, `photos/` has the pictures. After a new fact, build again and publish only the files that changed, usually `tree-data.json` and a picture. After a change of look, only `index.html`. If the script names pictures that are not on the page, leave them out: they may show someone who is hidden now.
 
 ```
 python3 SKILL/scripts/check_family.py my-family/family.json
