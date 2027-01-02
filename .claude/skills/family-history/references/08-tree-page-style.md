@@ -53,7 +53,7 @@ For another alphabet, check that both fonts contain it, or replace them.
 - One line runs from the rings to each child. Two lines appear only when one of the two parents is not proven.
 - Lines of different families never share the same upright.
 - Lines leave the middle of a card, turn once with a small curve, and enter the middle of the next.
-- Two separate facts, each with its own mark. A tick means that a record names the person. A wave or a question mark tells how sure the kinship is. Someone can have both. A person known only from relatives has none. A crossed-out sheet stands beside them when relatives confirmed the parents of someone found in the records, or `told_by` names who confirmed it, and no record names either parent yet. Colour is never the only sign.
+- Two separate facts, each with its own mark. A written sheet means that a record names the person. A wave or a question mark tells how sure the kinship is. Someone can have both. A person known only from relatives has none. The same sheet crossed out stands beside them when relatives confirmed the parents of someone found in the records, or `told_by` names who confirmed it, and no record names either parent yet. Colour is never the only sign. All marks share one 16px box, one line weight and one grey, and only the question mark is amber. The legend is also a filter: pressing a mark leaves its people lit, dims the rest and shows how many there are.
 - Under the name are the years and the age at death. "~" means that a date is not exact.
 - "+4" on a card means four relatives are folded there. One press opens them in place.
 - Flat paper and white cards. Shadows only on things that lie above the page: search results, filters, a record.

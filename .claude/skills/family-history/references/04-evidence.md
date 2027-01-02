@@ -8,10 +8,10 @@ The level belongs to a **link** between two people, not to a person.
 
 | Level | Use it when | On the tree |
 |---|---|---|
-| `document` | A record states this relation, and it is clearly about these two people | Check mark |
-| `family` | Relatives confirm it and nothing contradicts it, but no document exists | Check mark, with "confirmed by family" |
-| `likely` | Documents point to it, but the record that states it is missing | Check mark, with the reason |
-| `question` | A candidate, or a name with two possible owners | Dashed outline and "?" |
+| `document` | A record states this relation, and it is clearly about these two people | A written sheet on the card of everyone found in the records |
+| `family` | Relatives confirm it and nothing contradicts it, but no document exists | A crossed-out sheet when the page knows who confirmed it, and "confirmed by family" in the panel |
+| `likely` | Documents point to it, but the record that states it is missing | A wave, with the reason |
+| `question` | A candidate, or a name with two possible owners | An amber outline and a question mark |
 
 ## The person and the link
 

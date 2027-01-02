@@ -360,20 +360,8 @@ main.full { overflow: hidden; }
   object-fit: cover;
   background: var(--track);
 }
-.mk {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  flex: none;
-  border-radius: 3px;
-  font: 500 var(--small)/1 var(--mono);
-}
-.mk .i {
-  width: 15px;
-  height: 15px;
-  stroke-width: 2;
-}
+.mk { display: grid; place-items: center; width: 16px; height: 16px; flex: none; color: var(--soft); }
+.mk .i, .key .tie .i { width: 16px; height: 16px; stroke-width: 1.6; }
 .p>.mk { position: absolute; }
 .p.me { border-color: var(--ink); }
 .p.on {
@@ -947,13 +935,8 @@ nav button[aria-current=page]::before {
 }
 .p:has(>.mk)>span:not(.mk) { padding-right: 14px; }
 .p:has(.av)::before { display: none; }
-.mk.likely { border: 0; color: var(--edge); }
-:is(.mk.document,.mk.nodoc) { color: var(--soft); }
-.mk.question {
-  background: #fdf0cc;
-  color: #7a5200;
-  border: 1px solid var(--askline);
-}
+
+.mk.question { color: var(--ask); }
 .p.q { border-style: solid; border-color: var(--askline); }
 .p.on .mk { color: inherit; }
 .p.on small { color: inherit; }
@@ -1053,11 +1036,7 @@ blockquote {
   display: flex;
   gap: 3px;
 }
-.mks .mk {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-}
+
 .p:has(>.mks)>span:not(.mks) { padding-right: 16px; }
 .p:has(>.mks .mk+.mk)>span:not(.mks) { padding-right: 34px; }
 .p:has(>.mks .mk+.mk+.mk)>span:not(.mks) { padding-right: 52px; }
@@ -1099,10 +1078,17 @@ blockquote {
 #fil select { font-size: var(--text); }
 #fil .key {
   display: grid;
-  gap: 8px;
+  gap: 0;
   margin: 16px 0 0;
   white-space: normal;
 }
+.key .fam { gap: 7px; }
+.key .fam:not([aria-pressed=true]) { color: inherit; }
+.key .fam[aria-pressed=true] :is(.mk,.tie) { color: inherit; }
+#fil:popover-open { display: grid; grid-template-columns: 1fr 1fr; align-items: end; column-gap: 12px; max-height: calc(100dvh - 24px); overflow-y: auto; }
+#fil>div { grid-column: 1/-1; }
+#fil .key .fam { justify-self: start; margin-left: -9px; }
+#fil .key>span { padding-left: 23px; }
 @media (min-width:1000px) {
   body.o #stage { margin-right: 460px; }
   body.o #mini { display: none; }
@@ -1397,12 +1383,7 @@ figcaption>:is(b,.lk) { font-size: var(--text); font-weight: 500; }
 .tie .i { width: 14px; height: 14px; }
 .tie.q { border-color: var(--askline); border-style: dashed; }
 .tie.dim { color: var(--soft); }
-.key .tie {
-  position: static;
-  margin: 0;
-  width: 20px;
-  height: 20px;
-}
+.key .tie { position: static; margin: 0; width: 16px; height: 16px; border: 0; background: none; color: var(--soft); }
 
 /* many people at once. From afar a card is its first name on the colour of its line, and further away only the colour */
 .mid .p, .far .p { background: color-mix(in srgb,var(--c,var(--edge)) 14%,var(--card)); }
@@ -1526,10 +1507,12 @@ nav button[aria-current=page],
   border-bottom: 1px solid var(--rule);
 }
 #stage:has(.path) .axis { top: 54px; }
-.strip { padding-bottom: 10px; flex-wrap: nowrap; }
+.strip { padding-bottom: 10px; flex-wrap: wrap; justify-content: space-between; }
+.strip .key { margin: 0; gap: 0; }
 .fams {
   flex-wrap: nowrap;
   min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
 }
