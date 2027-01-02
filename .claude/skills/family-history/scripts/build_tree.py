@@ -71,6 +71,8 @@ def beside(path, size):
         while name in used.values():
             name = "x" + name
         used[path] = name
+        if (folder / name).resolve() == (source.parent / path).resolve():
+            raise SystemExit(f"{path} is your original, and the page would write a small copy over it. Put the page in a folder of its own, such as my-family/site/index.html.")
         picture = opened(path)
         if picture.format == "JPEG" and max(picture.size) <= size * 1.15 and not picture.getexif():
             data_ = (source.parent / path).read_bytes()  # small enough, and with no camera or place data inside
