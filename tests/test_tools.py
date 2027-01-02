@@ -103,6 +103,23 @@ class Tools(unittest.TestCase):
         self.assertEqual((self.dir / "site/index.html").read_text(encoding="utf-8"), page)
         self.assertIn("1 May 1991", (self.dir / "site/tree-data.json").read_text(encoding="utf-8"))
 
+    def test_a_split_page_guards_the_pictures(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow is not installed")
+        (self.dir / "photos").mkdir()
+        (self.dir / "site").mkdir()
+        Image.new("RGB", (900, 900), "red").save(self.dir / "photos/me.jpg")
+        people = {"me": {"name": "Ann", "born": "1990", "living": True, "photo": "photos/me.jpg"}, "dad": {"name": "Bob", "born": "1900", "died": "1950"}}
+        links = [{"child": "me", "parents": ["dad"], "level": "family", "told_by": "Ann"}]
+        (self.dir / "family.json").write_text(json.dumps({"title": "t", "language": "en", "me": "me", "people": people, "links": links, "docs": {}, "questions": []}), encoding="utf-8")
+        before = (self.dir / "photos/me.jpg").read_bytes()
+        self.run_("build_tree", "family.json", "index.html", "--split", ok=False)  # the original is never written over
+        self.assertEqual((self.dir / "photos/me.jpg").read_bytes(), before)
+        self.assertNotIn("older pictures", self.run_("build_tree", "family.json", "site/index.html", "--split"))
+        self.assertIn("me.jpg", self.run_("build_tree", "family.json", "site/index.html", "--split", "--hide-living"))
+
     def test_weather_never_guesses(self):
         self.assertIn("starts in 1940", self.run_("weather", "1896-02-09", "48.9", "28.1", ok=False))
         sys.path.insert(0, str(SCRIPTS))
