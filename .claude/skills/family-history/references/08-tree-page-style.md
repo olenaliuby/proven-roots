@@ -6,6 +6,17 @@
 
 The page should feel like an archive reading room: paper, ink, one lamp. The records are the only decoration.
 
+## The short version
+
+1. **Names first.** The eye meets a person, then their years, then everything else.
+2. **Nobody disappears.** Show less about each person, never fewer people without saying so.
+3. **Every doubt is visible,** with a mark and a reason, never by colour alone.
+4. **Gold means one thing:** the path from you to the person you chose, and where you are now.
+5. **Nothing jumps** when something is pressed.
+6. **Short first, the rest on a press.**
+
+Everything below explains these six. To change only colours or sizes, go to "Changing the look".
+
 ## Colour
 
 | Token | Light | Dark | Use |
@@ -31,16 +42,18 @@ Each family line is a small dot on the card, never a coloured edge.
 - **Onest** for everything else. It has Latin and Cyrillic.
 - Eight sizes, each with one job. They are variables at the top of `assets/tree.css`. Do not add a ninth.
 
-| Variable | Size | Job |
-|---|---|---|
-| `--title` | 52, 42 on a phone | The name of the page or the person |
-| `--sheet` | 38 | The title of an opened record |
-| `--sect` | 30, 27 on a phone | A section |
-| `--item` | 24 | A heading inside a section |
-| `--lead` | 18 | The one paragraph to read first |
-| `--text` | 16 | Text, names, buttons |
-| `--meta` | 14, soft | Dates, places, sources, archive codes |
-| `--small` | 13, soft | The key and labels on charts |
+| Variable | Size | On a phone | Job |
+|---|---|---|---|
+| `--title` | 52 | 42 | The name of the page or the person |
+| `--sheet` | 38 | 32 | The title of an opened record or story |
+| `--sect` | 30 | 27 | A section |
+| `--item` | 24 | 24 | A heading inside a section, a year in the timeline |
+| `--lead` | 18 | 18 | The one paragraph to read first |
+| `--text` | 16 | 16 | Everything that is read: names, stories, transcripts |
+| `--meta` | 14 | 14 | Buttons, notes, dates, places, sources |
+| `--small` | 13 | 13 | The key, marks and labels on charts |
+
+Use the name, never a number. Headings get smaller on a phone, text does not. If a name does not fit, make the card wider, not the text smaller. Only the tree seen from afar has its own sizes, because it is drawn scaled.
 
 Ink is for what people came to read, soft grey for what supports it. When two things compete, make one quieter instead of making the other louder.
 
@@ -52,6 +65,7 @@ For another alphabet, check that both fonts contain it, or replace them.
 - A couple is one double card with rings where the two meet. Someone with two partners stands between them.
 - One line runs from the rings to each child. Two lines appear only when one of the two parents is not proven.
 - Lines of different families never share the same upright.
+- Lines between cards cross as little as the layout allows. Where two families still cross, the line that goes sideways is broken for a moment, so a crossing never looks like a join. The gold path is never broken.
 - Lines leave the middle of a card, turn once with a small curve, and enter the middle of the next.
 - Two separate facts, each with its own mark. A written sheet means that a record names the person. A wave or a question mark tells how sure the kinship is. Someone can have both. A person known only from relatives has none. The same sheet crossed out stands beside them when relatives confirmed the parents of someone found in the records, or `told_by` names who confirmed it, and no record names either parent yet. Colour is never the only sign. All marks share one 16px box, one line weight and one grey, and only the question mark is amber. The legend is also a filter: pressing a mark leaves its people lit, dims the rest and shows how many there are.
 - Under the name are the years and the age at death. "~" means that a date is not exact.
@@ -87,17 +101,9 @@ Black is a finished life and green runs to today. A bar fades out when the year 
 
 Pressing something must not move anything else. The panel opens under the header and over the page, the path to a person lies on top of the drawing, the filter count sits on the corner of its button, and a chosen button changes colour but not weight. Pictures keep their place while they load. To check, note where every control is, press each one, and compare.
 
-## Type sizes
+## Layout
 
 One grid holds every page: four columns with a `--gap` of 48px, and two on a tablet. Halves take two columns each, a wide chart takes three, and a phone has one. New blocks start on one of these lines. The tree keeps to it too: a card is one column wide and starts on the same lines, and the name of a group stands over its first card. Everything pressed in a row is 44px tall.
-
-Lines between cards cross as little as the layout allows. Where two families still cross, the line that goes sideways is broken for a moment, so a crossing never looks like a join. The gold path is never broken.
-
-While a mark, century or proof filter is on, people who match get a dark frame, and everyone else loses theirs: cards, couple frames, rings and lines all fade together. A slightly lighter card is not enough to find twelve people among hundreds.
-
-Eight named sizes, and no others. Text: `--small` 13 (years, counts, marks), `--meta` 14 (buttons, notes, sources), `--text` 16 (everything that is read), `--lead` 18 (a person's summary, questions). Headings: `--item` 24 (a year in the timeline, an answer on the phone), `--sect` 30, `--sheet` 38 (a record or story), `--title` 52. The headings get smaller on the phone, the text does not. Only the tree seen from afar has its own sizes, because it is drawn scaled. Use the name, never a number. If a name does not fit, make the card wider, not the text smaller.
-
-## Layout
 
 Every page starts on the line of the header. What belongs together stands side by side on a wide screen: before and after the search with the ancestors found, births with lifespans, women's names with men's. On a phone they follow each other. A new page or list opens at its top. With a person open, the controls under the panel are hidden instead of cut in half.
 
@@ -116,6 +122,12 @@ Hundreds of people cannot all be shown in full. Show less about each one as the 
 - Choosing a family in the legend shows that family and the closest people, at a readable size. The others return when it is pressed again, or when someone from another family is opened.
 - In the circle, up to 90 people keep their first names from afar. With more, people are dots and the families carry the names.
 - What cannot be read at the size it is drawn is hidden until you come closer.
+
+While a mark, century or proof filter is on, people who match get a dark frame, and everyone else loses theirs: cards, couple frames, rings and lines all fade together. A slightly lighter card is not enough to find twelve people among hundreds.
+
+## Much to read
+
+Short lines first, the rest on a press, and nothing is dropped. A person with more than two records shows the first in full and the others as rows with a small picture. "Why likely" gives the reason in one sentence and opens into what speaks for and against. "What to look for" is a list of titles with the record to order. The Numbers page has a row of section names that stays at the top. The timeline is split into periods.
 
 ## Family lines
 
@@ -187,7 +199,3 @@ Before you show it, look at each page and ask what the eye meets first. If the a
 - the keyboard: arrows move between people, and closing a person returns to where you were
 
 A link can open one person or one view: `tree.html#ivan`, `tree.html#numbers`, `tree.html#check`, `tree.html#circle`, `tree.html#time-all` for a timeline of everyone.
-
-## Much to read
-
-Short lines first, the rest on a press, and nothing is dropped. A person with more than two records shows the first in full and the others as rows with a small picture. "Why likely" gives the reason in one sentence and opens into what speaks for and against. "What to look for" is a list of titles with the record to order. The Numbers page has a row of section names that stays at the top. The timeline is split into periods.

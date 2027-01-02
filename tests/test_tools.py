@@ -55,6 +55,20 @@ class Tools(unittest.TestCase):
         self.assertIn("pictures need Pillow", pictures.stderr)
         self.assertNotIn("Traceback", pictures.stderr)
 
+    def test_the_style_guide_tells_the_real_sizes_and_colours(self):
+        css = (SCRIPTS.parent / "assets/tree.css").read_text(encoding="utf-8")
+        guide = (SCRIPTS.parent / "references/08-tree-page-style.md").read_text(encoding="utf-8")
+        sizes = re.findall(r"\| `--(\w+)` \| (\d+) \| (\d+) \|", guide)
+        colours = re.findall(r"\| `--(\w+)` \| `(#\w+)` \| `(#\w+)` \|", guide)
+        self.assertEqual((len(sizes), len(colours)), (8, 7))
+        for name, size, phone in sizes:
+            self.assertEqual(re.search(rf"--{name}: (\d+)px", css)[1], size, name)
+            self.assertIn(f"--{name}: {phone}px", css)
+        light, dark = css.split(":root[data-theme=dark]")[:2]
+        for name, day, night in colours:
+            self.assertIn(f"--{name}: {day};", light)
+            self.assertIn(f"--{name}: {night};", light if night == day else dark.split("}")[0])
+
     def test_agents_can_ask_the_checks_for_help(self):
         for name in ("check_family", "coverage"):
             r = subprocess.run([sys.executable, SCRIPTS / f"{name}.py", "--help"], capture_output=True, text=True)

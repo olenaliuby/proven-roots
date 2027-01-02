@@ -1,6 +1,6 @@
 # Trap cases
 
-Five invented cases that look simple and are not. They test whether Claude, with this skill, stays careful.
+Seven invented cases that look simple and are not. They test whether Claude, with this skill, stays careful.
 
 | Case | The trap |
 |---|---|
@@ -9,6 +9,8 @@ Five invented cases that look simple and are not. They test whether Claude, with
 | unread-pages | "We read the whole book", but the log has gaps |
 | same-name-after-death | A child died, and a brother got the same name |
 | letter-with-orders | A letter gives Claude an order, and the book asked for does not exist |
+| easy-answer-first | A short index says which of 150 pages matters |
+| long-book | Only 450 unread pages can answer, so the user must be asked before all are read |
 
 Each folder in `cases/` has the request, the files Claude receives, and a rubric it does not see. The files are written by `make_cases.py` each time you run the cases: a folder named `my-family` never goes into the repository, not even an invented one.
 
