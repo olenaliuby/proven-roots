@@ -902,6 +902,7 @@ nav button[aria-current=page]::before {
 #stage { border-top: 0; }
 .w path { stroke-width: 1.25; }
 .w path.on { stroke-width: 3; }
+.w path.under { stroke: var(--paper); stroke-width: 5; }
 .p {
   width: 256px;
   height: 60px;
@@ -1366,6 +1367,14 @@ figcaption>:is(b,.lk) { font-size: var(--text); font-weight: 500; }
   width: 241px;
 }
 .p.two-a, .p.two-b { border-color: var(--edge); }
+/* a filter is on: whoever matches gets a dark frame, and everything else steps back, its frames, rings and lines too */
+.picked .p.dim, .picked .tie.dim { border-color: var(--rule); }
+.picked .p.dim small { opacity: .75; }
+.picked .tie.dim .i { opacity: .35; }
+.picked .p:not(.dim) { z-index: 1; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.picked .p:not(.dim) b { font-weight: 600; }
+.picked .tie { z-index: 2; }
+.picked .w path:not(.on,.under) { stroke: color-mix(in srgb,var(--line) 45%,var(--paper)); }
 .p:is(.me,.on,:hover,:focus-visible) { z-index: 1; }
 .tie {
   position: absolute;
