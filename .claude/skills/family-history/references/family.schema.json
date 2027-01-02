@@ -625,6 +625,9 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "part": {
+          "type": "string"
+        },
         "when": {
           "type": "string"
         },

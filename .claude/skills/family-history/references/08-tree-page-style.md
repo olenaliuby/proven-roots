@@ -85,6 +85,10 @@ Black is a finished life and green runs to today. A bar fades out when the year 
 
 Pressing something must not move anything else. The panel opens under the header and over the page, the path to a person lies on top of the drawing, the filter count sits on the corner of its button, and a chosen button changes colour but not weight. Pictures keep their place while they load. To check, note where every control is, press each one, and compare.
 
+## Layout
+
+Every page starts on the line of the header. What belongs together stands side by side on a wide screen: before and after the search with the ancestors found, births with lifespans, women's names with men's. On a phone they follow each other. A new page or list opens at its top. With a person open, the controls under the panel are hidden instead of cut in half.
+
 ## Many people at once
 
 Hundreds of people cannot all be shown in full. Show less about each one as the view gets wider, never fewer people.
@@ -160,3 +164,7 @@ Before you show it, look at each page and ask what the eye meets first. If the a
 - the keyboard: arrows move between people, and closing a person returns to where you were
 
 A link can open one person or one view: `tree.html#ivan`, `tree.html#numbers`, `tree.html#check`, `tree.html#circle`, `tree.html#time-all` for a timeline of everyone.
+
+## Much to read
+
+Short lines first, the rest on a press, and nothing is dropped. A person with more than two records shows the first in full and the others as rows with a small picture. "Why likely" gives the reason in one sentence and opens into what speaks for and against. "What to look for" is a list of titles with the record to order. The Numbers page has a row of section names that stays at the top. The timeline is split into periods.

@@ -93,8 +93,8 @@
     {"title": "What was Paraskeva's maiden name?", "people": ["paraskeva"], "missing": "No record names her father.", "settle": "Her marriage record, about 1870."}
   ],
   "history": [
-    {"when": "1914–1918", "title": "First World War", "source": {"title": "Wikipedia: World War I", "url": "https://en.wikipedia.org/wiki/World_War_I"}},
+    {"when": "1914–1918", "part": "The world wars", "title": "First World War", "source": {"title": "Wikipedia: World War I", "url": "https://en.wikipedia.org/wiki/World_War_I"}},
     {"when": "1941–1945", "title": "Second World War in Ukraine", "source": {"title": "Wikipedia: Eastern Front (World War II)", "url": "https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)"}, "lives": [{"people": ["petro"], "text": "Petro Barvinok left for the front in 1941.", "told_by": "Oleh Barvinok, from his father"}]},
-    {"when": "1991", "title": "Independence of Ukraine", "source": {"title": "Wikipedia: Declaration of Independence of Ukraine", "url": "https://en.wikipedia.org/wiki/Declaration_of_Independence_of_Ukraine"}}
+    {"when": "1991", "part": "Modern history", "title": "Independence of Ukraine", "source": {"title": "Wikipedia: Declaration of Independence of Ukraine", "url": "https://en.wikipedia.org/wiki/Declaration_of_Independence_of_Ukraine"}}
   ]
 }
