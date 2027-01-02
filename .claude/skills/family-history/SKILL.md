@@ -134,7 +134,7 @@ Everything is made from `my-family/family.json`, so one correction there reaches
 | The user wants | Do |
 |---|---|
 | A page to look at or send | The tree page, below |
-| A page at a link | Publish `tree.html` as a private artifact, if you have an artifact tool. Ask before anyone else is given access |
+| A page at a link | Build with `--split` and publish the folder as a private artifact, if you have an artifact tool that takes files; otherwise publish `tree.html`. Ask before anyone else is given access |
 | To move it to another program or site | `python3 SKILL/scripts/export.py gedcom my-family/family.json my-family/tree.ged`. The user uploads it themselves |
 | Everything back into the GEDCOM file they started from | `python3 SKILL/scripts/consolidate.py my-family/inbox/FILE.ged my-family/family.json my-family/export/tree.ged --photos DIR`. Keeps every line of the original, adds what the search found, copies photos and scans, and names each line that changed |
 | Notes in Obsidian | `python3 SKILL/scripts/export.py obsidian my-family/family.json "VAULT/Family"`. Text the user writes outside the marked block is kept |
@@ -145,6 +145,8 @@ Add `--hide-living` to any of them before it leaves the family. GEDCOM cannot sh
 ## The tree page
 
 People live in `my-family/family.json`; the look lives in `assets/tree.css`, the behaviour in `assets/tree.js` and the frame in `assets/tree.html`. The script puts the three into one page. Start from them, not from an empty file.
+
+**Keep the page and the facts apart.** `family.json` is the source. The page only draws it and holds no fact of its own, so never correct a name or a date in the HTML. For a page on the web add `--split`: `index.html` is the look, `tree-data.json` is the family, `photos/` has the pictures. After a new fact, build again and publish only the files that changed, usually `tree-data.json` and a picture. After a change of look, only `index.html`.
 
 ```
 python3 SKILL/scripts/check_family.py my-family/family.json

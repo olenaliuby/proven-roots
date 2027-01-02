@@ -119,6 +119,8 @@ Selecting a person tells their life in order: how old they were when they marrie
 
 To make yours, tell Claude: "Build the tree page." It keeps your family in `my-family/family.json` and writes `my-family/tree.html`.
 
+The facts and the page are separate. `family.json` holds everything that was found, and the page only draws it. For a page on the web, `--split` keeps them in separate files as well, so a new fact never touches the design, and a new design never touches a fact.
+
 ## Take it anywhere
 
 | Say to Claude | You get |

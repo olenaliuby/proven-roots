@@ -82,6 +82,27 @@ class Tools(unittest.TestCase):
             self.assertEqual((home / "CLAUDE.md").read_text(), "@AGENTS.md\n")
             self.assertIn("my-family/` is private", (home / "AGENTS.md").read_text())
 
+    def test_a_split_page_keeps_no_fact_in_the_html(self):
+        demo = ROOT / "demo/family.json"
+        (self.dir / "site").mkdir()
+        self.run_("build_tree", demo, "site/index.html", "--split")
+        page = (self.dir / "site/index.html").read_text(encoding="utf-8")
+        data = json.loads((self.dir / "site/tree-data.json").read_text(encoding="utf-8"))
+        family = json.loads(demo.read_text(encoding="utf-8"))
+        for person in data["people"].values():
+            self.assertNotIn(person["name"], page)
+        self.assertNotIn("data:image", page + json.dumps(data))
+        pictures = [x["image"] for x in [*data["docs"].values(), *data["photos"], *data["period"]] if x.get("image")]
+        self.assertTrue(pictures and all((self.dir / "site" / p).exists() for p in pictures))
+        family["people"][family["me"]]["born"] = "1 May 1991"  # a new fact
+        for folder in ("scans", "proofs", "photos", "period"):
+            if (demo.parent / folder).exists():
+                (self.dir / folder).symlink_to(demo.parent / folder)
+        (self.dir / "family.json").write_text(json.dumps(family), encoding="utf-8")
+        self.run_("build_tree", "family.json", "site/index.html", "--split")
+        self.assertEqual((self.dir / "site/index.html").read_text(encoding="utf-8"), page)
+        self.assertIn("1 May 1991", (self.dir / "site/tree-data.json").read_text(encoding="utf-8"))
+
     def test_weather_never_guesses(self):
         self.assertIn("starts in 1940", self.run_("weather", "1896-02-09", "48.9", "28.1", ok=False))
         sys.path.insert(0, str(SCRIPTS))
