@@ -7,18 +7,19 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from family import EVENTS, LEVELS, OPEN, kinship, link_title, load, maybe_living, year
+from family import LEVELS, OPEN, kinship, link_title, load, maybe_living, year
+from schema import faults
 
 
 def check(data, folder):
+    wrong = list(faults(data))
+    if wrong:
+        return wrong, []
     people, docs, links, bad, warn = data["people"], data["docs"], data["links"], [], []
     if data.get("me") not in people:
         return [f"'me' is {data.get('me')!r}, which is not in people"], []
     for i, p in people.items():
         who = f"{p.get('name', '?')} ({i})"
-        for key in ("parents", "partners", "level"):
-            if key in p:
-                bad.append(f"{who}: '{key}' belongs in a link, not on the person")
         for d in p.get("docs", []):
             if d not in docs:
                 bad.append(f"{who}: document {d} does not exist")
@@ -45,9 +46,6 @@ def check(data, folder):
         level = link.get("level")
         if lost or len(set(ends)) != len(ends):
             bad.append(f"{who}: {'nobody is called ' + ', '.join(lost) if lost else 'the same person twice'}")
-            broken = True
-        if level not in LEVELS:
-            bad.append(f"{who}: level must be one of {', '.join(LEVELS)}")
             broken = True
         if level == "document" and not link.get("docs"):
             bad.append(f"{who}: level is document, but no document is attached to the link")
@@ -79,8 +77,6 @@ def check(data, folder):
 
     for n, e in enumerate(data.get("events", []), 1):
         who = f"event {n} ({e.get('title') or e.get('type')}, {e.get('when', 'no date')})"
-        if e.get("type") not in EVENTS:
-            bad.append(f"{who}: type must be one of {', '.join(sorted(EVENTS))}")
         if e.get("type") == "other" and not e.get("title"):
             bad.append(f"{who}: needs a title")
         lost = [i for i in [*e.get("people", []), *(g["id"] for g in e.get("present", []) if "id" in g)] if i not in people]
@@ -93,8 +89,6 @@ def check(data, folder):
                 bad.append(f"{who}: document {d} does not exist")
         if not e.get("docs") and not e.get("told_by"):
             bad.append(f"{who}: says nothing about how it is known. Add docs or told_by")
-        if e.get("weather") and not (e["weather"].get("text") and e["weather"].get("source")):
-            bad.append(f"{who}: weather needs both a text and a source")
         for i in [] if lost else e.get("people", []):
             when, born, died = year(e.get("when")), year(people[i].get("born")), year(people[i].get("died"))
             if when and born and when < born + (14 if e.get("type") == "marriage" else 0) or when and died and when > died + 1:
@@ -106,15 +100,11 @@ def check(data, folder):
         if lost or len(group.get("people", [])) < 2:
             bad.append(f"{who}: {'nobody is called ' + ', '.join(lost) if lost else 'needs two people or more'}")
             broken = True
-        if group.get("level") not in ("family", "document"):
-            bad.append(f"{who}: level must be family or document. An unproven one belongs in a link to a parent")
-            broken = True
         if not group.get("told_by") and not group.get("docs"):
             bad.append(f"{who}: says nothing about how it is known. Add docs or told_by")
-    for kind, needs in (("stories", ("title", "text")), ("photos", ("title", "image"))):
+    for kind in ("stories", "photos"):
         for n, x in enumerate(data.get(kind, []), 1):
             who = f"{kind} {n} ({x.get('title', 'no title')})"
-            bad += [f"{who}: no {key}" for key in needs if not x.get(key)]
             bad += [f"{who}: nobody is called {i}" for i in x.get("people", []) if i not in people]
             if kind == "stories" and not x.get("told_by") and not x.get("docs"):
                 bad.append(f"{who}: says nothing about how it is known. Add docs or told_by")
@@ -148,7 +138,7 @@ def check(data, folder):
         for n, x in enumerate(data.get(kind, []), 1):
             bad += [f"{kind} {n}: document {d} does not exist" for d in x.get("docs", []) if d not in docs]
     for i, p in people.items():
-        if any(not (isinstance(f, list) and len(f) == 2 and all(isinstance(x, str) and x for x in f)) for f in p.get("facts", [])):
+        if any(len(f) != 2 or not all(f) for f in p.get("facts", [])):
             bad.append(f"{p.get('name', '?')} ({i}): each fact is a pair, [\"label\", \"text\"]")
 
     codes, spoken = {}, data.get("translate", ["uk"])
@@ -175,13 +165,16 @@ def check(data, folder):
                 warn.append(f"documents {codes[d['code']]} and {k} have the same code. Is one a copy_of the other?")
             codes.setdefault(d["code"], k)
     ids, born = list(people), {i: re.search(r"\d{4}", p.get("born") or "") for i, p in people.items()}
-    for n, i in enumerate(ids):
-        for j in ids[n + 1:]:
-            one, two = people[i].get("name", ""), people[j].get("name", "")
-            apart = abs(int(born[i][0]) - int(born[j][0])) if born[i] and born[j] else None
-            kin = set(above.get(i, ())) & set(above.get(j, ()))
-            if apart is not None and one and one == two and (apart == 0 or apart <= 5 and kin) and j not in people[i].get("not_same", []) and i not in people[j].get("not_same", []):
-                warn.append(f"{one} ({i}) and ({j}): same name and nearly the same birth year. One person written twice? If not, add \"not_same\": [\"{j}\"] to {i}")
+    namesakes = {}
+    for i in ids:
+        namesakes.setdefault(people[i]["name"], []).append(i)
+    for one, same in namesakes.items():
+        for n, i in enumerate(same):
+            for j in same[n + 1:]:
+                apart = abs(int(born[i][0]) - int(born[j][0])) if born[i] and born[j] else None
+                kin = above.get(i, set()) & above.get(j, set())
+                if apart is not None and (apart == 0 or apart <= 5 and kin) and j not in people[i].get("not_same", []) and i not in people[j].get("not_same", []):
+                    warn.append(f"{one} ({i}) and ({j}): same name and nearly the same birth year. One person written twice? If not, add \"not_same\": [\"{j}\"] to {i}")
     for i in people:
         seen, stack = set(), list(above.get(i, ()))
         while stack:

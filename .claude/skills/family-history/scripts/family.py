@@ -21,7 +21,7 @@ def load(path):
 
 
 def year(text):
-    m = re.search(r"\b(1[5-9]\d\d|20\d\d)\b", str(text or ""))
+    m = re.search(r"(?<!\d)(1[5-9]\d\d|20\d\d)(?!\d)", str(text or ""))
     return int(m[1]) if m else None
 
 
@@ -104,7 +104,15 @@ def link_title(link, people):
 
 def hide_living(data):
     """Remove everything about people who are, or may be, alive. Changes data and returns how many were hidden."""
-    hidden = {i for i, p in data["people"].items() if maybe_living(p)}
+    long_ago = date.today().year - 100
+    old, todo = set(), [i for i, p in data["people"].items() if (year(p.get("born")) or long_ago + 1) <= long_ago]
+    todo += [i for e in data["events"] if (year(e.get("when")) or long_ago + 1) <= long_ago for i in e["people"]]
+    while todo:  # parents of someone from long ago lived long ago too
+        i = todo.pop()
+        if i not in old:
+            old.add(i)
+            todo += [j for k in data["links"] if k.get("child") == i for j in k["parents"]]
+    hidden = {i for i, p in data["people"].items() if maybe_living(p) or not p.get("died") and not year(p.get("born")) and i not in old}
     for i in hidden:
         data["people"][i] = {"name": "Living person", "living": True}
     # a link to a living person keeps its shape only: the reasons and records may describe them
@@ -136,8 +144,10 @@ def hide_living(data):
     # a story or a photo with nobody named may show someone alive, so it goes too
     for kind in ("stories", "photos"):
         data[kind] = [x for x in data.get(kind, []) if x.get("people") and not hidden & set(x["people"])]
-    used = {d for x in [*data["people"].values(), *data["links"], *data["events"], *data["questions"], *data.get("siblings", []), *data.get("stories", []), *(x for h in data.get("history", []) for x in h.get("lives", []))] for d in x.get("docs", [])}
-    data["docs"] = {k: v for k, v in data["docs"].items() if k in used}
+    data["docs"] = cited(data)
+    data["lines"] = {i: name for i, name in data.get("lines", {}).items() if i not in hidden}
+    for p in data["people"].values():
+        p.pop("not_same", None)
     # the keys can be names too, so replace them everywhere
     key = {i: f"living-{n}" for n, i in enumerate(sorted(hidden), 1)}
     data["people"] = {key.get(i, i): p for i, p in data["people"].items()}
@@ -153,9 +163,16 @@ def hide_living(data):
     return len(hidden)
 
 
+def cited(data):
+    """The records somebody or something on the page still refers to."""
+    items = [*data["people"].values(), *(x for kind in ("links", "events", "questions", "siblings", "stories") for x in data.get(kind, [])), *(x for h in data.get("history", []) for x in h.get("lives", []))]
+    used = {d for x in items for d in x.get("docs", [])}
+    return {k: v for k, v in data["docs"].items() if k in used}
+
+
 def without_inlaws(data):
-    """Take the parents and wider family of people who married in off the page. Spouses and all their children stay, and so does
-    the whole side of the starting person's own partner. Changes data and returns the names taken off."""
+    """Take the parents and wider family of people who married in off the page. Spouses and all their children stay.
+    Changes data and returns the names taken off."""
     parents, children, partners, siblings = {}, {}, {}, {}
 
     def tie(where, a, others):
@@ -179,33 +196,29 @@ def without_inlaws(data):
             found |= new
             todo += new
         return found
-    me = data["me"]
-    mine = partners.get(me, set())
-    everyone = (parents, children, partners, siblings)
-    keep = reach(reach([me], parents, siblings), children, partners)
-    cut = [{i: js - mine if i == me else js for i, js in kind.items()} for kind in everyone]
-    own = reach([me], *cut)  # everybody on the starting person's side; the partner's side is left alone
-    hidden = own - keep - mine
+    me, people = data["me"], data["people"]
+    hidden = reach([me], parents, children, partners, siblings) - reach(reach([me], parents, siblings), children, partners)
     for link in data["links"]:
         if "child" in link:
             link["parents"] = [j for j in link["parents"] if j not in hidden]
     data["links"] = [k for k in data["links"] if not hidden & {k.get("child"), *k.get("couple", [])} and k.get("parents", True)]
-    for kind in ("events", "stories", "photos", "siblings", "questions"):
-        for x in data.get(kind, []):
-            if x.get("people") and hidden & set(x["people"]):
-                x["people"] = [j for j in x["people"] if j not in hidden]
-                x["gone"] = not x["people"] or kind == "siblings" and len(x["people"]) < 2
-        data[kind] = [x for x in data.get(kind, []) if not x.pop("gone", False)]
-    for h in data.get("history", []):
-        for x in h.get("lives", []):
+    for e in (e for e in data["events"] if e.get("present")):  # a witness stays by name
+        e["present"] = [{**{k: v for k, v in g.items() if k != "id"}, "name": people[g["id"]]["name"]} if g.get("id") in hidden else g for g in e["present"]]
+    lives = [x for h in data.get("history", []) for x in h.get("lives", [])]
+    for x in [*lives, *data.get("map", {}).get("places", []), *(x for kind in ("events", "stories", "photos", "siblings", "questions") for x in data.get(kind, []))]:
+        if hidden & set(x.get("people", [])):
             x["people"] = [j for j in x["people"] if j not in hidden]
-        h["lives"] = [x for x in h.get("lives", []) if x["people"]]
+            x["gone"] = not x["people"]
+    for h in data.get("history", []):
+        h["lives"] = [x for x in h.get("lives", []) if not x.pop("gone", False)]
+    for kind in ("events", "stories", "photos", "siblings", "questions"):
+        data[kind] = [x for x in data.get(kind, []) if not x.pop("gone", False) and (kind != "siblings" or len(x["people"]) > 1)]
     for z in data.get("map", {}).get("places", []):
-        z["people"] = [j for j in z.get("people", []) if j not in hidden]
-    names = [data["people"].pop(i)["name"] for i in list(data["people"]) if i in hidden]
-    used = {d for x in [*data["people"].values(), *data["links"], *data["events"], *data["questions"], *data["siblings"], *data["stories"], *(x for h in data.get("history", []) for x in h.get("lives", []))] for d in x.get("docs", [])}
-    for k in [k for k in data["docs"] if k not in used and names]:
-        del data["docs"][k]
+        z.pop("gone", None)
+    names = [people.pop(i)["name"] for i in list(people) if i in hidden]
+    if names:
+        data["docs"] = cited(data)
+    data["lines"] = {i: name for i, name in data.get("lines", {}).items() if i not in hidden}
     return names
 
 
@@ -224,15 +237,13 @@ def before(base, left_out=(), date_=""):
         for i in who:
             near.setdefault(i, set()).update(who)
     me = data["me"]
-    mine = {j for k in data["links"] if me in k.get("couple", []) for j in k["couple"]} - {me}
-    mine |= {j for k in data["links"] if me in k.get("parents", []) for j in k["parents"]} - {me}
     seen, todo = {me}, [me]
     while todo:
-        new = near.get(todo.pop(), set()) - seen - mine
+        new = near.get(todo.pop(), set()) - seen
         seen |= new
         todo += new
     named = {i for i, p in people.items() if i not in left_out and re.search(r"\w", p["name"])}
-    seen = (seen | mine) & named
+    seen &= named
     depth, todo = {}, [(me, 0)]
     while todo:
         i, n = todo.pop()
@@ -272,9 +283,6 @@ def relatives(data, levels=LEVELS):
                 if not any(x["level"] == "question" and x.get("child") == i and {a, b} & set(x["parents"]) for x in data["links"]):
                     add(a, "partners", b)
     return out
-
-
-EVENTS = {"marriage", "christening", "burial", "other"}
 
 
 def event_people(event, people):

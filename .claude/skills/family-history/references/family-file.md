@@ -56,9 +56,10 @@ In `research.json`, a value that replaces something from the GEDCOM file names t
 
 - `surname` is optional. Add it when the surname is not the last word of `name`, so that family lines and GEDCOM use the right word.
 - `place` is where the records find someone. It is not a claim about the birthplace.
-- `died` is a date or `"unknown"`. A person with neither a death nor a birth over 100 years ago may be alive, so `--hide-living` hides anyone born within 100 years who has no death. Mark living people with `"living": true`, above all when the birth year is unknown.
+- `died` is a date or `"unknown"`. A person with neither a death nor a birth over 100 years ago may be alive, so `--hide-living` hides anyone born within 100 years who has no death, and anyone without dates unless an old event or an old child shows that they lived long ago. Mark living people with `"living": true`.
 - `docs` lists the records that name this person. It says nothing about whose relative they are.
 
+- The page is about one family. Husbands, wives and all their children are on it. The parents and wider family of people who married in, your own partner included, stay in the files and the GEDCOM export. For your partner's family make a second file, with `me` set to your partner.
 - Someone from a record who is not linked to you yet can stay in the file. They are listed under "Not linked yet" and are not drawn in the tree.
 
 - `photo` is an optional portrait, such as `photos/petro.jpg`.
@@ -115,7 +116,6 @@ What a relative told, or what several records say when read side by side.
 | Field | What it does |
 |---|---|
 | `show` | `"all"` opens the page on the whole family. Without it the page opens on direct ancestors. The switch stays in both cases. |
-| `inlaws` | `false` leaves the parents and wider family of people who married in off the page. Spouses, their children and the whole side of your own partner stay. Nothing is removed from the files or the GEDCOM export. |
 | `memories_to` | Who collects memories. Adds a button to every person that helps a visitor write one down and copy it into a message. A shared page cannot save it itself. |
 | `history` | Events of their time for the timeline on the Numbers page: `{"when": "1941–1945", "title": "...", "text": "...", "source": {"title": "...", "url": "https://..."}, "lives": [{"people": ["petro"], "text": "Petro left for the front.", "docs": ["..."], "told_by": "...", "level": "question"}]}`. The event needs a link to its source. Each line about a person needs a record or a teller. `level` marks what is not proven. How many people were alive is counted, never typed. `part` on the first event of a period puts a heading above it, such as "Modern history". Bring the timeline up to the present year, and check in a dated source whether something still goes on |
 | `map` | Where people come from, for the Places page. See below. |

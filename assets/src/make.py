@@ -128,13 +128,14 @@ def diagrams():
     # anatomy
 
     k = 1560 / 2000
+    parts = [("Surname", 62, 152, 1), ("Number, born, baptised", 154, 374, 0), ("Child", 376, 574, 1), ("Village, rank, father, mother, faith", 576, 1290, 0), ("Godparents, often relatives", 1292, 1690, 1), ("Who baptised", 1692, 1938, 0)]
     marks = ""
-    for label, x1, x2, up in [("Surname", 62, 152, 1), ("Number, born, baptised", 154, 374, 0), ("Child", 376, 574, 1), ("Village, rank, father, mother, faith", 576, 1290, 0), ("Godparents, often relatives", 1292, 1690, 1), ("Who baptised", 1692, 1938, 0)]:
+    for label, x1, x2, up in parts:
         a, b = 60 + x1 * k, 60 + x2 * k
         y = 640
         marks += f'<path d="M{a + 3} {y}V{y + 12}H{b - 3}V{y}M{(a + b) / 2} {y + 12}V{y + (30 if up else 74)}"/>'
     text = ""
-    for label, x1, x2, up in [("Surname", 62, 152, 1), ("Number, born, baptised", 154, 374, 0), ("Child", 376, 574, 1), ("Village, rank, father, mother, faith", 576, 1290, 0), ("Godparents, often relatives", 1292, 1690, 1), ("Who baptised", 1692, 1938, 0)]:
+    for label, x1, x2, up in parts:
         c = 60 + (x1 + x2) / 2 * k
         text += f'<div style="position:absolute;left:{max(30, min(c - 230, 1200))}px;width:460px;top:{672 if up else 716}px;text-align:center;font-size:24px">{label}</div>' if 260 < c < 1430 else f'<div style="position:absolute;{"left:60px" if c < 260 else "right:60px"};top:{672 if up else 716}px;font-size:24px">{label}</div>'
     shot(f'<div style="position:relative;width:1680px;height:780px"><div style="position:absolute;left:60px;top:50px;width:1560px;height:580px;overflow:hidden"><img src="{page}" style="width:1560px"></div><svg style="position:absolute;inset:0" width="1680" height="780" fill="none" stroke="#1a1a1a" stroke-width="2">{marks}</svg>{text}</div>', IMAGES / "register-anatomy.png", 1680, 780)
@@ -147,8 +148,6 @@ def demo():
     shot(html, IMAGES / "demo-light.png", 1440, 900, raw="#ivan")
     shot(dark, IMAGES / "demo-dark.png", 1440, 900, raw="#ivan")
     shot(html, IMAGES / "demo-circle.png", 1440, 1000, raw="#circle-all")
-    shot(dark, IMAGES / "demo-circle-dark.png", 1440, 1000, raw="#circle-all")
-    shot(html, IMAGES / "demo-down.png", 1440, 900, raw="#down")
     shot(html, IMAGES / "demo-timeline.png", 1440, 1000, raw="#time-all")
     end = html.rindex("</script>")  # the whole family from afar: press the "whole" button
     shot(html[:end] + ';document.querySelectorAll(".zoom button")[2].click();' + html[end:], IMAGES / "demo-whole.png", 1440, 1000, raw="#side-all")

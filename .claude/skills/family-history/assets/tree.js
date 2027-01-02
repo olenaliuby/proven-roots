@@ -5,7 +5,7 @@ const WORDS = {
  en:{tree:"Tree",numbers:"Numbers",check:"Proof",places:"Places",wherefrom:"Where the family comes from",oldmap:"Old map",todaymap:"Today's map",pickplace:"Select a place to see who lived there and how it looked.",
   here:(a, b) => [a ? `Born here: ${a}` : "", b ? `${a ? "named" : "Named"} in records from here: ${b}` : ""].filter(Boolean).join(", "),everyone:n=>`All ${n} people`,onmap:"On the map",theirtime:"How people lived then",notours:"These are not our relatives. They are real photographs from the same region and the same years.",photoby:"Photograph",fromsource:"Where the picture comes from",find:"Name or surname",dark:"Dark theme",light:"Light theme",close:"Close",
   document:"Proven",found:"In the records",family:"Confirmed by family",likely:"Likely",question:"In question",apart:"Not linked yet",kin:"Kinship",parentsof:"parents",father:"father",mother:"mother",parent:"parent",couple:"a couple",and:"and",records:"independent records",depend:"People who depend on it",why:"Why likely, not certain",whyq:"Why in question",fits:"What fits",against:"What does not fit",missing:"What is missing",settle:"Which record would settle it",
-  parents:"Parents",siblings:"Brothers and sisters",partners:"Partners",couple:"Couple",approx:d=>`roughly ${d}s`,approxwhy:t=>`Born ${t}. Worked out from the years of relatives, not from a record.`,children:"Children",docs:"Records",born:"Born",died:"Died",place:"Place in the records",living:"living",b:"born",d:"died",gaps:"What is still missing",gapsub:(n, d)=>`Out of ${n} people, ${d} have died. Select a row to see who.`,gap:{born:"No birth year",died:"Dead, no year of death",alive:"Not known whether alive",parents:"No parents",one:"Only one parent",docs:"Dead, no record yet",surname:"No surname"},view:"View",shown:"Marks",told_:"no mark: told by relatives",thin:"Little is known about this person yet. If you remember something, please tell the family.",alllife:"The whole life",original:"Original text",intro:(who, n, g)=>[`${n} people, ${g} generations.`, "Select a person to read their story."],baby:"less than a year",either:n=>n > 1 ? `${n - 1} or ${n} years` : "less than two years",theirs:x=>`Show on the tree: ${x}`,record_:"Told from the records:",told:"Told by",
+  parents:"Parents",siblings:"Brothers and sisters",partners:"Partners",couple:"Couple",approx:d=>`roughly ${d}s`,approxwhy:t=>`Born ${t}. Worked out from the years of relatives, not from a record.`,children:"Children",docs:"Records",born:"Born",died:"Died",place:"Place in the records",living:"living",b:"born",d:"died",gaps:"What is still missing",gapsub:(n, d)=>`Out of ${n} people, ${d} have died. Select a row to see who.`,gap:{born:"No birth year",died:"Dead, no year of death",alive:"Not known whether alive",parents:"No parents",one:"Only one parent",docs:"Dead, no record yet",surname:"No surname"},view:"View",shown:"Marks",told_:"no mark: told by relatives",thin:"Little is known about this person yet. If you remember something, please tell the family.",alllife:"The whole life",original:"Original text",intro:(who, n, g)=>[`${n} people, ${g} generations.`, "Select a person to read their story."],baby:"less than a year",either:n=>n > 1 ? `${n - 1} or ${n} years` : "less than two years",record_:"Told from the records:",told:"Told by",
   direct:"Ancestors",all:"Whole family",side:"Left to right",down:"Top down",circle:"Circle",time:"Timeline",closest:"Closest family",zin:"Zoom in",zout:"Zoom out",fit:"Fit the page",home:n=>`Back to ${n}`,from:"Show the tree from this person",nobody:"Nobody found. Try only a surname or a first name.",
   filters:"Filters",line:"Family line",birth:"Born",has:"Photo, records, dates",proof:"Proof",any:"Any",photo:"Has a photo",doc:"Has a record",nodate:"No dates",reset:"Reset",done:"Done",century:c=>`${c - 1}00s`,
   alive:"Living",ended:"Died",fade:"Death unknown",guess:"Roughly",wedding:"Marriage",relatives:"relatives",life:"Life",link:"Open the source",
@@ -21,7 +21,7 @@ const WORDS = {
  uk:{tree:"Дерево",numbers:"Цифри",check:"Докази",places:"Місця",wherefrom:"Звідки родина",oldmap:"Стара карта",todaymap:"Сучасна карта",pickplace:"Виберіть місце, щоб побачити, хто там жив і який воно мало вигляд.",
   here:(a, b) => [a ? `Народилися тут: ${a}` : "", b ? `${a ? "у" : "У"} записах звідси: ${b}` : ""].filter(Boolean).join(", "),everyone:n=>`Усі люди: ${n}`,onmap:"На карті",theirtime:"Як тоді жили",notours:"Це не наші родичі. Це справжні світлини з тих самих країв і тих самих років.",photoby:"Світлина",fromsource:"Звідки зображення",find:"Ім'я або прізвище",dark:"Темна тема",light:"Світла тема",close:"Закрити",
   document:"Доведено",found:"Є в записах",family:"Підтвердила родина",likely:"Ймовірно",question:"Під питанням",apart:"Ще не пов'язані",kin:"Спорідненість",parentsof:"батьки",father:"батько",mother:"мати",parent:"один із батьків",couple:"подружжя",and:"і",records:"незалежних записів",depend:"Від цього залежать",why:"Чому ймовірно, а не точно",whyq:"Чому під питанням",fits:"Що збігається",against:"Що не збігається",missing:"Чого бракує",settle:"Який запис це вирішить",
-  parents:"Батьки",siblings:"Брати й сестри",partners:"Подружжя",couple:"Пара",approx:d=>`приблизно ${d}-ті`,approxwhy:t=>`Народження: ${t}. Пораховано за роками рідних, документа немає.`,children:"Діти",docs:"Записи",born:"Народження",died:"Смерть",place:"Місце в записах",living:"живе",b:"нар.",d:"пом.",gaps:"Чого ще бракує",gapsub:(n, d)=>`Усього людей: ${n}. Померли: ${d}. Оберіть рядок, щоб побачити, хто це.`,gap:{born:"Немає року народження",died:"Померли, рік невідомий",alive:"Невідомо, чи живі",parents:"Немає батьків",one:"Відомий один із батьків",docs:"Померли, запису ще немає",surname:"Немає прізвища"},view:"Вигляд",shown:"Позначки",told_:"без позначки: зі слів родини",thin:"Про цю людину ще мало відомо. Якщо ви щось пам'ятаєте, розкажіть рідним.",alllife:"Усе життя",original:"Текст оригіналу",intro:(who, n, g)=>[`${n} ${plural(n, "людина", "людини", "людей")}, ${g} ${plural(g, "покоління", "покоління", "поколінь")}.`, "Натисніть на людину, щоб прочитати її історію."],baby:"менше року",either:n=>n > 1 ? `${n - 1} або ${n} ${plural(n, "рік", "роки", "років")}` : "менше двох років",theirs:x=>`Показати на дереві: ${x}`,record_:"За документами:",told:"Розповідь",
+  parents:"Батьки",siblings:"Брати й сестри",partners:"Подружжя",couple:"Пара",approx:d=>`приблизно ${d}-ті`,approxwhy:t=>`Народження: ${t}. Пораховано за роками рідних, документа немає.`,children:"Діти",docs:"Записи",born:"Народження",died:"Смерть",place:"Місце в записах",living:"живе",b:"нар.",d:"пом.",gaps:"Чого ще бракує",gapsub:(n, d)=>`Усього людей: ${n}. Померли: ${d}. Оберіть рядок, щоб побачити, хто це.`,gap:{born:"Немає року народження",died:"Померли, рік невідомий",alive:"Невідомо, чи живі",parents:"Немає батьків",one:"Відомий один із батьків",docs:"Померли, запису ще немає",surname:"Немає прізвища"},view:"Вигляд",shown:"Позначки",told_:"без позначки: зі слів родини",thin:"Про цю людину ще мало відомо. Якщо ви щось пам'ятаєте, розкажіть рідним.",alllife:"Усе життя",original:"Текст оригіналу",intro:(who, n, g)=>[`${n} ${plural(n, "людина", "людини", "людей")}, ${g} ${plural(g, "покоління", "покоління", "поколінь")}.`, "Натисніть на людину, щоб прочитати її історію."],baby:"менше року",either:n=>n > 1 ? `${n - 1} або ${n} ${plural(n, "рік", "роки", "років")}` : "менше двох років",record_:"За документами:",told:"Розповідь",
   direct:"Предки",all:"Уся родина",side:"Вшир",down:"Згори вниз",circle:"Коло",time:"Часова шкала",closest:"Найближчі",zin:"Збільшити",zout:"Зменшити",fit:"Показати все",home:n=>`Повернутися до початку: ${n}`,from:"Показати дерево від цієї людини",nobody:"Нікого не знайдено. Спробуйте лише прізвище або ім'я.",
   filters:"Фільтри",line:"Рід",birth:"Народження",has:"Фото, записи, дати",proof:"Доказ",any:"Усі",photo:"Є фото",doc:"Є запис",nodate:"Без дат",reset:"Скинути",done:"Готово",century:c=>`${c} століття`,
   alive:"Живі",ended:"Померли",fade:"Смерть невідома",guess:"Приблизно",wedding:"Шлюб",relatives:"родичів",life:"Життя",link:"Відкрити джерело",
@@ -150,10 +150,8 @@ const dim = i => filtering() && !pass(i) ? " dim" : "";
 /* path from the starting person, through any relationship */
 const pathTo = to => { const from = new Map([[root, null]]), line = [root]; for (const i of line) { if (i === to) break; for (const j of near(i)) if (!from.has(j)) { from.set(j, i); line.push(j); } } const out = []; for (let i = to; i != null && from.has(i); i = from.get(i)) out.push(i); return out.reverse(); };
 
-/* ---------- family lines: one for each grandparent, and one for the partner's side ---------- */
-let LINE = new Map(), LINES = [], GEN = new Map(), CORE = [], aside = false;
-/* the partner's relatives stay folded until someone asks for them: the page is about one family */
-const his = i => LINE.has(i) && !!LINES[LINE.get(i)].partner, folded = i => !aside && his(i);
+/* ---------- family lines: one for each grandparent ---------- */
+let LINE = new Map(), LINES = [], GEN = new Map(), CORE = [];
 function sortLines() {
   LINE = new Map(); LINES = []; GEN = new Map([[root, 0]]);
   const all = [root]; for (const i of all) for (const [a, d] of [[parents(i), 1], [children(i), -1], [partners(i), 0], [told(i), 0]]) for (const j of a) if (!GEN.has(j)) { GEN.set(j, GEN.get(i) + d); all.push(j); }
@@ -166,7 +164,7 @@ function sortLines() {
   const lone = h => !near(h).some(j => !partners(h).includes(j) && !children(h).includes(j));
   heads.forEach(h => { const n = LINES.findIndex(l => partners(l.heads[0]).includes(h)); if (n >= 0 && (lone(h) || lone(LINES[n].heads[0]))) { LINES[n].heads.push(h); from.push([h, n]); } else { LINES.push({heads: [h]}); from.push([h, LINES.length - 1]); } });
   const mates = partners(root).filter(j => core.has(j) && near(j).some(k => !core.has(k)));
-  if (mates.length) { LINES.push({heads: mates, partner: true}); mates.flatMap(near).filter(k => !core.has(k)).forEach(k => from.push([k, LINES.length - 1])); }
+  if (mates.length) { LINES.push({heads: mates}); mates.flatMap(near).filter(k => !core.has(k)).forEach(k => from.push([k, LINES.length - 1])); }
   /* direct ancestors first, so that a couple of ancestors is split between two lines; everyone else joins the nearest */
   const line = []; for (const [i, n] of from) if (!LINE.has(i)) { LINE.set(i, n); line.push(i); }
   for (const i of line) for (const j of parents(i)) if (!LINE.has(j)) { LINE.set(j, LINE.get(i)); line.push(j); }
@@ -205,8 +203,8 @@ function beside(i) {
 }
 /* the next people a card unfolds. From the direct line: brothers, sisters and other partners. From anyone else: whoever is closest. So everybody can be reached one step at a time */
 const direct = () => { const s = new Set([root]); for (const i of s) parents(i).forEach(p => s.add(p)); return s; };
-const next = (i, line) => (line.has(i) ? uniq([...beside(i), ...partners(i), ...told(i)]) : near(i)).filter(j => !line.has(j) && !folded(j));
-function shown() { if (scope === "all") return new Set([...GEN.keys()].filter(i => !folded(i))); const line = direct(), s = new Set(line); for (const i of s) if (open.has(i)) next(i, line).forEach(j => s.add(j)); return s; }
+const next = (i, line) => (line.has(i) ? uniq([...beside(i), ...partners(i), ...told(i)]) : near(i)).filter(j => !line.has(j));
+function shown() { if (scope === "all") return new Set(GEN.keys()); const line = direct(), s = new Set(line); for (const i of s) if (open.has(i)) next(i, line).forEach(j => s.add(j)); return s; }
 /* unfolds only the cards that lead to this person. False when no unfolding gets there */
 function unfold(to) { const line = direct(), from = new Map([...line].map(i => [i, null])); for (const [i] of from) { if (i === to) break; next(i, line).forEach(j => { if (!from.has(j)) from.set(j, i); }); } if (!from.has(to)) return false; for (let i = from.get(to); i != null; i = from.get(i)) open.add(i); return true; }
 
@@ -310,7 +308,7 @@ function cards(plane) {
   const flat = layout === "side", SU = flat ? TW : TH, SV = flat ? TH : TW, GAPU = 56, GAPV = flat ? 18 : 28, place = new Map(), wires = [], more = [], bands = []; NEXT = new Map();
   let across, deep;
   if (scope === "all") {
-    const mums = parents(root), other = p => partners(p).filter(j => !folded(j)), close = uniq([...mums.slice(0, 1).flatMap(p => [...parents(p), ...other(p).filter(j => !mums.includes(j)), p]), ...CORE, ...mums.slice(1).flatMap(p => [p, ...other(p), ...parents(p)])]), seq = order(), ring = Math.min(...GEN.values()), parts = LINES.map((l, n) => ({n, name: l.name, of: seq.filter(i => i && LINE.get(i) === n && !folded(i) && !close.includes(i))})), cut = parents(root).slice(0, 1).map(p => new Set(parents(p).map(j => LINE.get(j))).size || 1)[0] || 0;
+    const mums = parents(root), other = partners, close = uniq([...mums.slice(0, 1).flatMap(p => [...parents(p), ...other(p).filter(j => !mums.includes(j)), p]), ...CORE, ...mums.slice(1).flatMap(p => [p, ...other(p), ...parents(p)])]), seq = order(), ring = Math.min(...GEN.values()), parts = LINES.map((l, n) => ({n, name: l.name, of: seq.filter(i => i && LINE.get(i) === n && !close.includes(i))})), cut = parents(root).slice(0, 1).map(p => new Set(parents(p).map(j => LINE.get(j))).size || 1)[0] || 0;
     /* parents and grandparents stand beside the starting person, so the first screen shows a family. The lines above the closest family are turned over, so that both parents end up beside it */
     parts.slice(0, cut).forEach(g => g.of.reverse());
     parts.splice(cut, 0, {n: null, name: T.closest, of: close});
@@ -421,7 +419,7 @@ const GUESS = new Map(); function guess(i) {
 /* nobody is left without a time: with no year of their own, a person gets the decade their relatives' years point to. It is shown as an estimate and never counted in Numbers */
 const rough_ = i => { if (year(P[i].born) || year(P[i].died)) return ""; const y = guess(i); return GUESS.has(i) ? T.approx(Math.floor(y / 10) * 10) : ""; }, years_ = i => datesAge(i) || rough_(i) || T.unknown;
 function time(plane, box) {
-  const some = scope === "all" ? new Set(Object.keys(P).filter(i => !folded(i))) : shown(), all = [...some], lo = Math.floor((Math.min(...all.map(guess)) - 2) / 25) * 25, hi = NOW + 4;
+  const some = scope === "all" ? new Set(Object.keys(P)) : shown(), all = [...some], lo = Math.floor((Math.min(...all.map(guess)) - 2) / 25) * 25, hi = NOW + 4;
   const wide = Math.max(box.clientWidth - 12, 340) * zoom, padL = innerWidth < 700 ? 14 : 40, padR = 24, x = y => padL + (y - lo) / (hi - lo) * (wide - padL - padR), per = (wide - padL) / (hi - lo), step = per * 25 < 62 ? 50 : per * 10 > 90 ? 10 : 25;
   plane.style.width = wide + "px"; const axis = el("div", "axis"); plane.append(axis);
   for (let y = lo; y <= NOW; y += step) { const t = el("span", "", String(y)), g = el("div", "grid"); t.style.left = Math.max(x(y), 18) + "px"; g.style.left = x(y) + "px"; axis.append(t); plane.append(g); }
@@ -452,14 +450,14 @@ function households() {
 }
 
 /* ---------- controls ---------- */
-const legend = () => el("div", "fams", ...LINES.map((l, n) => l.partner && !aside ? null : l.partner ? press(btn("fam l" + n % 5, () => { aside = !aside; F.line = ""; keep(); }, icon(aside ? "minus" : "plus"), l.name, el("span", "sub", String(l.people.length))), aside) : press(btn("fam l" + n % 5, () => { F.line = F.line === String(n) ? "" : String(n); if (F.line && (layout === "side" || layout === "down") && zoom < .62) zoom = innerWidth < 700 ? .8 : 1; keep(); if (F.line) { const h = (l.heads || l.people)[0]; centre(parents(h)[0] || h); } }, el("span", "dot"), l.name, el("span", "sub", String(l.people.length))), F.line === String(n))));
+const legend = () => el("div", "fams", ...LINES.map((l, n) => press(btn("fam l" + n % 5, () => { F.line = F.line === String(n) ? "" : String(n); if (F.line && (layout === "side" || layout === "down") && zoom < .62) zoom = innerWidth < 700 ? .8 : 1; keep(); if (F.line) { const h = (l.heads || l.people)[0]; centre(parents(h)[0] || h); } }, el("span", "dot"), l.name, el("span", "sub", String(l.people.length))), F.line === String(n))));
 const seg = (items, now, set) => el("div", "seg", ...items.map(([k, label, ic]) => press(btn("", () => set(k), ic ? icon(ic) : null, label), k === now)));
 function filterButton() { const n = filtering(), b = btn("act", () => { fil.togglePopover(); place_(b); }, icon("filter"), T.filters, n ? el("span", "n", String(n)) : null); b.id = "fb"; return b; }
 const place_ = b => { const r = b.getBoundingClientRect(); fil.style.left = Math.max(8, Math.min(r.left, innerWidth - 322)) + "px"; fil.style.top = r.bottom + 8 + "px"; };
 function fillFilters() {
   const ages = uniq(Object.keys(P).map(i => Math.ceil(year(P[i].born) / 100)).filter(Boolean)).sort();
   const pick = (k, label, opts) => { const s = el("select", "", ...[["", T.any], ...opts].map(([v, t]) => { const o = el("option", "", t); o.value = v; return o; })); s.value = F[k]; s.onchange = () => { F[k] = s.value; keep(); }; return el("label", "", label, s); };
-  fil.replaceChildren(pick("line", T.line, LINES.map((l, n) => [String(n), l.name]).filter((l, n) => !LINES[n].partner || aside)), pick("birth", T.birth, ages.map(c => [String(c), T.century(c)])), pick("has", T.has, [["photo", T.photo], ["doc", T.doc], ["nodate", T.nodate]]), pick("proof", T.proof, ["family", "likely", "question"].map(k => [k, T[k]])),
+  fil.replaceChildren(pick("line", T.line, LINES.map((l, n) => [String(n), l.name])), pick("birth", T.birth, ages.map(c => [String(c), T.century(c)])), pick("has", T.has, [["photo", T.photo], ["doc", T.doc], ["nodate", T.nodate]]), pick("proof", T.proof, ["family", "likely", "question"].map(k => [k, T[k]])),
     marks_(true), el("div", "", btn("act", () => { F = none(); fillFilters(); keep(); }, T.reset), btn("act go", () => fil.hidePopover(), T.done)));
 }
 fil.addEventListener("toggle", e => { if (e.newState === "open") fillFilters(); });
@@ -468,7 +466,7 @@ function starts() { /* only when someone else was chosen as the start: the way b
 }
 const VIEW = {
   tree() {
-    const everyone = Object.keys(P).filter(i => !his(i)), gens = everyone.map(i => GEN.get(i)).filter(n => n != null), [count, how] = T.intro(full(root), everyone.length, Math.max(...gens) - Math.min(...gens) + 1);
+    const everyone = Object.keys(P), gens = everyone.map(i => GEN.get(i)).filter(n => n != null), [count, how] = T.intro(full(root), everyone.length, Math.max(...gens) - Math.min(...gens) + 1);
     main.append(el("p", "intro", el("b", "", count), " " + how, ...(DATA.memories_to ? [" ", btn("lk in", () => share(), T.sharehow)] : [])));
     const look = el("select", "look", ...["side", "down", "circle", "time"].map(k => { const o = el("option", "", T[k]); o.value = k; return o; })); look.value = layout; look.setAttribute("aria-label", T.view); look.onchange = () => { layout = look.value; zoom = null; draw_(); };
     main.append(el("div", "bar", starts(), seg([["direct", T.direct], ["all", T.all]], scope, k => { scope = k; zoom = null; draw_(); }), filterButton(), (() => { const s = seg(["side", "down", "circle", "time"].map(k => [k, T[k], k]), layout, k => { layout = k; zoom = null; draw_(); }); s.classList.add("push", "quiet"); return s; })(), look),
@@ -481,7 +479,7 @@ const marks_ = full_ => el("div", "key", layout === "side" || layout === "down" 
 /* ---------- numbers ---------- */
 const links = a => el("p", "", ...a.map(i => btn("lk", () => show(i), full(i))));
 function numbers() {
-  const everyone = Object.keys(P).filter(i => !his(i)), s = el("section", "page", el("h2", "", T.numbers)), all = [...GEN.keys()].filter(i => !unsure(i) && !his(i)), born = byBirth(all.filter(i => year(P[i].born))), again = k => { picked = picked === k ? null : k; keep(); }; main.append(s);
+  const everyone = Object.keys(P), s = el("section", "page", el("h2", "", T.numbers)), all = [...GEN.keys()].filter(i => !unsure(i)), born = byBirth(all.filter(i => year(P[i].born))), again = k => { picked = picked === k ? null : k; keep(); }; main.append(s);
   const levels = everyone.map(i => GEN.get(i)).filter(n => n != null), gens = Math.max(...levels) - Math.min(...levels) + 1;
   const fact = (n, t) => el("div", "", el("b", "", ...[n].flat().map(x => x.nodeType ? x : String(x))), t), old_ = born.length ? born[0] : null;
   s.append(el("div", "top", fact(everyone.length, T.top[0]), fact(gens, T.top[1]), fact(everyone.filter(i => (P[i].docs || []).length).length, T.top[2]), old_ ? fact(rough(P[old_].born) ? [el("span", "", rough(P[old_].born).trim()), String(year(P[old_].born))] : String(year(P[old_].born)), `${T.top[3]}, ${full(old_)}`) : ""));
@@ -567,7 +565,7 @@ function roomy(box) { const pins = [...box.querySelectorAll(".pin")], dots = pin
 function places_() {
   const s = el("section", "page"); main.append(s);
   if (MAP.places.length) {
-    const all = [...MAP.places].sort((a, b) => crowd(b) - crowd(a)), sheet = MAP.sheet, old = sheet && oldmap, now = spot && all.find(z => z.name === spot) || all[0], top_ = crowd(all[0]) || 1;
+    const all = MAP.places.filter(crowd).sort((a, b) => crowd(b) - crowd(a)), sheet = MAP.sheet, old = sheet && oldmap, now = spot && all.find(z => z.name === spot) || all[0], top_ = crowd(all[0]) || 1;
     const box = el("div", "map"), go_ = z => { const y = main.scrollTop; spot = z.name; if (sheet && !sheet.pins[spot]) oldmap = false; draw_(); main.scrollTop = y; }; let at;
     if (old) { const m = picture(sheet); m.loading = "eager"; box.append(m); at = z => sheet.pins[z.name]; }
     else {
@@ -760,10 +758,8 @@ function show(i, from, quiet) {
   /* one heading for each degree of doubt. The reason is in sight, what speaks for and against it opens on a press */
   for (const sure_ of ["question", "likely"]) { const its = (KIN[i] ? KIN[i].via : []).map(n => LINKS[n]).filter(l => (l.level === "question") === (sure_ === "question")); if (its.length) panel.append(el("section", "doubt", el("h3", "", sure_ === "question" ? T.whyq : T.why), ...its.map(l => { const more = WHYS.filter(k => l[k]), head = [el("span", "", linkName(l), l.why ? el("small", "", [l.why].flat().join(" ")) : "")]; if (!more.length) return el("div", "tale flat", ...head); const x = el("details", "tale", el("summary", "", ...head), ...more.flatMap(k => [el("h4", "", T[k]), list(l[k])])); x.open = its.length === 1; return x; }))); }
   const mine = ASKED.filter(q => (q.people || []).includes(i)); if (mine.length) panel.append(el("h3", "", T.open), ...mine.map(q => el("details", "tale", el("summary", "", q.title), ...(q.why ? [q.why].flat().map(t => el("p", "", t)) : []), ...WHYS.flatMap(k => q[k] ? [el("h4", "", T[k]), list(q[k])] : []), proofs(q))));
-  const theirs = LINES.find(l => l.partner); if (theirs && !aside && partners(ME).includes(i)) panel.append(el("p", ""), btn("act", () => { aside = true; keep(); show(i); }, icon("plus"), T.theirs(theirs.name)));
   if (i !== root) panel.append(el("p", ""), btn("act", () => { root = i; open.clear(); F.line = ""; zoom = null; view = "tree"; hide(true); draw_(); }, T.from));
   panel.hidden = false; panel.scrollTop = 0; panel.setAttribute("aria-label", p.name); document.body.classList.add("o");
-  if (folded(i)) aside = true;
   if (view === "tree" && F.line !== "" && !document.querySelector(`#plane [data-id="${CSS.escape(i)}"]`)) F.line = "";
   if (view === "tree" && !shown().has(i) && GEN.has(i) && !unfold(i)) scope = "all";
   if (view === "tree") { keep(); centre(i, true); }

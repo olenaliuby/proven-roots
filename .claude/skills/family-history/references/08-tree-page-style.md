@@ -113,7 +113,7 @@ Hundreds of people cannot all be shown in full. Show less about each one as the 
 
 ## Family lines
 
-Everyone belongs to the line of one grandparent, or to the partner's side. A line has one colour in every view, and its name comes from the surnames in it. Colour never stands alone: there is a legend with names and numbers. The colours were checked for common kinds of colour blindness on both backgrounds. If you change them, check them again.
+Everyone belongs to the line of one grandparent. A line has one colour in every view, and its name comes from the surnames in it. Colour never stands alone: there is a legend with names and numbers. The colours were checked for common kinds of colour blindness on both backgrounds. If you change them, check them again.
 
 ## A person
 

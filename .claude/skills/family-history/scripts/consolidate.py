@@ -151,6 +151,8 @@ def consolidate(original, data, out, photos=None, images=None, same=()):
     without = local_photos(base, photos, out.parent) if photos else set()
     people = [r for r in base if r["t"] == "INDI"]
     lead = os.path.commonprefix([r["ref"] for r in people]) if len(people) > 1 else ""
+    if "\ufffd" in str(base):
+        raise SystemExit("Some letters in this file could not be read, and they would be lost. Export it again as UTF-8.")
     said = [f"no saved copy of photo {n}" for n in sorted(without)]
     full = lambda i: next(r["ref"] for r in people if r["ref"].strip("@") == i or r["ref"][len(lead):].strip("@") == i)
     for twin, kept in same:

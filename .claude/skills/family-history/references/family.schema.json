@@ -94,9 +94,6 @@
     "start": {
       "type": "object"
     },
-    "inlaws": {
-      "type": "boolean"
-    },
     "history": {
       "type": "array",
       "items": {
@@ -669,9 +666,7 @@
           "type": "string",
           "enum": [
             "document",
-            "family",
-            "likely",
-            "question"
+            "family"
           ]
         },
         "docs": {
