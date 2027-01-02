@@ -145,6 +145,13 @@ class Page(unittest.TestCase):
         hide_living(f)
         self.assertEqual(f["map"]["places"][0]["people"], ["dad"])
 
+    def test_a_fact_needs_a_link(self):
+        f = family(child("me", "dad"), docs={"d": {"title": "d", "code": "c"}})
+        f["facts"] = [{"title": "Old village", "text": "t", "source": {"title": "a book", "url": "a book"}}]
+        self.assertTrue(any("fact Old village" in x for x in str(check(f, ROOT)).split("\n")))
+        f["facts"][0]["source"]["url"] = "https://example.org"
+        self.assertNotIn("fact Old village", str(check(f, ROOT)))
+
     def test_outline_drops_points_but_keeps_the_shape(self):
         from outline import outline
         ring = [[x / 10, 0] for x in range(101)] + [[10, 10], [5, 9], [2, 12], [0, 10], [0, 0]]

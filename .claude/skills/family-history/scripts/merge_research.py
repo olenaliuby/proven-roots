@@ -13,7 +13,7 @@ from pathlib import Path
 from family import before
 from schema import faults
 
-LISTS = ("links", "events", "stories", "photos", "siblings", "questions", "history", "period")
+LISTS = ("links", "events", "stories", "photos", "siblings", "questions", "history", "period", "facts")
 OWN = {"people", "left_out", "places", "notes_read", *LISTS, "docs"}
 
 

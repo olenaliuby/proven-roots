@@ -141,6 +141,9 @@ def hide_living(data):
             x.pop("told_by", None)
     for z in data.get("map", {}).get("places", []):
         z["people"] = [i for i in z.get("people", []) if i not in hidden]
+    for z in data.get("stories", []):  # who told it may be alive, and it still has to read as something told
+        if z.get("told_by"):
+            z["told_by"] = "рідні" if data.get("language") == "uk" else "a relative"
     # a story or a photo with nobody named may show someone alive, so it goes too
     for kind in ("stories", "photos"):
         data[kind] = [x for x in data.get(kind, []) if x.get("people") and not hidden & set(x["people"])]
