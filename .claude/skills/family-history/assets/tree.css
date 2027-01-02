@@ -1730,6 +1730,7 @@ td .lk { font-weight: 400; }
   .facts small:first-child { align-self: end; }
 }
 /* everything you press in a row is 44px tall; the switch keeps its frame inside that */
+.seg small { margin-left: 6px; color: var(--soft); font-size: var(--small); font-variant-numeric: tabular-nums; }
 .seg:not(.quiet) { height: 44px; }
 .seg:not(.quiet) button { position: relative; height: 38px; min-height: 0; }
 .seg:not(.quiet) button::after { content: ""; position: absolute; inset: -3px 0; }

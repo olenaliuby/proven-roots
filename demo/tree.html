@@ -1740,6 +1740,7 @@ td .lk { font-weight: 400; }
   .facts small:first-child { align-self: end; }
 }
 /* everything you press in a row is 44px tall; the switch keeps its frame inside that */
+.seg small { margin-left: 6px; color: var(--soft); font-size: var(--small); font-variant-numeric: tabular-nums; }
 .seg:not(.quiet) { height: 44px; }
 .seg:not(.quiet) button { position: relative; height: 38px; min-height: 0; }
 .seg:not(.quiet) button::after { content: ""; position: absolute; inset: -3px 0; }
@@ -2087,6 +2088,10 @@ const partners = i => uniq([...(pair[i] || []), ...children(i).flatMap(c => up[c
 const told = i => uniq(KINS.filter(g => g.people.includes(i)).flatMap(g => g.people)).filter(j => j !== i && P[j]);
 const near = i => uniq([...parents(i), ...children(i), ...partners(i), ...told(i)]);
 const wedding = (a, b) => EVENTS.find(e => e.type === "marriage" && e.people.includes(a) && e.people.includes(b));
+
+/* who shares blood with the owner of the tree, or may: ancestors, their brothers and sisters, and everyone born to them. The map and the history leave out the rest who are joined to the tree only by marriage. People not joined to it yet stay */
+const BLOOD = new Set([ME]); for (const i of BLOOD) [...parents(i), ...told(i)].forEach(j => BLOOD.add(j)); for (const i of BLOOD) children(i).forEach(j => BLOOD.add(j));
+const ours = i => BLOOD.has(i) || !KIN[i];
 
 /* what this person is to the one the tree starts from */
 function relation(i, root_ = root) {
@@ -2485,7 +2490,7 @@ const VIEW = {
     const everyone = Object.keys(P), gens = everyone.map(i => GEN.get(i)).filter(n => n != null), [count, how] = T.intro(full(root), everyone.length, Math.max(...gens) - Math.min(...gens) + 1);
     main.append(el("p", "intro", el("b", "", count), " " + how, ...(DATA.memories_to ? [" ", btn("lk in", () => share(), T.sharehow)] : []), contact()));
     const look = el("select", "look", ...["side", "down", "circle", "time"].map(k => { const o = el("option", "", T[k]); o.value = k; return o; })); look.value = layout; look.setAttribute("aria-label", T.view); look.onchange = () => { layout = look.value; zoom = null; draw_(); };
-    main.append(el("div", "bar", starts(), seg([["direct", T.direct], ["all", T.all]], scope, k => { scope = k; zoom = null; draw_(); }), filterButton(), (() => { const s = seg(["side", "down", "circle", "time"].map(k => [k, T[k], k]), layout, k => { layout = k; zoom = null; draw_(); }); s.classList.add("push", "quiet"); return s; })(), look),
+    main.append(el("div", "bar", starts(), seg([["direct", [T.direct, el("small", "", String(direct().size - 1))]], ["all", T.all]], scope, k => { scope = k; zoom = null; draw_(); }), filterButton(), (() => { const s = seg(["side", "down", "circle", "time"].map(k => [k, T[k], k]), layout, k => { layout = k; zoom = null; draw_(); }); s.classList.add("push", "quiet"); return s; })(), look),
       el("div", "strip", legend(), layout === "time" ? el("div", "key", ...[["alive", T.alive], ["", T.ended], ["fade", T.fade], ["guess", T.guess], ["ring", T.wedding]].map(([c, t]) => el("span", "", el("i", c), t))) : marks_()));
     canvas({side: cards, down: cards, circle, time}[layout], T.tree);
   },
@@ -2598,11 +2603,11 @@ let hist = "time", thing = null;
 const openTale = z => dialog("story", el("h2", "", z.title), z.when ? el("p", "sub", z.when) : null, ...tale(z));
 const span_ = t => { const y = String(t).match(/\d{4}/g).map(Number); return [y[0], y[1] || y[0]]; };
 function chronicle() {
-  const told = STORIES.filter(z => z.told_by), kept = STORIES.filter(z => !z.told_by), facts = DATA.facts || [], dated = STORIES.filter(z => z.when), s = el("section", "page", el("h2", "", T.history)); main.append(s);
+  const known = STORIES.filter(z => !z.people.length || z.people.some(ours)), told = known.filter(z => z.told_by), kept = known.filter(z => !z.told_by), facts = DATA.facts || [], dated = known.filter(z => z.when), s = el("section", "page", el("h2", "", T.history)); main.append(s);
   const views = [["time", (DATA.history || []).length + dated.length], ["told", told.length], ["kept", kept.length], ["facts", facts.length]].filter(x => x[1]).map(x => x[0]); if (!views.includes(hist)) hist = views[0];
   s.append(seg(views.map(k => [k, k === "told" && DATA.memories_title || T.hist[k]]), hist, v => { hist = v; thing = null; keep(); }));
   /* a story is a card: when, its name, the words people repeat, and who it is about */
-  const card = z => { const t = [z.text].flat(), said = t.find(x => x.startsWith("> ")), first = said ? said.slice(2) : (t[0].match(/^.+?[.!?](?=\s|$)/) || [t[0]])[0]; return btn("", () => openTale(z), el("small", "sub", [z.when, ...z.people.slice(0, 2).map(full)].filter(Boolean).join(", ")), el("b", "", z.title), el("span", said ? "said" : "", first)); };
+  const card = z => { const t = [z.text].flat(), said = t.find(x => x.startsWith("> ")), first = said ? said.slice(2) : (t[0].match(/^.+?[.!?](?=\s|$)/) || [t[0]])[0]; return btn("", () => openTale(z), el("small", "sub", [z.when, ...z.people.filter(ours).slice(0, 2).map(full)].filter(Boolean).join(", ")), el("b", "", z.title), el("span", said ? "said" : "", first)); };
   if (hist === "time") s.append(el("p", "note", T.historysub), lines_(), past_(dated));
   if (hist === "told") {
     const things = new Map(); told.forEach(z => (z.things || []).forEach(x => things.set(x, [...(things.get(x) || []), z]))); if (!things.has(thing)) thing = null;
@@ -2616,15 +2621,15 @@ function chronicle() {
 const lines_ = () => el("div", "who_", ...[...new Set((DATA.history || []).flatMap(h => (h.lives || []).map(x => LINE.get(x.people[0]))))].filter(k => k != null && LINES[k]).sort().map(k => el("span", "l" + k % 5, el("span", "dot"), LINES[k].name)));
 /* the events of the time in order. A story with a year stands inside its event, or on its own line between two events */
 function past_(dated) {
-  const all = [...GEN.keys()].filter(i => !unsure(i)), seen = new Map(all.filter(i => year(P[i].born)).map(i => [i, [year(P[i].born), lastSeen(i)]])), left = new Set(dated);
+  const all = [...GEN.keys()].filter(i => ours(i) && !unsure(i)), seen = new Map(all.filter(i => year(P[i].born)).map(i => [i, [year(P[i].born), lastSeen(i)]])), left = new Set(dated);
   const rows = (DATA.history || []).map(h => { const [a, b] = span_(h.when), own = dated.filter(z => left.has(z) && span_(z.when)[0] >= a && span_(z.when)[0] <= b); own.forEach(z => left.delete(z)); return {h, a, b, own}; });
   left.forEach(z => rows.push({z, a: span_(z.when)[0]})); rows.sort((x, y) => x.a - y.a || !!x.z - !!y.z);
   const open_ = z => btn("lk tale_", () => openTale(z), z.title);
   return el("ol", "past", ...rows.flatMap(({h, z, a, b, own}) => {
-    if (z) return [el("li", "ours", el("time", "", z.when), el("div", "", open_(z), el("p", "sub", z.people.slice(0, 2).map(full).join(", "))))];
+    if (z) return [el("li", "ours", el("time", "", z.when), el("div", "", open_(z), el("p", "sub", z.people.filter(ours).slice(0, 2).map(full).join(", "))))];
     const n = [...seen.values()].filter(([x, y]) => x <= b && y >= a).length;
     return [h.part ? el("li", "era", h.part) : null, el("li", "", el("time", "", h.when), el("div", "", el("h4", "", h.title), el("p", "sub", h.text ? h.text + " " : "", n ? T.alive_(n) + " " : "", (() => { const x = el("a", "", T.source); x.href = h.source.url; x.target = "_blank"; x.rel = "noopener"; x.title = h.source.title; return x; })()),
-      ...(h.lives || []).map(x => { const k = LINE.get(x.people[0]), line = el("div", "fate" + (k == null ? "" : " l" + k % 5), el("span", "dot"), el("div", "", el("p", "", x.level ? mark(x.level) : null, ...bold(x.text, spelled(x.people, new Set(x.people)))), el("p", "sub", ...x.people.slice(0, 1).map(i => btn("lk in", () => show(i), full(i))), ...(x.docs || []).slice(0, 1).flatMap(k => [", ", btn("lk in", () => record(k), T.record_)]), x.told_by ? ". " + x.told_by : ""))); return line; }),
+      ...(h.lives || []).filter(x => x.people.some(ours)).map(x => { const k = LINE.get(x.people[0]), line = el("div", "fate" + (k == null ? "" : " l" + k % 5), el("span", "dot"), el("div", "", el("p", "", x.level ? mark(x.level) : null, ...bold(x.text, spelled(x.people, new Set(x.people)))), el("p", "sub", ...x.people.filter(ours).slice(0, 1).map(i => btn("lk in", () => show(i), full(i))), ...(x.docs || []).slice(0, 1).flatMap(k => [", ", btn("lk in", () => record(k), T.record_)]), x.told_by ? ". " + x.told_by : ""))); return line; }),
       own.length ? el("p", "own", ...own.flatMap((z, n) => [n ? ", " : "", open_(z)])) : null))].filter(Boolean);
   }));
 }
@@ -2633,8 +2638,8 @@ function past_(dated) {
 const called = (z, t) => t && (z.called || [z.name]).some(w => t.toLowerCase().includes(w.toLowerCase()));
 /* born: the tree says so. named: a record written there, or about people from there, or an event that happened there */
 const from_ = new Map(MAP.places.map(z => {
-  const born = Object.keys(P).filter(i => called(z, P[i].born_at)), its = new Set([...(z.docs || []), ...Object.keys(DOC).filter(k => called(z, DOC[k].code))]);
-  const named = Object.keys(P).filter(i => !born.includes(i) && ((P[i].docs || []).some(k => its.has(k)) || (z.people || []).includes(i) || called(z, P[i].died_at) || called(z, P[i].place) || EVENTS.some(e => e.people.includes(i) && called(z, e.place))));
+  const all = Object.keys(P).filter(ours), born = all.filter(i => called(z, P[i].born_at)), its = new Set([...(z.docs || []), ...Object.keys(DOC).filter(k => called(z, DOC[k].code))]);
+  const named = all.filter(i => !born.includes(i) && ((P[i].docs || []).some(k => its.has(k)) || (z.people || []).includes(i) || called(z, P[i].died_at) || called(z, P[i].place) || EVENTS.some(e => e.people.includes(i) && called(z, e.place))));
   const old = (a, b) => (year(P[a].born) || 9999) - (year(P[b].born) || 9999); return [z.name, {born: born.sort(old), named: named.sort(old)}];
 }));
 const crowd = z => from_.get(z.name).born.length + from_.get(z.name).named.length;
