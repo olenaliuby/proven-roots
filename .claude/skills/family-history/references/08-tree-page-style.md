@@ -111,7 +111,7 @@ Every page starts on the line of the header. What belongs together stands side b
 
 The tree shows husbands and wives, because they complete a family. The map and the history are about descent, so they count and name only blood relatives: ancestors, their brothers and sisters, and everyone born to them. A place known only through someone who married in is not on the map. People who are not joined to the tree yet stay, since they may turn out to be relatives.
 
-The button for ancestors carries their number, and the line above the tree says it in words: how many people had to live for this person to be born, and how many of them are still in question.
+The button for ancestors carries their number: how many people had to live for this person to be born. A number is enough, no sentence repeats it.
 
 ## Many people at once
 
