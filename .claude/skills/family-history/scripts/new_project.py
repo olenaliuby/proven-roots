@@ -36,8 +36,9 @@ write(home / "family.json", json.dumps({
     "events": [], "docs": {}, "questions": []}, ensure_ascii=False, indent=2) + "\n")
 write(home / "search-log.csv", (root / "assets/search-log.csv").read_text(encoding="utf-8"))
 write(home / "decisions.md", "# Decisions\n\nWhat the family settled, with the date.\n")
-write(Path.cwd() / "CLAUDE.md", "# Family history research\n\nUse the `family-history` skill for everything in this folder.\n\n"
+write(Path.cwd() / "AGENTS.md", "# Family history research\n\nUse the `family-history` skill for everything in this folder.\n\n"
       "`my-family/` is private. Never commit it, never upload it, never copy a name from it into another file.\n")
+write(Path.cwd() / "CLAUDE.md", "@AGENTS.md\n")
 ignore = Path.cwd() / ".gitignore"
 lines = ignore.read_text(encoding="utf-8").splitlines() if ignore.exists() else []
 new = [x for x in ("my-family/", ".venv/") if x not in lines]

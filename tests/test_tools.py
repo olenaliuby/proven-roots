@@ -1,6 +1,7 @@
 """Every script, run the way a user's Claude runs it: from another folder, by path."""
 import json
 import re
+import os
 import subprocess
 import sys
 import tempfile
@@ -41,6 +42,25 @@ class Tools(unittest.TestCase):
         self.run_("new_project")
         self.run_("build_tree", "my-family/family.json", "my-family/tree.html")
         self.assertIn("0 searches", self.run_("coverage", "my-family/search-log.csv"))
+
+    def test_a_first_tree_needs_nothing_installed(self):
+        (self.dir / "off/PIL").mkdir(parents=True)
+        (self.dir / "off/PIL/__init__.py").write_text("raise ImportError")
+        self.run_("new_project")
+        build = [sys.executable, SCRIPTS / "build_tree.py"]
+        env = {**os.environ, "PYTHONPATH": str(self.dir / "off")}
+        names = subprocess.run([*build, "my-family/family.json", "my-family/tree.html"], cwd=self.dir, env=env, capture_output=True, text=True)
+        self.assertEqual(names.returncode, 0, names.stderr)
+        pictures = subprocess.run([*build, ROOT / "demo/family.json", "t.html"], cwd=self.dir, env=env, capture_output=True, text=True)
+        self.assertIn("pictures need Pillow", pictures.stderr)
+        self.assertNotIn("Traceback", pictures.stderr)
+
+    def test_every_agent_finds_the_same_skill(self):
+        self.assertEqual((ROOT / ".agents/skills/family-history/SKILL.md").read_text(encoding="utf-8"), (ROOT / ".claude/skills/family-history/SKILL.md").read_text(encoding="utf-8"))
+        self.run_("new_project")
+        for home in (ROOT, self.dir):
+            self.assertEqual((home / "CLAUDE.md").read_text(), "@AGENTS.md\n")
+            self.assertIn("my-family/` is private", (home / "AGENTS.md").read_text())
 
     def test_weather_never_guesses(self):
         self.assertIn("starts in 1940", self.run_("weather", "1896-02-09", "48.9", "28.1", ok=False))
