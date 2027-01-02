@@ -567,7 +567,7 @@ function roomy(box) { const pins = [...box.querySelectorAll(".pin")], dots = pin
 function places_() {
   const s = el("section", "page"); main.append(s);
   if (MAP.places.length) {
-    const all = [...MAP.places].sort((a, b) => crowd(b) - crowd(a)), sheet = MAP.sheet, old = sheet && oldmap, now = spot && all.find(z => z.name === spot) || all[0], top_ = crowd(all[0]) || 1;
+    const all = MAP.places.filter(crowd).sort((a, b) => crowd(b) - crowd(a)), sheet = MAP.sheet, old = sheet && oldmap, now = spot && all.find(z => z.name === spot) || all[0], top_ = crowd(all[0]) || 1;
     const box = el("div", "map"), go_ = z => { const y = main.scrollTop; spot = z.name; if (sheet && !sheet.pins[spot]) oldmap = false; draw_(); main.scrollTop = y; }; let at;
     if (old) { const m = picture(sheet); m.loading = "eager"; box.append(m); at = z => sheet.pins[z.name]; }
     else {

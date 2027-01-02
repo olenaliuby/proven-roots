@@ -127,6 +127,19 @@ class Page(unittest.TestCase):
         for part in ("nobody is called nobody", "document lost", "pin for Elsewhere", "image none.jpg not found", "Old map: the source needs a link", "Nowhere is not among"):
             self.assertIn(part, said)
 
+    def test_the_partners_side_can_be_left_off(self):
+        from family import without_inlaws
+        def made(**k):
+            f = family(child("me", "mum"), child("mum", "gran"), {"couple": ["me", "he"], "level": "family"}, child("kid", "me", "he"), child("he", "his mum"), child("his sister", "his mum"), child("niece", "his sister"))
+            f.update(siblings=[], stories=[], photos=[{"title": "x", "image": "x", "people": ["his mum"]}], events=[], history=[], **k)
+            f["people"]["loose"] = {"name": "not linked yet"}
+            without_inlaws(f)
+            return f
+        self.assertIn("niece", made()["people"])
+        f = made(partner_side=False)
+        self.assertEqual(set(f["people"]), {"me", "mum", "gran", "he", "kid", "loose"})
+        self.assertEqual(f["photos"], [])
+
     def test_hidden_people_leave_the_map(self):
         f = family(child("me", "dad"), docs={"d": {"title": "d", "code": "c"}}, me={"died": None, "living": True, "born": "1990"})
         f["map"] = {"places": [{"name": "Village", "at": [49, 26], "people": ["me", "dad"]}]}

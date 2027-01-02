@@ -155,7 +155,7 @@ def hide_living(data):
 
 def without_inlaws(data):
     """Take the parents and wider family of people who married in off the page. Spouses and all their children stay, and so does
-    the whole side of the starting person's own partner. Changes data and returns the names taken off."""
+    the whole side of the starting person's own partner, unless "partner_side" is false. Changes data and returns the names taken off."""
     parents, children, partners, siblings = {}, {}, {}, {}
 
     def tie(where, a, others):
@@ -183,7 +183,9 @@ def without_inlaws(data):
     mine = partners.get(me, set())
     everyone = (parents, children, partners, siblings)
     keep = reach(reach([me], parents, siblings), children, partners)
-    cut = [{i: js - mine if i == me else js for i, js in kind.items()} for kind in everyone]
+    cut = [{i: js - mine for i, js in kind.items()} for kind in everyone]  # never through the partner, also not by way of a common child
+    if data.get("partner_side") is False:
+        cut, mine = everyone, set()
     own = reach([me], *cut)  # everybody on the starting person's side; the partner's side is left alone
     hidden = own - keep - mine
     for link in data["links"]:
@@ -206,6 +208,7 @@ def without_inlaws(data):
     used = {d for x in [*data["people"].values(), *data["links"], *data["events"], *data["questions"], *data["siblings"], *data["stories"], *(x for h in data.get("history", []) for x in h.get("lives", []))] for d in x.get("docs", [])}
     for k in [k for k in data["docs"] if k not in used and names]:
         del data["docs"][k]
+    data["lines"] = {i: name for i, name in data.get("lines", {}).items() if i not in hidden}
     return names
 
 

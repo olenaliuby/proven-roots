@@ -29,7 +29,7 @@ data = load(source)
 errors, _ = check(data, source.parent)
 if errors:
     raise SystemExit("Fix family.json first:\n" + "\n".join(errors))
-if data.get("inlaws") is False:
+if data.get("inlaws") is False or data.get("partner_side") is False:
     print("Not on the page, kept in the files:", ", ".join(without_inlaws(data)) or "nobody")
 if a.hide_living:
     print(f"{hide_living(data)} living people hidden. Notes about others may still mention them: read the page.")

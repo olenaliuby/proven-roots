@@ -171,6 +171,9 @@
       "items": {
         "$ref": "#/$defs/period"
       }
+    },
+    "partner_side": {
+      "type": "boolean"
     }
   },
   "$defs": {
