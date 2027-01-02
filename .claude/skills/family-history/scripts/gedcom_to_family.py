@@ -13,71 +13,30 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-
-def records(text):
-    current = None
-    for line in text.splitlines():
-        m = re.match(r"\s*(\d+)\s+(?:(@[^@]+@)\s+)?(\w+)(?: (.*))?$", line)
-        if not m:  # a line break typed inside a note
-            if line.strip() and current and current["lines"]:
-                level, tag, value = current["lines"][-1]
-                current["lines"][-1] = (level, tag, value + "\n" + line.strip())
-            continue
-        level, ref, tag, value = int(m[1]), m[2], m[3], (m[4] or "").strip()
-        if level == 0:
-            if current:
-                yield current
-            current = {"ref": ref, "tag": tag, "lines": []}
-            if not ref and value:
-                current["tag"] = value
-        elif current:
-            current["lines"].append((level, tag, value))
-    if current:
-        yield current
+from consolidate import kids, read
+from export import MONTHS
 
 
 def values(rec, tag):
-    return [v for level, t, v in rec["lines"] if level == 1 and t == tag]
+    return [k["v"].strip() for k in kids(rec, tag)]
 
 
 def event(rec, tag):
-    inside, when, where, seen = False, "", "", False
-    for level, t, v in rec["lines"]:
-        if level == 1:
-            inside = t == tag and not seen
-            seen = seen or t == tag
-        elif inside and level == 2 and t == "DATE":
-            when = v
-        elif inside and level == 2 and t == "PLAC":
-            where = v
-    return seen, when, where
+    first = next(iter(kids(rec, tag)), None)
+    return (first is not None, *((next(iter(values(first, t)), "") if first else "") for t in ("DATE", "PLAC")))
 
 
 def notes(rec):
-    """everything typed as a note, whole: a long note is split over CONC and CONT lines"""
-    out, inside = [], False
-    for level, t, v in rec["lines"]:
-        if level == 1:
-            inside = t == "NOTE"
-            if inside:
-                out.append(v)
-        elif inside and t in ("CONC", "CONT"):
-            out[-1] += ("\n" if t == "CONT" else "") + v
-    return [n for n in (re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", n))).strip() for n in out) if n]
+    """everything typed as a note, without the markup some programs put in"""
+    out = (re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", n))).strip() for n in values(rec, "NOTE"))
+    return [n for n in out if n]
 
 
 def under(rec, tag, child):
     """the first value of a line that stands below another, such as the married name below NAME"""
-    inside = False
-    for level, t, v in rec["lines"]:
-        if level == 1:
-            inside = t == tag
-        elif inside and level == 2 and t == child and v:
-            return v
-    return ""
+    return next((v for k in kids(rec, tag) for v in values(k, child) if v), "")
 
 
-MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 WORDS = {"uk": {"about": "близько", "before": "до", "after": "після", "Married name": "Прізвище в шлюбі", "Work": "Робота", "Education": "Навчання",
                 "Burial": "Поховання", "told": "родинне дерево"}}
 
@@ -112,22 +71,18 @@ if out.exists() and not a.force:
     if len(old.get("people", {})) > 1:
         raise SystemExit(f"{out} already has people in it. Use --force to replace it.")
 
-raw = Path(a.gedcom).read_bytes()
-encoding = "utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
-if encoding == "utf-8-sig":  # some programs cut a long line in the middle of a letter, so the pieces are joined before reading
-    raw = re.sub(rb"\r?\n\s*\d+ CONC ?", b"", raw)
-text = raw.decode(encoding, errors="replace")
-if "\ufffd" in text:
+records = read(a.gedcom)
+if "\ufffd" in str(records):
     print("Some letters could not be read. Export the file again as UTF-8.")
-every = [rec["ref"].strip("@") for rec in records(text) if rec["tag"] == "INDI"]
+every = [rec["ref"].strip("@") for rec in records if rec["t"] == "INDI"]
 shared = os.path.commonprefix(every) if a.short_ids and len(every) > 1 else ""
 short = lambda ref: ref.strip("@")[len(shared):] if ref.strip("@").startswith(shared) else ref.strip("@")
 people, families, events, skipped = {}, [], [], Counter()
 USED = {"NAME", "SEX", "BIRT", "DEAT", "BURI", "OCCU", "EDUC", "HUSB", "WIFE", "CHIL", "MARR", "DIV", "NOTE", "FAMS", "FAMC", "RIN", "_UID", "_UPD", "CHAN", "REFN"}
-for rec in records(text):
-    if rec["tag"] in ("INDI", "FAM"):
-        skipped.update({t for level, t, _ in rec["lines"] if level == 1 and t not in USED})
-    if rec["tag"] == "INDI":
+for rec in records:
+    if rec["t"] in ("INDI", "FAM"):
+        skipped.update({k["t"] for k in rec["k"]} - USED)
+    if rec["t"] == "INDI":
         name = re.sub(r"\s+", " ", (values(rec, "NAME") or ["?"])[0].replace("/", " ")).strip() or "?"
         _, born, place = event(rec, "BIRT")
         dead, died, died_at = event(rec, "DEAT")
@@ -147,7 +102,7 @@ for rec in records(text):
         elif dead and not died:
             p["died"] = "unknown"
         people[short(rec["ref"])] = p
-    elif rec["tag"] == "FAM":
+    elif rec["t"] == "FAM":
         families.append({t: [short(v) for v in values(rec, t)] for t in ("HUSB", "WIFE", "CHIL")} | {"wed": event(rec, "MARR"), "over": bool(event(rec, "DIV")[0])})
 links, couples, placed = [], set(), set()
 for f in families:

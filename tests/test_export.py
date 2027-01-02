@@ -118,13 +118,14 @@ class Export(unittest.TestCase):
     def test_inlaws_leave_the_page_but_not_the_family(self):
         from family import without_inlaws
         kid = lambda c, *p: {"child": c, "parents": list(p), "level": "family"}
-        names = "me mum gran uncle aunt aunts_dad aunts_sister aunts_son cousin love loves_mum"
+        names = "me mum gran uncle aunt aunts_dad aunts_sister aunts_son cousin love loves_mum baby"
         data = {"me": "me", "people": {n: {"name": n} for n in names.split()}, "docs": {"d": {}}, "questions": [], "stories": [], "photos": [],
-                "events": [{"type": "other", "people": ["aunt", "aunts_dad"]}, {"type": "other", "people": ["aunts_dad"]}],
+                "events": [{"type": "other", "people": ["aunt", "aunts_dad"], "present": [{"id": "aunts_sister", "role": "witness"}]}, {"type": "other", "people": ["aunts_dad"]}],
                 "siblings": [{"people": ["aunt", "aunts_sister"]}],
                 "links": [kid("me", "mum"), kid("mum", "gran"), kid("uncle", "gran"), kid("cousin", "uncle", "aunt"), kid("aunt", "aunts_dad"),
-                          kid("aunts_son", "aunt"), {"couple": ["me", "love"], "level": "family"}, kid("love", "loves_mum")]}
-        self.assertEqual(without_inlaws(data), ["aunts_dad", "aunts_sister"])
+                          kid("aunts_son", "aunt"), {"couple": ["me", "love"], "level": "family"}, kid("love", "loves_mum"), kid("baby", "me", "love")]}
+        self.assertEqual(without_inlaws(data), ["aunts_dad", "aunts_sister", "loves_mum"])
+        self.assertEqual(data["events"][0]["present"], [{"role": "witness", "name": "aunts_sister"}])
         self.assertEqual([e["people"] for e in data["events"]], [["aunt"]])
         self.assertEqual((len(data["links"]), data["siblings"]), (7, []))
 

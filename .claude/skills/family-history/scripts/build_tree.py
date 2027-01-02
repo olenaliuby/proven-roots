@@ -29,8 +29,9 @@ data = load(source)
 errors, _ = check(data, source.parent)
 if errors:
     raise SystemExit("Fix family.json first:\n" + "\n".join(errors))
-if data.get("inlaws") is False or data.get("partner_side") is False:
-    print("Not on the page, kept in the files:", ", ".join(without_inlaws(data)) or "nobody")
+names = without_inlaws(data)
+if names:
+    print("In-laws, kept in the files and not on the page:", ", ".join(names))
 if a.hide_living:
     print(f"{hide_living(data)} living people hidden. Notes about others may still mention them: read the page.")
 data["kin"] = kinship(data)
@@ -97,4 +98,8 @@ payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 page = page.replace("__TITLE__", html.escape(data.get("title", "Our family")))
 page = re.sub(r"/\*DATA\*/.*?/\*END\*/", lambda _: payload, page, flags=re.S)
 Path(a.output).write_text(page, encoding="utf-8")
+if a.link_images:
+    stale = sorted({p.name for p in folder.glob("*.jpg")} - set(used.values()))
+    if stale:
+        print(f"{len(stale)} older pictures in {folder} are not used by this page. Delete them before you share the folder: " + ", ".join(stale))
 print(f"{len(data['people'])} people, {len(data['docs'])} documents -> {a.output} ({len(page) // 1024} KB)")

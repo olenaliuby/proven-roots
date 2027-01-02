@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from family import before
+from schema import faults
 
 LISTS = ("links", "events", "stories", "photos", "siblings", "questions", "history", "period")
 OWN = {"people", "left_out", "places", "notes_read", *LISTS, "docs"}
@@ -79,7 +80,6 @@ def merge(base, extra):
 if __name__ == "__main__":
     if len(sys.argv) != 4:
         raise SystemExit(__doc__)
-    from schema import faults
     base, extra = (json.loads(Path(f).read_text(encoding="utf-8")) for f in sys.argv[1:3])
     out, wrong, unread = merge(base, extra)
     wrong += list(faults(out))

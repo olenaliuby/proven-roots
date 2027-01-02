@@ -10,14 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / ".claude/skills/family-history/scripts"
 sys.path.insert(0, str(SCRIPTS))
 from check_family import check  # noqa: E402
-from family import hide_living, independent, kinship, load  # noqa: E402
+from family import hide_living, independent, kinship, load, maybe_living  # noqa: E402
 
 OPEN = {"missing": "a record", "settle": "a birth"}
 
 
 def family(*links, docs=None, **people):
     names = {i for l in links for i in [l.get("child"), *l.get("parents", []), *l.get("couple", [])] if i}
-    return {"me": "me", "people": {i: {"name": i, "died": "unknown", **people.get(i, {})} for i in names},
+    return {"title": "t", "language": "en", "me": "me", "people": {i: {k: v for k, v in {"name": i, "died": "unknown", **people.get(i, {})}.items() if v is not None} for i in names},
             "links": list(links), "docs": docs or {}, "questions": []}
 
 
@@ -65,9 +65,9 @@ class Check(unittest.TestCase):
             ("no document is attached", [child("me", "a", docs=[])], {}),
             ("own ancestor", [child("me", "a"), child("a", "me")], {}),
             ("written 2 times", [child("me", "a"), child("me", "a", level="family")], {}),
-            ("belongs in a link", [child("me", "a")], {"a": {"parents": ["b"]}}),
-            ("goes in a circle", [child("me", "a")], {"docs": {"d": {"code": "1", "copy_of": "e"}, "e": {"code": "2", "copy_of": "d"}}}),
-            ("level must be", [child("me", "a", level="sure")], {}),
+            ("a.parents: unknown field", [child("me", "a")], {"a": {"parents": ["b"]}}),
+            ("goes in a circle", [child("me", "a")], {"docs": {"d": {"title": "1", "code": "1", "copy_of": "e"}, "e": {"title": "2", "code": "2", "copy_of": "d"}}}),
+            ("is not one of", [child("me", "a", level="sure")], {}),
         ]:
             with self.subTest(text):
                 self.assertTrue(any(text in e for e in self.errors(*links, **more)))
@@ -81,12 +81,12 @@ class Check(unittest.TestCase):
 class Page(unittest.TestCase):
     def test_events(self):
         def said(event):
-            d = {"me": "a", "people": {"a": {"name": "A", "living": True, "born": "1990"}, "b": {"name": "B", "died": "1950", "born": "1900"}}, "links": [], "docs": {}, "questions": [], "events": [event]}
+            d = {"title": "t", "language": "en", "me": "a", "people": {"a": {"name": "A", "living": True, "born": "1990"}, "b": {"name": "B", "died": "1950", "born": "1900"}}, "links": [], "docs": {}, "questions": [], "events": [event]}
             return " ".join(check(d, ROOT)[0])
         good = {"type": "marriage", "people": ["b"], "when": "1925", "told_by": "A"}
         self.assertEqual(said(good), "")
         self.assertIn("how it is known", said({k: v for k, v in good.items() if k != "told_by"}))
-        self.assertIn("text and a source", said({**good, "weather": {"text": "Snow"}}))
+        self.assertIn("weather: source is missing", said({**good, "weather": {"text": "Snow"}}))
         self.assertIn("nobody is called ghost", said({**good, "present": [{"id": "ghost"}]}))
         self.assertIn("needs a title", said({**good, "type": "other"}))
 
@@ -127,18 +127,15 @@ class Page(unittest.TestCase):
         for part in ("nobody is called nobody", "document lost", "pin for Elsewhere", "image none.jpg not found", "Old map: the source needs a link", "Nowhere is not among"):
             self.assertIn(part, said)
 
-    def test_the_partners_side_can_be_left_off(self):
-        from family import without_inlaws
-        def made(**k):
-            f = family(child("me", "mum"), child("mum", "gran"), {"couple": ["me", "he"], "level": "family"}, child("kid", "me", "he"), child("he", "his mum"), child("his sister", "his mum"), child("niece", "his sister"))
-            f.update(siblings=[], stories=[], photos=[{"title": "x", "image": "x", "people": ["his mum"]}], events=[], history=[], **k)
-            f["people"]["loose"] = {"name": "not linked yet"}
-            without_inlaws(f)
-            return f
-        self.assertIn("niece", made()["people"])
-        f = made(partner_side=False)
-        self.assertEqual(set(f["people"]), {"me", "mum", "gran", "he", "kid", "loose"})
-        self.assertEqual(f["photos"], [])
+    def test_people_without_dates_are_hidden_unless_they_lived_long_ago(self):
+        f = family(child("me", "mum"), child("lost", "lost_mum"), child("old", "older"), old={"born": "1850"}, lost={"died": "1998"})
+        f["events"], f["lines"] = [], {"mum": "Mum's family"}
+        for i in ("me", "mum", "lost_mum", "older"):
+            f["people"][i].pop("died")
+        hide_living(f)
+        self.assertEqual(set(f["people"]), {"living-1", "living-2", "living-3", "lost", "old", "older"})
+        self.assertNotIn("mum", json.dumps(f).lower())
+        self.assertTrue(maybe_living({"born": "1990s"}))
 
     def test_hidden_people_leave_the_map(self):
         f = family(child("me", "dad"), docs={"d": {"title": "d", "code": "c"}}, me={"died": None, "living": True, "born": "1990"})
