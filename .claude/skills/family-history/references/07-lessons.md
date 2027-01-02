@@ -40,3 +40,6 @@ Things that went wrong, or nearly did.
 - **Working notes are not for relatives.** "One duplicate removed" says what you did, not who someone was. Keep it out of the page.
 - **Save the photos on the day of the export.** Photo links in a MyHeritage GEDCOM file stop working after about a week. The file alone does not keep the pictures.
 - **A line that is not GEDCOM is still data.** Notes can contain raw line breaks. Half of one note was skipped in silence because of that.
+- **Partners spaced like siblings are not seen as a couple.** Ours were two cards with the same gap as brothers and sisters. Put them in one frame and hang the children from it.
+- **Look at the whole family, not only the first screen.** Our page opened well, but the button that showed everyone drew an unreadable strip, the circle was a tangle and the timeline began with people who have no dates.
+- **Too many text sizes is the same as none.** With 21 sizes, most within two pixels of each other, nothing looked more important than anything else.
