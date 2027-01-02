@@ -1,8 +1,11 @@
-"""Build the tree page: one HTML file with the data and the proof images inside.
+"""Build the tree page from family.json: one HTML file, or a page and its data apart.
 
     python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html [--hide-living] [--link-images FOLDER]
+    python3 SKILL/scripts/build_tree.py my-family/family.json my-family/site/index.html --split
 
 --link-images photos keeps the pictures as files in my-family/photos/ beside the page, for a large tree. Move the two together.
+--split is for a page on the web. index.html is only the look and the behaviour, tree-data.json beside it holds the family, and photos/
+holds the pictures. A changed fact changes tree-data.json and never the page. Such a page does not open from a disk: a browser needs a web address.
 --hide-living removes names, dates, places, notes and documents of people who are, or may be, alive.
 """
 import argparse
@@ -21,7 +24,10 @@ ap.add_argument("family")
 ap.add_argument("output")
 ap.add_argument("--hide-living", action="store_true")
 ap.add_argument("--link-images", metavar="FOLDER")
+ap.add_argument("--split", action="store_true")
 a = ap.parse_args()
+if a.split:
+    a.link_images = a.link_images or "photos"
 source = Path(a.family)
 data = load(source)
 errors, _ = check(data, source.parent)
@@ -101,13 +107,21 @@ for picture_ in [*data["period"], *([sheet] if sheet else [])]:
     picture_["image"] = (beside if a.link_images else inside)(picture_["image"], 2000 if picture_ is sheet else 1100)
 for person in data["people"].values():
     if person.get("photo"):
-        person["photo"] = inside(person["photo"], 480)
+        person["photo"] = (beside if a.split else inside)(person["photo"], 480)
 assets = Path(__file__).resolve().parent.parent / "assets"
 if isinstance(data.get("map", {}).get("outline"), str):  # the name of a country made with outline.py
     data["map"]["outline"] = json.loads((assets / "outlines" / (data["map"]["outline"] + ".json")).read_text(encoding="utf-8"))
 page, css, js = ((assets / f"tree.{kind}").read_text(encoding="utf-8") for kind in ("html", "css", "js"))
 page = page.replace("/*CSS*/", css).replace("/*JS*/", js)
-payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+if a.split:
+    # one record on each line, so that one fact can be found and changed without touching the rest
+    rows = lambda v: ("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(x, ensure_ascii=False)}" for k, x in v.items()) + "\n}" if isinstance(v, dict)
+                      else "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in v) + "\n]" if isinstance(v, list) else json.dumps(v, ensure_ascii=False))
+    (Path(a.output).parent / "tree-data.json").write_text("{\n" + ",\n".join(f"{json.dumps(k)}: {rows(v)}" for k, v in data.items()) + "\n}\n", encoding="utf-8")
+    payload = 'await fetch("tree-data.json").then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { document.querySelector("main").textContent = "The family data did not load. Open this page at its web address, not from a disk."; throw e; })'
+    page = page.replace("<script>", '<script type="module">')
+else:
+    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 page = page.replace("__TITLE__", html.escape(data.get("title", "Our family")))
 page = re.sub(r"/\*DATA\*/.*?/\*END\*/", lambda _: payload, page, flags=re.S)
 Path(a.output).write_text(page, encoding="utf-8")
