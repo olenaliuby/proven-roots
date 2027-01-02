@@ -21,6 +21,12 @@ Poland was divided until 1918. Decide which part your village was in.
 | [Szukaj w Archiwach](https://www.szukajwarchiwach.gov.pl/en) | Catalogue and scans of the state archives |
 | [Geneteka](https://geneteka.genealodzy.pl) | Volunteer indexes by parish. Check which years are covered: a parish can be there with gaps |
 | [Metryki](https://metryki.genealodzy.pl) | Scans of parish books by volunteers |
+| [Genealogy in the Archives](https://www.genealogiawarchiwach.pl/) | Scans and indexes from the state archives in Toruń and Bydgoszcz |
+| [Skanoteka](https://skanoteka.genealodzy.pl/) | Scans of documents, by volunteers |
+| [BaSIA](https://basia.famula.pl/en/), [Poznan Project](https://poznan-project.psnc.pl/) | Indexes for Greater Poland. The second has marriages of 1800–1899 |
+| [Lublin Roots](https://lubgens.eu/) | Indexes for the Lublin region |
+| [Polona](https://polona.pl/) | The national library: address books, gazetteers, newspapers |
+| [National Digital Archives](https://www.nac.gov.pl/en/) | Photographs |
 | [Volhynian registers](https://wolyn-metryki.pl/) | Index of Catholic records from Volhynia |
 
 ## Traps

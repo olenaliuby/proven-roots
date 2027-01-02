@@ -22,6 +22,8 @@ Then name the book: archive, collection, inventory, file, years. If you cannot n
 | Bukovina | 1775–1918 Austria, 1918–1940 Romania | German, Latin, Romanian | [Moldova and Romania](regions/moldova-romania.md) |
 | Bessarabia | 1812–1918 Russian Empire, 1918–1940 Romania | Russian, Romanian | [Moldova and Romania](regions/moldova-romania.md) |
 | Belarus, Lithuania | to 1917, Russian Empire | Russian, Polish, Latin | [Belarus and Lithuania](regions/belarus-lithuania.md) |
+| Transcarpathia, Slovakia, Hungary, Czech lands | to 1918, Austria-Hungary | Latin, Hungarian, German, Czech | [Hungary, Slovakia and Czechia](regions/hungary-slovakia-czechia.md) |
+| Latvia, Estonia | to 1917, Russian Empire | German, Russian, Latvian, Estonian | [Latvia and Estonia](regions/latvia-estonia.md) |
 | Poland, Russian part | 1815–1915 | Polish, then Russian from 1868 | [Poland](regions/poland.md) |
 | Poland, Austrian and Prussian parts | to 1918 | Latin and Polish; German | [Poland](regions/poland.md) |
 | Jewish communities, any of these | | Separate books | [Jewish families](regions/jewish.md) |
@@ -36,17 +38,52 @@ The years are for the region as a whole. Borders moved inside them, so check you
 |---|---|
 | [FamilySearch Images](https://www.familysearch.org/en/records/images/) | Unindexed scans by place. Many need a free sign-in, some cannot be downloaded. Search the province as well as the village: one place can have several entries |
 | [FamilySearch Catalog](https://www.familysearch.org/en/search/catalog) | Films by parish and collection |
+| [FamilySearch Full-Text Search](https://www.familysearch.org/en/blog/what-is-full-text-search) | Searches machine-read text of handwritten pages. It covers only some collections, and a misread name will not come up. In the site menu: Search, Full Text |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Whole archive files as PDF, uploaded by volunteers |
 | [Matricula](https://data.matricula-online.eu/en/) | Church books from Austria, Germany, Slovenia, some of Poland and others |
 | [Arolsen Archives](https://arolsen-archives.org/en/) | Forced labour, camps, displaced persons |
 | [Find a Grave](https://www.findagrave.com) | Dates and family plots |
+| [BillionGraves](https://billiongraves.com/) | Gravestones with a photo and a place on the map |
+| [Geneanet](https://en.geneanet.org/) | Trees and indexes, strongest for France and its neighbours. A tree is a hint, not a source |
+| [Open Archives](https://www.openarchieven.nl/?lang=en) | Records from Dutch and some Belgian archives |
+| [Genealogy Indexer](https://genealogyindexer.org/) | Old directories, yearbooks and school lists from Central and Eastern Europe, searched as text |
+| [Internet Archive](https://archive.org/) | Printed parish lists, gazetteers and local histories |
 | [Cyndi's List](https://www.cyndislist.com) | A directory of sources by country |
 
 **Families from the former Soviet Union or Russian Empire outside these guides** (Russia, the Caucasus, Central Asia, the Baltics): the open skill [ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) keeps large, often updated regional guides. Offer to install it beside this one. Keep the facts in `my-family/` and follow the evidence rules of this skill.
 
+## Old maps
+
+A map of the right year settles which village is meant, which district it was in, and where the church stood.
+
+| Source | What it gives |
+|---|---|
+| [Arcanum Maps](https://maps.arcanum.com/en/) | Military surveys of the Habsburg lands, laid over a modern map |
+| [Mapywig](https://mapywig.org/) | Polish military maps, mostly 1919–1939, including today's western Ukraine, Belarus and Lithuania |
+| [Maps of Poland and Central Europe](http://igrek.amzp.pl/) | A large index of scanned maps, by place |
+| [David Rumsey Collection](https://www.davidrumsey.com/) | Maps and atlases of the world |
+
+## War, arrest and famine
+
+These lists often give a birthplace, a year and the next of kin. That can be enough to find the parish.
+
+| Source | What it gives |
+|---|---|
+| [OBD Memorial](https://obd-memorial.ru/html/) | Soviet losses in 1941–1945. A Russian state site: it may not open from Ukraine |
+| [First World War portal](https://gwar.mil.ru/) | Losses of the Russian Imperial Army. Also a Russian state site |
+| [German casualty lists, 1914–1918](https://des.genealogy.net/eingabe-verlustlisten/search) | Names with the birthplace |
+| [Commonwealth War Graves](https://www.cwgc.org/) | Soldiers of the Commonwealth, Ukrainians and Poles from Canada and Britain among them |
+| [Polish losses under German occupation](https://straty.pl/szukaj-osoby.php) | People killed, imprisoned or deported in 1939–1945 |
+| [Index of the Repressed](https://indeksrepresjonowanych.pl/) | Polish citizens arrested or deported by the Soviet state |
+| [Holodomor Museum](https://holodomormuseum.org.ua/en/) | Keeps the register of victims in Ukraine, built from the National Memory Book in 19 volumes. Ask the museum about a name |
+| [Open List](https://ru.openlist.wiki/) | Victims of Soviet political repression |
+| [Holocaust survivors and victims](https://www.ushmm.org/remember/resources-holocaust-survivors-victims) | The databases and research service of the US Holocaust Memorial Museum |
+
+A name in such a list is not yet your relative. Compare the birthplace, the year and the father's name.
+
 ## How far to trust these guides
 
-They name the archive to try first. They do not promise that a book survives. Archive sites change, and several block automated visits: if a site refuses you, the user can open it in their own browser. Links were last checked on 27 December 2026. Notes on laws, calendars and reforms are handbook knowledge, not all of it checked against a source: use them to plan, not as proof. Before you rely on a row, find the book in the archive's own inventory.
+They name the archive to try first. They do not promise that a book survives. Archive sites change, and several block automated visits: if a site refuses you, the user can open it in their own browser. Links were last checked on 2 January 2027. Notes on laws, calendars and reforms are handbook knowledge, not all of it checked against a source: use them to plan, not as proof. Before you rely on a row, find the book in the archive's own inventory.
 
 ## When a village seems to have no books
 

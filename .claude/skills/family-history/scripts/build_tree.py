@@ -84,7 +84,9 @@ for photo in data["photos"]:
 for person in data["people"].values():
     if person.get("photo"):
         person["photo"] = inside(person["photo"], 480)
-page = (Path(__file__).resolve().parent.parent / "assets/tree.html").read_text(encoding="utf-8")
+assets = Path(__file__).resolve().parent.parent / "assets"
+page, css, js = ((assets / f"tree.{kind}").read_text(encoding="utf-8") for kind in ("html", "css", "js"))
+page = page.replace("/*CSS*/", css).replace("/*JS*/", js)
 payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 page = page.replace("__TITLE__", html.escape(data.get("title", "Our family")))
 page = re.sub(r"/\*DATA\*/.*?/\*END\*/", lambda _: payload, page, flags=re.S)

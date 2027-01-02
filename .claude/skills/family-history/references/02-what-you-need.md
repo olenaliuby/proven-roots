@@ -13,7 +13,7 @@
 
 | What | Why |
 |---|---|
-| A GEDCOM export | Moves an existing tree without retyping. |
+| A GEDCOM export | Moves a tree you already have on MyHeritage, Ancestry or another site without retyping. No tree yet? Skip it. |
 | A free FamilySearch account | Many scans open only when you are signed in. You sign in yourself; never paste a password into the chat. |
 | Death, birth and marriage certificates at home | They name parents and places, and they point to the archive. |
 | Military papers | They often give an exact birthplace. |

@@ -73,10 +73,11 @@ Open only what the task needs. A narrow request, such as reading one page, needs
    - Which grandparents or great-grandparents can you name, and where did they live?
    - Do you have a GEDCOM file, documents or notes? They go in `my-family/inbox/`.
    - Is there an older relative you can call this week?
-3. If there is a GEDCOM file, import it: `python3 SKILL/scripts/gedcom_to_family.py my-family/inbox/FILE.ged my-family/gedcom.json --me "Name"`. Keep everything the search adds in `my-family/research.json`, and make `family.json` from the two with `merge_research.py`. Change `research.json`, never the other two. Read every note the merge names. See references/family-file.md.
-4. Put the first people and links in `my-family/family.json`, in the form shown in `references/family-file.md`. What relatives remember gets the level `family`.
-5. Build the tree at once: `python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html`. An early tree, even with five people, shows what is missing.
-6. End with who we know, what is contradictory, and up to ten questions for relatives, ordered by who might be able to answer.
+3. **No GEDCOM? Start without one.** Never ask the user to make one or to sign up somewhere for it. Take whatever they have: names typed in the chat, a voice note, a photo of a paper tree, a list. Write the people straight into `family.json`, one generation at a time, starting with the user, and read the list back before you go on. A missing name or year is a question for a relative, not a reason to stop.
+4. If there is a GEDCOM file, import it: `python3 SKILL/scripts/gedcom_to_family.py my-family/inbox/FILE.ged my-family/gedcom.json --me "Name"`. Keep everything the search adds in `my-family/research.json`, and make `family.json` from the two with `merge_research.py`. Change `research.json`, never the other two. Read every note the merge names. See references/family-file.md.
+5. Put the first people and links in `my-family/family.json`, in the form shown in `references/family-file.md`. What relatives remember gets the level `family`.
+6. Build the tree at once: `python3 SKILL/scripts/build_tree.py my-family/family.json my-family/tree.html`. An early tree, even with five people, shows what is missing.
+7. End with who we know, what is contradictory, and up to ten questions for relatives, ordered by who might be able to answer.
 
 Do not search any archive in the first session unless the user asks.
 
@@ -117,7 +118,7 @@ Add `--hide-living` to any of them before it leaves the family. GEDCOM cannot sh
 
 ## The tree page
 
-People live in `my-family/family.json`; the look lives in `assets/tree.html`. Start from that template, not from an empty file.
+People live in `my-family/family.json`; the look lives in `assets/tree.css`, the behaviour in `assets/tree.js` and the frame in `assets/tree.html`. The script puts the three into one page. Start from them, not from an empty file.
 
 ```
 python3 SKILL/scripts/check_family.py my-family/family.json
@@ -132,6 +133,6 @@ The page has three parts. **Tree** shows ancestors only or the whole family, sid
 
 Portraits are optional: put them in `my-family/photos/` and add `"photo"` to the person. Never use a drawn or generated face for a real person.
 
-A couple is one double card, and children hang from the couple. From afar a card shows less, but nobody is left out. Text has six sizes, each with one job: do not add another.
+A couple is one double card, and children hang from the couple. From afar a card shows less, but nobody is left out. Text has eight sizes, each with one job: do not add another.
 
 Before you show it, open it at 1440 and at 390 pixels, in both themes, and click through every view, with the whole family and zoomed out as well. Nobody may disappear after a change: compare the number of people. Other rules for the page are in `references/08-tree-page-style.md`.

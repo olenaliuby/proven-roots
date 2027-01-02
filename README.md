@@ -4,9 +4,9 @@ A plan, from zero, for people who want to research their family history with Cla
 
 ![A page of an old register turning into a family tree](assets/hero.png)
 
-You bring names, stories and old papers. Claude searches catalogues, reads handwritten books, keeps the record straight and draws the tree. You decide what is true.
+You bring names, stories and old papers. Claude searches catalogues, reads handwritten books, writes down where each fact came from and draws the tree. You decide what is true.
 
-This repository is the method we arrived at while researching a real family in 18th–20th century church and civil records. The family itself is not here. Every person, village and archive code in the examples is invented.
+We worked this method out on a real family, in church and civil records of the 18th to 20th centuries. That family is not here: every person, village and archive code in the examples is invented.
 
 ## Start here
 
@@ -18,10 +18,20 @@ Claude copies the folder, makes a private place for your material, asks a few qu
 
 Then:
 
-1. Put what you have in the `my-family/` folder: a GEDCOM export, photos of documents, notes from relatives. Git ignores that folder, so it stays on your computer.
-2. Follow [the plan](.claude/skills/family-history/references/01-plan.md) one stage at a time. To move on, say "next stage".
+1. Put what you have in the `my-family/` folder: photos of documents, notes from relatives, an export from another site. Git ignores that folder, so none of it reaches GitHub.
+2. Follow [the plan][] one stage at a time. To move on, say "next stage".
 
-**Already have a project folder?** Install only the skill. In Claude Code:
+### No GEDCOM file? Start from what you remember
+
+A GEDCOM is the file that MyHeritage, Ancestry and similar sites export. You need one only if you already have a tree there. Otherwise paste this:
+
+> I have no GEDCOM file. Ask me about my family one generation at a time, starting with me. Write down what I know and what I do not, and show me the tree when we reach my great-grandparents.
+
+Five names are enough for a first tree. A photo of a tree drawn on paper works too. Gaps are fine: they become the questions for your relatives. When you want a GEDCOM for another program, Claude can make one from your tree.
+
+### Already have a project folder?
+
+Install only the skill. In Claude Code:
 
 ```
 /plugin marketplace add olenaliuby/proven-roots
@@ -55,7 +65,7 @@ npx skills add olenaliuby/proven-roots
 
 ![Four levels of confidence: document, family, likely, question](.claude/skills/family-history/references/images/evidence.png)
 
-**"Likely" always says why.** A label alone starts arguments. A label with the missing link named tells you what to look for next.
+**"Likely" always says why.** Name the missing link, and you know what to look for next.
 
 **An empty search is a result.** Write down which book was read, for which years, and how completely. Otherwise you will read it again in a month. The log shows which pages of each book nobody has read yet.
 
@@ -69,7 +79,7 @@ In many registers the clerk wrote each surname sideways in the margin. Cut out o
 
 ![Margins of a register cut out, rotated and stacked](.claude/skills/family-history/references/images/margin-trick.png)
 
-`.claude/skills/family-history/scripts/margin_strips.py` does this. The full method is in [Reading old books](.claude/skills/family-history/references/05-reading-old-books.md).
+`.claude/skills/family-history/scripts/margin_strips.py` does this. The full method is in [Reading old books][].
 
 ## The tree page
 
@@ -83,7 +93,7 @@ Show ancestors only or the whole family, and look at them four ways: sideways, t
 
 Selecting a person tells their life in order: how old they were when they married, where, who was there, what the weather was if a source says so, and how long they lived. Every record comes with its picture, a full transcript and a translation, into Ukrainian by default.
 
-**Numbers** counts births, lives, names and ancestors found. It compares what you started with and what you have now, and shows who still lacks a birth year, parents or a record. **Proof** lists what is proven, what is not, and what to look for next. Light and dark themes are included. The look and the reasons behind it are in [Tree page style](.claude/skills/family-history/references/08-tree-page-style.md).
+**Numbers** counts births, lives, names and ancestors found. It compares what you started with and what you have now, and shows who still lacks a birth year, parents or a record. **Proof** lists what is proven, what is not, and what to look for next. Light and dark themes are included. The look and the reasons behind it are in [Tree page style][].
 
 To make yours, tell Claude: "Build the tree page." It keeps your family in `my-family/family.json` and writes `my-family/tree.html`.
 
@@ -104,21 +114,37 @@ Any of them can leave out living people.
 
 | Path | What it is |
 |---|---|
-| [01-plan.md](.claude/skills/family-history/references/01-plan.md) | The plan, stage by stage, with a prompt for each |
-| [02-what-you-need.md](.claude/skills/family-history/references/02-what-you-need.md) | Accounts, tools, papers, and what is optional |
-| [03-sources.md](.claude/skills/family-history/references/03-sources.md) | How to get from a village, a year and a faith to an archive, with guides for Ukraine, Poland, Belarus and Lithuania, Moldova and Romania, Jewish families, German colonists and emigrants |
-| [family-file.md](.claude/skills/family-history/references/family-file.md) | How people, links and records are written down |
-| [04-evidence.md](.claude/skills/family-history/references/04-evidence.md) | How to judge a match |
-| [05-reading-old-books.md](.claude/skills/family-history/references/05-reading-old-books.md) | Finding the page and reading the hand |
-| [06-asking-people-and-archives.md](.claude/skills/family-history/references/06-asking-people-and-archives.md) | Questions for relatives, letters to archives |
-| [07-lessons.md](.claude/skills/family-history/references/07-lessons.md) | Mistakes we made, so you can skip them |
-| [08-tree-page-style.md](.claude/skills/family-history/references/08-tree-page-style.md) | Colours, type, layout and interaction rules |
-| [09-privacy.md](.claude/skills/family-history/references/09-privacy.md) | Living people, sharing, and what never to upload |
-| [SKILL.md](.claude/skills/family-history/SKILL.md) | The rules Claude follows |
+| [01-plan.md][] | The plan, stage by stage, with a prompt for each |
+| [02-what-you-need.md][] | Accounts, tools, papers, and what is optional |
+| [03-sources.md][] | How to get from a village, a year and a faith to an archive, with guides for Ukraine, Poland, Belarus and Lithuania, Latvia and Estonia, Hungary, Slovakia and Czechia, Moldova and Romania, Jewish families, German colonists and emigrants. Also old maps, and lists of people lost to war, arrest and famine |
+| [family-file.md][] | How people, links and records are written down |
+| [04-evidence.md][] | How to judge a match |
+| [05-reading-old-books.md][] | Finding the page and reading the hand |
+| [06-asking-people-and-archives.md][] | Questions for relatives, letters to archives |
+| [07-lessons.md][] | Mistakes we made, so you can skip them |
+| [08-tree-page-style.md][] | Colours, type, layout and interaction rules |
+| [09-privacy.md][] | Living people, sharing, and what never to upload |
+| [SKILL.md][] | The rules Claude follows |
 | `.claude/skills/family-history/` | The whole skill in one folder: instructions, scripts, letter templates, tree template |
 | `evals/`, `tests/` | [Trap cases](evals/README.md) that check whether Claude stays careful, and tests for every script |
 | `demo/` | An invented family with scans, proofs and a finished tree page |
+| `index.html` | The web page of this project |
 
 ## Licence
 
 Text, code and images are under the [MIT licence](LICENSE). The illustrations were drawn with code; their sources are in `assets/src/`. The tools and archives we mention have their own licences and terms.
+
+[the plan]: .claude/skills/family-history/references/01-plan.md
+[Reading old books]: .claude/skills/family-history/references/05-reading-old-books.md
+[Tree page style]: .claude/skills/family-history/references/08-tree-page-style.md
+[01-plan.md]: .claude/skills/family-history/references/01-plan.md
+[02-what-you-need.md]: .claude/skills/family-history/references/02-what-you-need.md
+[03-sources.md]: .claude/skills/family-history/references/03-sources.md
+[family-file.md]: .claude/skills/family-history/references/family-file.md
+[04-evidence.md]: .claude/skills/family-history/references/04-evidence.md
+[05-reading-old-books.md]: .claude/skills/family-history/references/05-reading-old-books.md
+[06-asking-people-and-archives.md]: .claude/skills/family-history/references/06-asking-people-and-archives.md
+[07-lessons.md]: .claude/skills/family-history/references/07-lessons.md
+[08-tree-page-style.md]: .claude/skills/family-history/references/08-tree-page-style.md
+[09-privacy.md]: .claude/skills/family-history/references/09-privacy.md
+[SKILL.md]: .claude/skills/family-history/SKILL.md

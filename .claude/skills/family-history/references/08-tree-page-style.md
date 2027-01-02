@@ -29,12 +29,14 @@ Each family line is a small dot on the card, never a coloured edge.
 
 - **Alumni Sans**, light, for the title and headings only, never below 24 pixels. It is narrow, so long double surnames fit.
 - **Onest** for everything else. It has Latin and Cyrillic.
-- Six sizes, each with one job. They are variables at the end of the styles in `assets/tree.html`. Do not add a seventh.
+- Eight sizes, each with one job. They are variables at the top of `assets/tree.css`. Do not add a ninth.
 
 | Variable | Size | Job |
 |---|---|---|
 | `--title` | 52, 42 on a phone | The name of the page or the person |
+| `--sheet` | 38 | The title of an opened record |
 | `--sect` | 30, 27 on a phone | A section |
+| `--item` | 24 | A heading inside a section |
 | `--lead` | 18 | The one paragraph to read first |
 | `--text` | 16 | Text, names, buttons |
 | `--meta` | 14, soft | Dates, places, sources, archive codes |
@@ -156,7 +158,7 @@ Fan charts with names squeezed into wedges, silhouettes instead of missing portr
 
 ## Changing the look
 
-Edit the variables in `assets/tree.html`. To go further, ask:
+The page is three files: the frame in `assets/tree.html`, the look in `assets/tree.css`, the behaviour in `assets/tree.js`. `build_tree.py` joins them with your family into one file. For other colours or sizes, edit the variables at the top of `tree.css`. To go further, ask:
 
 > Use the family-history skill. Keep the data and the rules, and change the look to [describe it]. Show me light and dark, at 1440 and 390 pixels.
 
